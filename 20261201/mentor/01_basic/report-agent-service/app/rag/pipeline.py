@@ -68,6 +68,7 @@ class RagPipeline:
             return RagResult(status='not_found',query=query,answer='유효한 보고서 근거가 없습니다.',sources=[]).model_dump()
         try:
             model=self.model_factory()  # 모델 객체 구성 오류도 분류
+            # model = self.model_factory().bind(response_format={"type": "json_object"})
             meter.reserve('model'); start=perf_counter()
             # 선언 단계에는 모델 API 호출이 발생하지 않는다. sources는 서버 검증에 보관한다.
             chain=RunnableLambda(lambda data: {key:data[key] for key in ('question','query','context')}) | RAG_PROMPT | model

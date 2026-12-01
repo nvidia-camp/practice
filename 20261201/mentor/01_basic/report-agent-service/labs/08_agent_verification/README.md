@@ -13,6 +13,8 @@ python -m tools.run_lab 08 --live --allow-paid-llm
 서버 별도 터미널에서 `python -m app.main` 실행 후 요청하세요.
 실제 실행에 실패하면 정상 완료로 기록하지 않습니다. Fixture 검사와 Live 실행은 별개입니다. `--report-id`, `--keyword`, `--missing-id`로 실제 DB에 맞게 조정합니다.
 
+08번은 01번에서 저장한 `outputs/db_before.json`을 기준으로 사용합니다. 요청을 보내기 전에 현재 DB가 그 기준과 일치하는지 확인하고, 실행 후 `outputs/db_after.json`도 같은 기준과 비교합니다. 인덱싱을 초기 준비 단계에서 수행했다면, 이를 완료한 DB로 01번부터 새 실습을 시작하세요.
+
 ## 강의 대응
 50페이지 · 15분.
 

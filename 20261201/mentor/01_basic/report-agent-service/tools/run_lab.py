@@ -42,13 +42,13 @@ def validate_live(raw, required, rid, repo, keyword, category=None, missing=Fals
     traces={t.tool_call_id:(t.tool,t.status) for t in out.tool_trace}
     require(len(traces)==len(out.tool_trace),'duplicate_call_id')
     require({t.tool for t in out.tool_trace}<=required,'unexpected_tool')
-    require(out.validation.citations_match_context and out.validation.required_tools_observed,'validation_flags')
+    require(out.validation.citations_match_context, 'citation_flag')
+    require(out.validation.required_tools_observed, 'required_tools_not_observed')
     if missing:
         require(out.status=='insufficient_evidence' and not out.sources,'missing_status')
         require(any(t.tool=='lookup_status' and t.status=='not_found' for t in out.tool_trace),'missing_trace')
     else:
         require(out.status=='completed' and required <= {t.tool for t in out.tool_trace if t.status=='found'},'task_not_completed')
-        require(out.validation.required_tools_observed and out.validation.citations_match_context,'validation_flags')
     ids=[s.source_id for s in out.sources]
     require(citation_ids(ModelAnswer(status=out.status,answer=out.answer,source_ids=ids),set(ids)),'citation_contract')
     if 'rag_search' in required:
@@ -202,6 +202,12 @@ def live(lab,a):
             import httpx
             from app.schemas.rag import RagAskResponse
             from tools.verify import verify_answer
+            if lab==8:
+                baseline_path = OUTPUT / 'db_before.json'
+                require(baseline_path.is_file(), 'missing_snapshot')
+                before = json.loads(baseline_path.read_text(encoding='utf-8'))
+                if before != repo.snapshot():
+                    raise ServiceError('DB_SNAPSHOT_MISMATCH', 'baseline_differs_before_run')
             with httpx.Client(base_url='http://127.0.0.1:8000',timeout=a.http_timeout,trust_env=False) as client:
                 h=client.get('/health');require(h.status_code==200,'health_failed')
                 spec=client.get('/openapi.json');require(spec.status_code==200 and spec.json()['info']['title']=='Day32 Report Agent Service','wrong_server')
@@ -223,9 +229,10 @@ def live(lab,a):
                 rows.append({'case':'Direct RAG','response':dr.model_dump()})
                 if lab==8:
                     bad=client.post('/api/v1/agent/ask',json={'question':''});require(bad.status_code==422,'invalid_http')
-                    require((OUTPUT/'db_before.json').exists(),'missing_snapshot')
-                    before=json.loads((OUTPUT/'db_before.json').read_text(encoding='utf-8'));after=repo.snapshot();save('db_after.json',after)
-                    require(before==after,'db_changed_or_external_update')
+                    after = repo.snapshot()
+                    save('db_after.json', after)
+                    if before != after:
+                        raise ServiceError('DB_SNAPSHOT_MISMATCH', 'db_changed_or_external_update')
                     rows.append({'case':'invalid_input','http':422});rows.append({'case':'DB snapshot','equal':True})
         else: raise ServiceError('VALIDATION_ERROR','unknown_lab')
     finally:db.close()

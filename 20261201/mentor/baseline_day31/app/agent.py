@@ -64,5 +64,5 @@ class AgentService:
         traces,observed=trace_from_messages(messages,meter.ledger)
         if not messages or getattr(messages[-1],'type',None)!='ai' or getattr(messages[-1],'tool_calls',[]):
             raise ServiceError('TOOL_CONTRACT_ERROR','no_final_message')
-        answer=parse_answer(messages[-1].content)
+        answer=parse_answer(messages[-1].text)
         return finalize(request_id,question,answer,traces,observed,meter.summary()['latency_ms'],category)

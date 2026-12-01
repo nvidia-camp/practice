@@ -4,6 +4,7 @@ ERRORS = {
     'VALIDATION_ERROR': (422, '입력 형식과 범위를 확인하세요.'),
     'RUN_NOT_FOUND': (404, '현재 프로세스에 해당 실행 기록이 없습니다.'),
     'DB_UNAVAILABLE': (503, '기존 report_agent_lab 연결·스키마·권한을 확인하세요.'),
+    'DB_SNAPSHOT_MISMATCH': (500, '실습 01의 기준 스냅샷과 현재 DB 상태가 다릅니다.'),
     'GPU_UNAVAILABLE': (503, 'CUDA 장치를 확인하세요. CPU 자동 전환은 하지 않습니다.'),
     'EMBEDDING_UNAVAILABLE': (503, 'E5 로딩·추론 또는 유효 벡터 준비 상태를 확인하세요.'),
     'RERANKER_UNAVAILABLE': (503, 'Cross-Encoder 로딩·추론·VRAM을 확인하세요.'),
