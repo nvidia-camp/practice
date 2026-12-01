@@ -1,0 +1,107 @@
+[
+  {
+    "id": "D32-B02-01",
+    "lab": 2,
+    "part": "all",
+    "file": "app/schemas/tool_inputs.py",
+    "hint": "제목 검색어의 제한 타입을 지정하세요."
+  },
+  {
+    "id": "D32-B02-02",
+    "lab": 2,
+    "part": "all",
+    "file": "app/schemas/tool_inputs.py",
+    "hint": "상세 조회 ID 타입을 지정하세요."
+  },
+  {
+    "id": "D32-B03-01",
+    "lab": 3,
+    "part": "all",
+    "file": "app/tools/title_tool.py",
+    "hint": "제목 검색의 조회 상한을 전달하세요."
+  },
+  {
+    "id": "D32-B03-02",
+    "lab": 3,
+    "part": "all",
+    "file": "app/tools/detail_tool.py",
+    "hint": "상세 조회 ID를 전달하세요."
+  },
+  {
+    "id": "D32-B03-03",
+    "lab": 3,
+    "part": "all",
+    "file": "app/tools/count_tool.py",
+    "hint": "API Category를 집계 함수에 전달하세요."
+  },
+  {
+    "id": "D32-B04-01",
+    "lab": 4,
+    "part": "all",
+    "file": "app/agent.py",
+    "hint": "제목 검색 Tool Factory를 등록하세요."
+  },
+  {
+    "id": "D32-B04-02",
+    "lab": 4,
+    "part": "all",
+    "file": "app/agent.py",
+    "hint": "상세 조회 Tool Factory를 등록하세요."
+  },
+  {
+    "id": "D32-B05-01",
+    "lab": 5,
+    "part": "all",
+    "file": "tools/verify.py",
+    "hint": "선행 검색 첫 ID를 추출하세요."
+  },
+  {
+    "id": "D32-B05-02",
+    "lab": 5,
+    "part": "all",
+    "file": "tools/verify.py",
+    "hint": "후속 상세 조회의 ID를 대조하세요."
+  },
+  {
+    "id": "D32-B06-01",
+    "lab": 6,
+    "part": "all",
+    "file": "tools/verify.py",
+    "hint": "Tool 호출 예약 수와 상한을 비교하세요."
+  },
+  {
+    "id": "D32-B06-02",
+    "lab": 6,
+    "part": "all",
+    "file": "tools/verify.py",
+    "hint": "Model 호출 예약 수와 상한을 비교하세요."
+  },
+  {
+    "id": "D32-B07-01",
+    "lab": 7,
+    "part": "all",
+    "file": "app/api/agent.py",
+    "hint": "Agent Service에 현재 요청과 Meter를 전달하세요."
+  },
+  {
+    "id": "D32-B07-02",
+    "lab": 7,
+    "part": "all",
+    "file": "app/api/agent.py",
+    "hint": "검증된 Agent 결과를 반환하세요."
+  },
+  {
+    "id": "D32-B08-01",
+    "lab": 8,
+    "part": "all",
+    "file": "tools/verify.py",
+    "hint": "HTTP 200과 별도로 업무 완료 상태를 검사하세요."
+  },
+  {
+    "id": "D32-B08-02",
+    "lab": 8,
+    "part": "all",
+    "file": "tools/verify.py",
+    "hint": "필요한 Tool 실행을 검사하세요."
+  }
+]

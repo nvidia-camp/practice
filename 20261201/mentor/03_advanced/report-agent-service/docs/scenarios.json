@@ -1,0 +1,76 @@
+[
+  {
+    "id": "T01",
+    "question": "보고서 {{report_id}}번의 핵심 내용을 알려줘.",
+    "required_tools": [
+      "rag_search"
+    ],
+    "expected_status": "completed",
+    "mode": "live"
+  },
+  {
+    "id": "T02",
+    "question": "보고서 {{report_id}}번의 현재 인덱싱 상태를 알려줘.",
+    "required_tools": [
+      "lookup_status"
+    ],
+    "expected_status": "completed",
+    "mode": "live"
+  },
+  {
+    "id": "T03",
+    "question": "제목에 \"{{keyword}}\"가 들어간 보고서를 찾아줘.",
+    "required_tools": [
+      "search_by_title"
+    ],
+    "expected_status": "completed",
+    "mode": "live"
+  },
+  {
+    "id": "T04",
+    "question": "보고서 {{report_id}}번의 상세 정보를 알려줘.",
+    "required_tools": [
+      "get_report_detail"
+    ],
+    "expected_status": "completed",
+    "mode": "live"
+  },
+  {
+    "id": "T05",
+    "question": "보고서 유형별 등록 건수를 알려줘.",
+    "required_tools": [
+      "count_reports_by_category"
+    ],
+    "expected_status": "completed",
+    "mode": "live"
+  },
+  {
+    "id": "T06",
+    "question": "제목에 \"{{keyword}}\"가 들어간 보고서를 찾아서 첫 번째 보고서의 상세 내용을 알려줘.",
+    "required_tools": [
+      "search_by_title",
+      "get_report_detail"
+    ],
+    "expected_status": "completed",
+    "mode": "live"
+  },
+  {
+    "id": "T07",
+    "question": "보고서 {{report_id}}번의 핵심 내용과 현재 인덱싱 상태를 알려줘.",
+    "required_tools": [
+      "rag_search",
+      "lookup_status"
+    ],
+    "expected_status": "completed",
+    "mode": "live"
+  },
+  {
+    "id": "T08",
+    "question": "보고서 {{missing_id}}번의 현재 인덱싱 상태를 알려줘.",
+    "required_tools": [
+      "lookup_status"
+    ],
+    "expected_status": "insufficient_evidence",
+    "mode": "live"
+  }
+]

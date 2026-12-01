@@ -1,0 +1,540 @@
+{
+  "info": {
+    "name": "Day32 · Five Tools",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/health"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"health 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"CUDA\",()=>pm.expect(pm.response.json().gpu).to.eql(\"cuda:0\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Direct RAG",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/rag/ask",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"보고서 {{report_id}}번의 핵심 내용을 알려줘.\",\n  \"category_code\": null\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.environment.get(\"allow_paid_llm\") !== \"true\") {",
+              "  console.warn(\"유료 LLM 요청: allow_paid_llm=true를 설정한 뒤 실행하세요.\");",
+              "  pm.execution.skipRequest();",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const r=pm.response.json();",
+              "pm.test(\"completed and source\",()=>{pm.expect(r.status).to.eql(\"completed\"); pm.expect(r.sources.map(x=>x.report_id)).to.eql([Number(pm.environment.get(\"report_id\"))]);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "T01 · 보고서 {{report_id}}번의 핵심 내용을 알려줘.",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/agent/ask",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"보고서 {{report_id}}번의 핵심 내용을 알려줘.\",\n  \"category_code\": null\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.environment.get(\"allow_paid_llm\") !== \"true\") {",
+              "  console.warn(\"유료 LLM 요청: allow_paid_llm=true를 설정한 뒤 실행하세요.\");",
+              "  pm.execution.skipRequest();",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const r=pm.response.json();",
+              "const required=[\"rag_search\"];",
+              "pm.test(\"업무 상태\",()=>pm.expect(r.status).to.eql(\"completed\"));",
+              "pm.test(\"Tool trace\",()=>{const found=r.tool_trace.filter(t=>t.status===\"found\").map(t=>t.tool);required.forEach(t=>pm.expect(found).to.include(t));});",
+              "pm.test(\"SQL result coverage\",()=>{const ids=r.tool_trace.filter(t=>t.tool!==\"rag_search\").map(t=>t.tool_call_id).sort();pm.expect(r.tool_results.map(t=>t.tool_call_id).sort()).to.eql(ids);});",
+              "pm.test(\"실제 보고서 ID\",()=>pm.expect(r.sources.map(x=>x.report_id)).to.eql([Number(pm.environment.get(\"report_id\"))]));",
+              "pm.test(\"필수 Tool 및 Validation\",()=>{pm.expect(r.validation.citations_match_context).to.eql(true);pm.expect(r.validation.required_tools_observed).to.eql(true);pm.expect(r.tool_trace.every(t=>required.includes(t.tool))).to.eql(true);});",
+              "pm.test(\"고유 실행 ID와 SQL 결과 계약\",()=>{const calls=r.tool_trace.map(t=>t.tool_call_id);const results=r.tool_results.map(t=>t.tool_call_id);pm.expect(new Set(calls).size).to.eql(calls.length);pm.expect(new Set(results).size).to.eql(results.length);for(const x of r.tool_results){const t=r.tool_trace.find(y=>y.tool_call_id===x.tool_call_id);pm.expect(t.tool).to.eql(x.tool);pm.expect(t.status).to.eql(x.data.status);}});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "T02 · 보고서 {{report_id}}번의 현재 인덱싱 상태를 알려줘.",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/agent/ask",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"보고서 {{report_id}}번의 현재 인덱싱 상태를 알려줘.\",\n  \"category_code\": null\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.environment.get(\"allow_paid_llm\") !== \"true\") {",
+              "  console.warn(\"유료 LLM 요청: allow_paid_llm=true를 설정한 뒤 실행하세요.\");",
+              "  pm.execution.skipRequest();",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const r=pm.response.json();",
+              "const required=[\"lookup_status\"];",
+              "pm.test(\"업무 상태\",()=>pm.expect(r.status).to.eql(\"completed\"));",
+              "pm.test(\"Tool trace\",()=>{const found=r.tool_trace.filter(t=>t.status===\"found\").map(t=>t.tool);required.forEach(t=>pm.expect(found).to.include(t));});",
+              "pm.test(\"SQL result coverage\",()=>{const ids=r.tool_trace.filter(t=>t.tool!==\"rag_search\").map(t=>t.tool_call_id).sort();pm.expect(r.tool_results.map(t=>t.tool_call_id).sort()).to.eql(ids);});",
+              "pm.test(\"SQL 전용 source 없음\",()=>pm.expect(r.sources).to.eql([]));",
+              "pm.test(\"필수 Tool 및 Validation\",()=>{pm.expect(r.validation.citations_match_context).to.eql(true);pm.expect(r.validation.required_tools_observed).to.eql(true);pm.expect(r.tool_trace.every(t=>required.includes(t.tool))).to.eql(true);});",
+              "pm.test(\"고유 실행 ID와 SQL 결과 계약\",()=>{const calls=r.tool_trace.map(t=>t.tool_call_id);const results=r.tool_results.map(t=>t.tool_call_id);pm.expect(new Set(calls).size).to.eql(calls.length);pm.expect(new Set(results).size).to.eql(results.length);for(const x of r.tool_results){const t=r.tool_trace.find(y=>y.tool_call_id===x.tool_call_id);pm.expect(t.tool).to.eql(x.tool);pm.expect(t.status).to.eql(x.data.status);}});",
+              "pm.test(\"조회 ID\",()=>{const id=Number(pm.environment.get(\"report_id\"));pm.expect(Number.isSafeInteger(id)).to.eql(true);for(const x of r.tool_results){if(x.tool===\"lookup_status\"||x.tool===\"get_report_detail\") pm.expect(x.data.report_id).to.eql(id);}});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "T03 · 제목에 \"{{keyword}}\"가 들어간 보고서를 찾아줘.",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/agent/ask",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"제목에 \\\"{{keyword}}\\\"가 들어간 보고서를 찾아줘.\",\n  \"category_code\": null\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.environment.get(\"allow_paid_llm\") !== \"true\") {",
+              "  console.warn(\"유료 LLM 요청: allow_paid_llm=true를 설정한 뒤 실행하세요.\");",
+              "  pm.execution.skipRequest();",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const r=pm.response.json();",
+              "const required=[\"search_by_title\"];",
+              "pm.test(\"업무 상태\",()=>pm.expect(r.status).to.eql(\"completed\"));",
+              "pm.test(\"Tool trace\",()=>{const found=r.tool_trace.filter(t=>t.status===\"found\").map(t=>t.tool);required.forEach(t=>pm.expect(found).to.include(t));});",
+              "pm.test(\"SQL result coverage\",()=>{const ids=r.tool_trace.filter(t=>t.tool!==\"rag_search\").map(t=>t.tool_call_id).sort();pm.expect(r.tool_results.map(t=>t.tool_call_id).sort()).to.eql(ids);});",
+              "pm.test(\"SQL 전용 source 없음\",()=>pm.expect(r.sources).to.eql([]));",
+              "pm.test(\"필수 Tool 및 Validation\",()=>{pm.expect(r.validation.citations_match_context).to.eql(true);pm.expect(r.validation.required_tools_observed).to.eql(true);pm.expect(r.tool_trace.every(t=>required.includes(t.tool))).to.eql(true);});",
+              "pm.test(\"고유 실행 ID와 SQL 결과 계약\",()=>{const calls=r.tool_trace.map(t=>t.tool_call_id);const results=r.tool_results.map(t=>t.tool_call_id);pm.expect(new Set(calls).size).to.eql(calls.length);pm.expect(new Set(results).size).to.eql(results.length);for(const x of r.tool_results){const t=r.tool_trace.find(y=>y.tool_call_id===x.tool_call_id);pm.expect(t.tool).to.eql(x.tool);pm.expect(t.status).to.eql(x.data.status);}});",
+              "pm.test(\"제목 검색 계약\",()=>{for(const x of r.tool_results.filter(t=>t.tool===\"search_by_title\")){pm.expect(x.data.keyword).to.eql(pm.environment.get(\"keyword\"));pm.expect(x.data.rows.length).to.be.at.most(5);}});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "T04 · 보고서 {{report_id}}번의 상세 정보를 알려줘.",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/agent/ask",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"보고서 {{report_id}}번의 상세 정보를 알려줘.\",\n  \"category_code\": null\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.environment.get(\"allow_paid_llm\") !== \"true\") {",
+              "  console.warn(\"유료 LLM 요청: allow_paid_llm=true를 설정한 뒤 실행하세요.\");",
+              "  pm.execution.skipRequest();",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const r=pm.response.json();",
+              "const required=[\"get_report_detail\"];",
+              "pm.test(\"업무 상태\",()=>pm.expect(r.status).to.eql(\"completed\"));",
+              "pm.test(\"Tool trace\",()=>{const found=r.tool_trace.filter(t=>t.status===\"found\").map(t=>t.tool);required.forEach(t=>pm.expect(found).to.include(t));});",
+              "pm.test(\"SQL result coverage\",()=>{const ids=r.tool_trace.filter(t=>t.tool!==\"rag_search\").map(t=>t.tool_call_id).sort();pm.expect(r.tool_results.map(t=>t.tool_call_id).sort()).to.eql(ids);});",
+              "pm.test(\"SQL 전용 source 없음\",()=>pm.expect(r.sources).to.eql([]));",
+              "pm.test(\"필수 Tool 및 Validation\",()=>{pm.expect(r.validation.citations_match_context).to.eql(true);pm.expect(r.validation.required_tools_observed).to.eql(true);pm.expect(r.tool_trace.every(t=>required.includes(t.tool))).to.eql(true);});",
+              "pm.test(\"고유 실행 ID와 SQL 결과 계약\",()=>{const calls=r.tool_trace.map(t=>t.tool_call_id);const results=r.tool_results.map(t=>t.tool_call_id);pm.expect(new Set(calls).size).to.eql(calls.length);pm.expect(new Set(results).size).to.eql(results.length);for(const x of r.tool_results){const t=r.tool_trace.find(y=>y.tool_call_id===x.tool_call_id);pm.expect(t.tool).to.eql(x.tool);pm.expect(t.status).to.eql(x.data.status);}});",
+              "pm.test(\"조회 ID\",()=>{const id=Number(pm.environment.get(\"report_id\"));pm.expect(Number.isSafeInteger(id)).to.eql(true);for(const x of r.tool_results){if(x.tool===\"lookup_status\"||x.tool===\"get_report_detail\") pm.expect(x.data.report_id).to.eql(id);}});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "T05 · 보고서 유형별 등록 건수를 알려줘.",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/agent/ask",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"보고서 유형별 등록 건수를 알려줘.\",\n  \"category_code\": null\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.environment.get(\"allow_paid_llm\") !== \"true\") {",
+              "  console.warn(\"유료 LLM 요청: allow_paid_llm=true를 설정한 뒤 실행하세요.\");",
+              "  pm.execution.skipRequest();",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const r=pm.response.json();",
+              "const required=[\"count_reports_by_category\"];",
+              "pm.test(\"업무 상태\",()=>pm.expect(r.status).to.eql(\"completed\"));",
+              "pm.test(\"Tool trace\",()=>{const found=r.tool_trace.filter(t=>t.status===\"found\").map(t=>t.tool);required.forEach(t=>pm.expect(found).to.include(t));});",
+              "pm.test(\"SQL result coverage\",()=>{const ids=r.tool_trace.filter(t=>t.tool!==\"rag_search\").map(t=>t.tool_call_id).sort();pm.expect(r.tool_results.map(t=>t.tool_call_id).sort()).to.eql(ids);});",
+              "pm.test(\"SQL 전용 source 없음\",()=>pm.expect(r.sources).to.eql([]));",
+              "pm.test(\"필수 Tool 및 Validation\",()=>{pm.expect(r.validation.citations_match_context).to.eql(true);pm.expect(r.validation.required_tools_observed).to.eql(true);pm.expect(r.tool_trace.every(t=>required.includes(t.tool))).to.eql(true);});",
+              "pm.test(\"고유 실행 ID와 SQL 결과 계약\",()=>{const calls=r.tool_trace.map(t=>t.tool_call_id);const results=r.tool_results.map(t=>t.tool_call_id);pm.expect(new Set(calls).size).to.eql(calls.length);pm.expect(new Set(results).size).to.eql(results.length);for(const x of r.tool_results){const t=r.tool_trace.find(y=>y.tool_call_id===x.tool_call_id);pm.expect(t.tool).to.eql(x.tool);pm.expect(t.status).to.eql(x.data.status);}});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "T06 · 제목에 \"{{keyword}}\"가 들어간 보고서를 찾아서 첫 번째 보고서의 상세 내용을 알려줘.",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/agent/ask",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"제목에 \\\"{{keyword}}\\\"가 들어간 보고서를 찾아서 첫 번째 보고서의 상세 내용을 알려줘.\",\n  \"category_code\": null\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.environment.get(\"allow_paid_llm\") !== \"true\") {",
+              "  console.warn(\"유료 LLM 요청: allow_paid_llm=true를 설정한 뒤 실행하세요.\");",
+              "  pm.execution.skipRequest();",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const r=pm.response.json();",
+              "const required=[\"search_by_title\", \"get_report_detail\"];",
+              "pm.test(\"업무 상태\",()=>pm.expect(r.status).to.eql(\"completed\"));",
+              "pm.test(\"Tool trace\",()=>{const found=r.tool_trace.filter(t=>t.status===\"found\").map(t=>t.tool);required.forEach(t=>pm.expect(found).to.include(t));});",
+              "pm.test(\"SQL result coverage\",()=>{const ids=r.tool_trace.filter(t=>t.tool!==\"rag_search\").map(t=>t.tool_call_id).sort();pm.expect(r.tool_results.map(t=>t.tool_call_id).sort()).to.eql(ids);});",
+              "pm.test(\"선행 ID\",()=>{const t=r.tool_results.find(x=>x.tool===\"search_by_title\");const d=r.tool_results.find(x=>x.tool===\"get_report_detail\");pm.expect(d.data.report_id).to.eql(t.data.rows[0].report_id);});",
+              "pm.test(\"SQL 전용 source 없음\",()=>pm.expect(r.sources).to.eql([]));",
+              "pm.test(\"필수 Tool 및 Validation\",()=>{pm.expect(r.validation.citations_match_context).to.eql(true);pm.expect(r.validation.required_tools_observed).to.eql(true);pm.expect(r.tool_trace.every(t=>required.includes(t.tool))).to.eql(true);});",
+              "pm.test(\"고유 실행 ID와 SQL 결과 계약\",()=>{const calls=r.tool_trace.map(t=>t.tool_call_id);const results=r.tool_results.map(t=>t.tool_call_id);pm.expect(new Set(calls).size).to.eql(calls.length);pm.expect(new Set(results).size).to.eql(results.length);for(const x of r.tool_results){const t=r.tool_trace.find(y=>y.tool_call_id===x.tool_call_id);pm.expect(t.tool).to.eql(x.tool);pm.expect(t.status).to.eql(x.data.status);}});",
+              "pm.test(\"제목 검색 계약\",()=>{for(const x of r.tool_results.filter(t=>t.tool===\"search_by_title\")){pm.expect(x.data.keyword).to.eql(pm.environment.get(\"keyword\"));pm.expect(x.data.rows.length).to.be.at.most(5);}});",
+              "pm.test(\"선행 결과 일치 및 순서\",()=>{const titles=r.tool_results.filter(x=>x.tool===\"search_by_title\"&&x.data.status===\"found\");const details=r.tool_results.filter(x=>x.tool===\"get_report_detail\"&&x.data.status===\"found\");const first=titles[0].data.rows[0].report_id;const order=r.tool_trace.map(x=>x.tool_call_id);pm.expect(titles.every(x=>x.data.rows[0].report_id===first)).to.eql(true);pm.expect(details.every(x=>x.data.report_id===first&&order.indexOf(titles[0].tool_call_id)<order.indexOf(x.tool_call_id))).to.eql(true);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "T07 · 보고서 {{report_id}}번의 핵심 내용과 현재 인덱싱 상태를 알려줘.",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/agent/ask",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"보고서 {{report_id}}번의 핵심 내용과 현재 인덱싱 상태를 알려줘.\",\n  \"category_code\": null\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.environment.get(\"allow_paid_llm\") !== \"true\") {",
+              "  console.warn(\"유료 LLM 요청: allow_paid_llm=true를 설정한 뒤 실행하세요.\");",
+              "  pm.execution.skipRequest();",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const r=pm.response.json();",
+              "const required=[\"rag_search\", \"lookup_status\"];",
+              "pm.test(\"업무 상태\",()=>pm.expect(r.status).to.eql(\"completed\"));",
+              "pm.test(\"Tool trace\",()=>{const found=r.tool_trace.filter(t=>t.status===\"found\").map(t=>t.tool);required.forEach(t=>pm.expect(found).to.include(t));});",
+              "pm.test(\"SQL result coverage\",()=>{const ids=r.tool_trace.filter(t=>t.tool!==\"rag_search\").map(t=>t.tool_call_id).sort();pm.expect(r.tool_results.map(t=>t.tool_call_id).sort()).to.eql(ids);});",
+              "pm.test(\"실제 보고서 ID\",()=>pm.expect(r.sources.map(x=>x.report_id)).to.eql([Number(pm.environment.get(\"report_id\"))]));",
+              "pm.test(\"필수 Tool 및 Validation\",()=>{pm.expect(r.validation.citations_match_context).to.eql(true);pm.expect(r.validation.required_tools_observed).to.eql(true);pm.expect(r.tool_trace.every(t=>required.includes(t.tool))).to.eql(true);});",
+              "pm.test(\"고유 실행 ID와 SQL 결과 계약\",()=>{const calls=r.tool_trace.map(t=>t.tool_call_id);const results=r.tool_results.map(t=>t.tool_call_id);pm.expect(new Set(calls).size).to.eql(calls.length);pm.expect(new Set(results).size).to.eql(results.length);for(const x of r.tool_results){const t=r.tool_trace.find(y=>y.tool_call_id===x.tool_call_id);pm.expect(t.tool).to.eql(x.tool);pm.expect(t.status).to.eql(x.data.status);}});",
+              "pm.test(\"조회 ID\",()=>{const id=Number(pm.environment.get(\"report_id\"));pm.expect(Number.isSafeInteger(id)).to.eql(true);for(const x of r.tool_results){if(x.tool===\"lookup_status\"||x.tool===\"get_report_detail\") pm.expect(x.data.report_id).to.eql(id);}});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "T08 · 보고서 {{missing_id}}번의 현재 인덱싱 상태를 알려줘.",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/agent/ask",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"보고서 {{missing_id}}번의 현재 인덱싱 상태를 알려줘.\",\n  \"category_code\": null\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.environment.get(\"allow_paid_llm\") !== \"true\") {",
+              "  console.warn(\"유료 LLM 요청: allow_paid_llm=true를 설정한 뒤 실행하세요.\");",
+              "  pm.execution.skipRequest();",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const r=pm.response.json();",
+              "const required=[\"lookup_status\"];",
+              "pm.test(\"업무 상태\",()=>pm.expect(r.status).to.eql(\"insufficient_evidence\"));",
+              "pm.test(\"Tool trace\",()=>{const found=r.tool_trace.filter(t=>t.status===\"not_found\").map(t=>t.tool);required.forEach(t=>pm.expect(found).to.include(t));});",
+              "pm.test(\"SQL result coverage\",()=>{const ids=r.tool_trace.filter(t=>t.tool!==\"rag_search\").map(t=>t.tool_call_id).sort();pm.expect(r.tool_results.map(t=>t.tool_call_id).sort()).to.eql(ids);});",
+              "pm.test(\"SQL 전용 source 없음\",()=>pm.expect(r.sources).to.eql([]));",
+              "pm.test(\"필수 Tool 및 Validation\",()=>{pm.expect(r.validation.citations_match_context).to.eql(true);pm.expect(r.validation.required_tools_observed).to.eql(true);pm.expect(r.tool_trace.every(t=>required.includes(t.tool))).to.eql(true);});",
+              "pm.test(\"고유 실행 ID와 SQL 결과 계약\",()=>{const calls=r.tool_trace.map(t=>t.tool_call_id);const results=r.tool_results.map(t=>t.tool_call_id);pm.expect(new Set(calls).size).to.eql(calls.length);pm.expect(new Set(results).size).to.eql(results.length);for(const x of r.tool_results){const t=r.tool_trace.find(y=>y.tool_call_id===x.tool_call_id);pm.expect(t.tool).to.eql(x.tool);pm.expect(t.status).to.eql(x.data.status);}});",
+              "pm.test(\"조회 ID\",()=>{const id=Number(pm.environment.get(\"missing_id\"));pm.expect(Number.isSafeInteger(id)).to.eql(true);for(const x of r.tool_results){if(x.tool===\"lookup_status\"||x.tool===\"get_report_detail\") pm.expect(x.data.report_id).to.eql(id);}});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "입력 오류 · 422",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/agent/ask",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"422\",()=>pm.response.to.have.status(422));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
