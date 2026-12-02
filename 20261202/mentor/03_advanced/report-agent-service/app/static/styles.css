@@ -1,0 +1,70 @@
+/* 외부 라이브러리 없이 기본적인 레이아웃만 구성 */
+* { box-sizing: border-box; }
+body { margin: 0; background: #f3f6fa; color: #1c2b40;
+       font: 16px/1.6 "Malgun Gothic", system-ui, sans-serif; }
+/* 최소 UI. 디자인은 AI Tool이 바꿔도 되지만 DOM의 업무 상태가 정확해야 한다. */
+main { max-width: 760px; margin: 24px auto; padding: 20px;
+       background: white; border: 1px solid #d7e0eb; border-radius: 10px; }
+h1 { font-size: 26px; margin: 0; }
+h2 { font-size: 17px; margin: 18px 0 8px; }
+.hint { color: #52657a; font-size: 13px; overflow-wrap: anywhere; }
+label { display: block; font-weight: bold; margin: 12px 0 5px; }
+select, textarea, button { font: inherit; }
+select, textarea { width: 100%; padding: 10px; border: 1px solid #9aadc2;
+                   border-radius: 5px; color: inherit; background: white; }
+textarea { resize: vertical; }
+button { margin-top: 10px; padding: 8px 20px; background: #244b78;
+         color: white; border: 0; border-radius: 5px; cursor: pointer; }
+/* JS의 setPending(true)에서 disabled 속성을 변경하면 이 표현이 적용된다. */
+button:disabled { opacity: .55; cursor: wait; }
+:focus-visible { outline: 3px solid #a45329; outline-offset: 2px; }
+/* app.js의 setNotice가 data-state 값을 바꾼다. 업무 상태·HTTP 실패를 색만이 아닌 텍스트로도 구분한다. */
+#notice { padding: 10px; background: #edf3f9; border-radius: 5px; }
+#notice[data-state="completed"] { background: #e7f3ee; color: #195d4e; }
+#notice[data-state="insufficient_evidence"], #notice[data-state="incomplete"] {
+  background: #fff3dd; color: #714712;
+}
+#notice[data-state="error"] { background: #fff0f1; color: #922d35; }
+#result { border-top: 1px solid #d7e0eb; }
+/* 모델 답변 및 본문 Preview 줄바꿈 유지. HTML 삽입을 위한 설정은 아니다. */
+.multiline { white-space: pre-wrap; overflow-wrap: anywhere; }
+/* 작은 화면에서도 결과 Table이 본문 전체를 밀어내지 않도록 내부 스크롤을 사용한다. */
+.table-wrap { overflow-x: auto; margin: 8px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { padding: 7px; text-align: left; border: 1px solid #d7e0eb;
+         vertical-align: top; overflow-wrap: anywhere; }
+th { background: #edf3f9; }
+.tool-result { border: 1px solid #d7e0eb; padding: 10px; margin: 8px 0; border-radius: 5px; }
+.tool-result h3 { font-size: 15px; margin: 0 0 5px; overflow-wrap: anywhere; }
+@media (max-width: 600px) { main { margin: 8px; padding: 12px; } }
+
+/* UI는 업무 창구: 메뉴, 폼, 목록, 결과만 단순하게 제공한다. */
+[hidden] { display:none !important; }
+main { max-width:1150px; }
+header { border-bottom:1px solid #d7e0eb; padding-bottom:8px; }
+header .hint { margin:4px 0; }
+.mode { color:#244b78;font-size:13px;margin:6px 0;font-weight:bold; }
+.tabs { display:flex; gap:8px; margin:10px 0 16px; flex-wrap:wrap; }
+.tabs button[aria-pressed=false], button.secondary { color:#244b78;background:#eaf1f8;border:1px solid #b9c9da; }
+button.danger { background:#982f38; }
+button { margin-top:0; padding:8px 13px; }
+input { width:100%; font:inherit; padding:9px; border:1px solid #9aadc2; border-radius:5px; }
+.bar { display:flex; gap:10px; flex-wrap:wrap; align-items:end; margin:9px 0; }
+.bar h2 { margin:0; flex:1; }
+.bar label { margin:0; }
+.bar .grow { flex:1; min-width:170px; }
+.summary { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px; }
+.summary article { border:1px solid #d7e0eb;border-radius:7px;background:#f8fafc;padding:9px 12px;font-size:14px; }
+.summary strong { display:block;font-size:19px; }
+.notice { padding:10px;background:#edf3f9;border-radius:5px;white-space:pre-wrap; }
+.notice[data-state=error] { color:#922d35;background:#fff0f1; }
+.section { border:1px solid #d7e0eb;padding:14px;border-radius:8px;margin-top:17px; }
+.section h2 { margin-top:0;overflow-wrap:anywhere; }
+.section h3 { font-size:15px;margin:12px 0 5px; }
+.section p { margin:6px 0; }
+.columns { display:grid;grid-template-columns:1fr 1fr;gap:10px; }
+.pager { justify-content:center;align-items:center;font-size:14px; }
+#report-rows button { padding:4px 10px;font-size:13px; }
+footer { border-top:1px solid #d7e0eb;margin-top:22px;padding-top:10px; }
+@media(max-width:650px) { .summary,.columns {grid-template-columns:1fr 1fr;} .bar>* {min-width:0;} main {margin:8px;padding:13px;} }
+@media(max-width:400px) { .summary,.columns {grid-template-columns:1fr;} }

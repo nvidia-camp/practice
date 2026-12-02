@@ -1,0 +1,238 @@
+{
+  "info": {
+    "name": "Day33 · Report AI API (조회 전용 예시)",
+    "description": "실제 8000 서버. Agent/RAG POST는 유료 호출 가능. 예시 63/RAG가 DB에 없으면 직접 변경. CRUD 쓰기는 Swagger 또는 --allow-db-write 실습 runner로 진행.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://127.0.0.1:8000/health"
+      },
+      "response": []
+    },
+    {
+      "name": "02 Schema check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://127.0.0.1:8000/api/v1/reports/schema-check"
+      },
+      "response": []
+    },
+    {
+      "name": "03 Report summary",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://127.0.0.1:8000/api/v1/reports/summary"
+      },
+      "response": []
+    },
+    {
+      "name": "04 Report list",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://127.0.0.1:8000/api/v1/reports?page=1&page_size=20"
+      },
+      "response": []
+    },
+    {
+      "name": "05 Detail 63",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://127.0.0.1:8000/api/v1/reports/63"
+      },
+      "response": []
+    },
+    {
+      "name": "06 Direct RAG 63",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8000/api/v1/rag/ask",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"보고서 63번의 핵심 내용을 알려줘.\",\n  \"category_code\": null\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "T01 Agent",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8000/api/v1/agent/ask",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"보고서 63번의 핵심 내용을 알려줘.\",\n  \"category_code\": null\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "T02 Agent",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8000/api/v1/agent/ask",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"보고서 63번의 현재 인덱싱 상태를 알려줘.\",\n  \"category_code\": null\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "T03 Agent",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8000/api/v1/agent/ask",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"제목에 \\\"RAG\\\"가 들어간 보고서를 찾아줘.\",\n  \"category_code\": null\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "T04 Agent",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8000/api/v1/agent/ask",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"보고서 63번의 상세 정보를 알려줘.\",\n  \"category_code\": null\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "T05 Agent",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8000/api/v1/agent/ask",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"보고서 유형별 등록 건수를 알려줘.\",\n  \"category_code\": null\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "T06 Agent",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8000/api/v1/agent/ask",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"제목에 \\\"RAG\\\"가 들어간 보고서를 찾아서 첫 번째 보고서의 상세 내용을 알려줘.\",\n  \"category_code\": null\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "T07 Agent",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8000/api/v1/agent/ask",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"보고서 63번의 핵심 내용과 현재 인덱싱 상태를 알려줘.\",\n  \"category_code\": null\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    }
+  ]
+}

@@ -1,0 +1,1643 @@
+{
+  "project": "Day33 Report AI Management Service",
+  "note": "강의용 가상 응답 및 실제 API schema",
+  "endpoint": "POST /api/v1/agent/ask",
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "AskRequest": {
+    "additionalProperties": false,
+    "properties": {
+      "question": {
+        "maxLength": 1000,
+        "minLength": 5,
+        "title": "Question",
+        "type": "string"
+      },
+      "category_code": {
+        "anyOf": [
+          {
+            "enum": [
+              "EXPERIMENT",
+              "DAILY_WORK",
+              "RESEARCH_PLAN",
+              "DATA_PROCESSING",
+              "PROMPT",
+              "MEETING"
+            ],
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Category Code"
+      }
+    },
+    "required": [
+      "question"
+    ],
+    "title": "AskRequest",
+    "type": "object"
+  },
+  "AskResponse": {
+    "$defs": {
+      "CountEvidence": {
+        "additionalProperties": false,
+        "properties": {
+          "tool": {
+            "const": "count_reports_by_category",
+            "title": "Tool",
+            "type": "string"
+          },
+          "tool_call_id": {
+            "title": "Tool Call Id",
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/$defs/CountResult"
+          }
+        },
+        "required": [
+          "tool",
+          "tool_call_id",
+          "data"
+        ],
+        "title": "CountEvidence",
+        "type": "object"
+      },
+      "CountResult": {
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "const": "found",
+            "title": "Status",
+            "type": "string"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/$defs/CountRow"
+            },
+            "title": "Rows",
+            "type": "array"
+          }
+        },
+        "required": [
+          "status",
+          "rows"
+        ],
+        "title": "CountResult",
+        "type": "object"
+      },
+      "CountRow": {
+        "additionalProperties": false,
+        "properties": {
+          "category_code": {
+            "enum": [
+              "EXPERIMENT",
+              "DAILY_WORK",
+              "RESEARCH_PLAN",
+              "DATA_PROCESSING",
+              "PROMPT",
+              "MEETING"
+            ],
+            "title": "Category Code",
+            "type": "string"
+          },
+          "report_count": {
+            "minimum": 0,
+            "title": "Report Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "category_code",
+          "report_count"
+        ],
+        "title": "CountRow",
+        "type": "object"
+      },
+      "DetailEvidence": {
+        "additionalProperties": false,
+        "properties": {
+          "tool": {
+            "const": "get_report_detail",
+            "title": "Tool",
+            "type": "string"
+          },
+          "tool_call_id": {
+            "title": "Tool Call Id",
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/$defs/DetailResult"
+          }
+        },
+        "required": [
+          "tool",
+          "tool_call_id",
+          "data"
+        ],
+        "title": "DetailEvidence",
+        "type": "object"
+      },
+      "DetailResult": {
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "enum": [
+              "found",
+              "not_found"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "report_id": {
+            "maximum": 9223372036854775807,
+            "minimum": 1,
+            "title": "Report Id",
+            "type": "integer"
+          },
+          "row": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/DetailRow"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "status",
+          "report_id"
+        ],
+        "title": "DetailResult",
+        "type": "object"
+      },
+      "DetailRow": {
+        "additionalProperties": false,
+        "properties": {
+          "report_id": {
+            "maximum": 9223372036854775807,
+            "minimum": 1,
+            "title": "Report Id",
+            "type": "integer"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "category_code": {
+            "enum": [
+              "EXPERIMENT",
+              "DAILY_WORK",
+              "RESEARCH_PLAN",
+              "DATA_PROCESSING",
+              "PROMPT",
+              "MEETING"
+            ],
+            "title": "Category Code",
+            "type": "string"
+          },
+          "revision": {
+            "minimum": 1,
+            "title": "Revision",
+            "type": "integer"
+          },
+          "content_preview": {
+            "maxLength": 3000,
+            "title": "Content Preview",
+            "type": "string"
+          },
+          "truncated": {
+            "title": "Truncated",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "report_id",
+          "title",
+          "category_code",
+          "revision",
+          "content_preview",
+          "truncated"
+        ],
+        "title": "DetailRow",
+        "type": "object"
+      },
+      "Source": {
+        "additionalProperties": false,
+        "properties": {
+          "source_id": {
+            "title": "Source Id",
+            "type": "string"
+          },
+          "report_id": {
+            "maximum": 9223372036854775807,
+            "minimum": 1,
+            "title": "Report Id",
+            "type": "integer"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "category_code": {
+            "enum": [
+              "EXPERIMENT",
+              "DAILY_WORK",
+              "RESEARCH_PLAN",
+              "DATA_PROCESSING",
+              "PROMPT",
+              "MEETING"
+            ],
+            "title": "Category Code",
+            "type": "string"
+          },
+          "revision": {
+            "minimum": 1,
+            "title": "Revision",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "source_id",
+          "report_id",
+          "title",
+          "category_code",
+          "revision"
+        ],
+        "title": "Source",
+        "type": "object"
+      },
+      "StatusEvidence": {
+        "additionalProperties": false,
+        "properties": {
+          "tool": {
+            "const": "lookup_status",
+            "title": "Tool",
+            "type": "string"
+          },
+          "tool_call_id": {
+            "title": "Tool Call Id",
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/$defs/StatusResult"
+          }
+        },
+        "required": [
+          "tool",
+          "tool_call_id",
+          "data"
+        ],
+        "title": "StatusEvidence",
+        "type": "object"
+      },
+      "StatusResult": {
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "enum": [
+              "found",
+              "not_found",
+              "error"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "report_id": {
+            "maximum": 9223372036854775807,
+            "minimum": 1,
+            "title": "Report Id",
+            "type": "integer"
+          },
+          "category_code": {
+            "anyOf": [
+              {
+                "enum": [
+                  "EXPERIMENT",
+                  "DAILY_WORK",
+                  "RESEARCH_PLAN",
+                  "DATA_PROCESSING",
+                  "PROMPT",
+                  "MEETING"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Category Code"
+          },
+          "index_status": {
+            "anyOf": [
+              {
+                "enum": [
+                  "pending",
+                  "ready",
+                  "failed"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Index Status"
+          },
+          "revision": {
+            "anyOf": [
+              {
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Revision"
+          },
+          "embedding_fresh": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Embedding Fresh"
+          }
+        },
+        "required": [
+          "status",
+          "report_id"
+        ],
+        "title": "StatusResult",
+        "type": "object"
+      },
+      "TitleEvidence": {
+        "additionalProperties": false,
+        "properties": {
+          "tool": {
+            "const": "search_by_title",
+            "title": "Tool",
+            "type": "string"
+          },
+          "tool_call_id": {
+            "title": "Tool Call Id",
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/$defs/TitleResult"
+          }
+        },
+        "required": [
+          "tool",
+          "tool_call_id",
+          "data"
+        ],
+        "title": "TitleEvidence",
+        "type": "object"
+      },
+      "TitleResult": {
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "enum": [
+              "found",
+              "not_found"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "keyword": {
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Keyword",
+            "type": "string"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/$defs/TitleRow"
+            },
+            "title": "Rows",
+            "type": "array"
+          }
+        },
+        "required": [
+          "status",
+          "keyword",
+          "rows"
+        ],
+        "title": "TitleResult",
+        "type": "object"
+      },
+      "TitleRow": {
+        "additionalProperties": false,
+        "properties": {
+          "report_id": {
+            "maximum": 9223372036854775807,
+            "minimum": 1,
+            "title": "Report Id",
+            "type": "integer"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "category_code": {
+            "enum": [
+              "EXPERIMENT",
+              "DAILY_WORK",
+              "RESEARCH_PLAN",
+              "DATA_PROCESSING",
+              "PROMPT",
+              "MEETING"
+            ],
+            "title": "Category Code",
+            "type": "string"
+          }
+        },
+        "required": [
+          "report_id",
+          "title",
+          "category_code"
+        ],
+        "title": "TitleRow",
+        "type": "object"
+      },
+      "Trace": {
+        "additionalProperties": false,
+        "properties": {
+          "tool_call_id": {
+            "title": "Tool Call Id",
+            "type": "string"
+          },
+          "tool": {
+            "enum": [
+              "rag_search",
+              "lookup_status",
+              "search_by_title",
+              "get_report_detail",
+              "count_reports_by_category"
+            ],
+            "title": "Tool",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "found",
+              "not_found",
+              "error"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tool_call_id",
+          "tool",
+          "status"
+        ],
+        "title": "Trace",
+        "type": "object"
+      },
+      "Validation": {
+        "additionalProperties": false,
+        "properties": {
+          "citations_match_context": {
+            "title": "Citations Match Context",
+            "type": "boolean"
+          },
+          "required_tools_observed": {
+            "title": "Required Tools Observed",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "citations_match_context",
+          "required_tools_observed"
+        ],
+        "title": "Validation",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "request_id": {
+        "title": "Request Id",
+        "type": "string"
+      },
+      "status": {
+        "enum": [
+          "completed",
+          "insufficient_evidence",
+          "incomplete"
+        ],
+        "title": "Status",
+        "type": "string"
+      },
+      "answer": {
+        "title": "Answer",
+        "type": "string"
+      },
+      "sources": {
+        "items": {
+          "$ref": "#/$defs/Source"
+        },
+        "title": "Sources",
+        "type": "array"
+      },
+      "tool_trace": {
+        "items": {
+          "$ref": "#/$defs/Trace"
+        },
+        "title": "Tool Trace",
+        "type": "array"
+      },
+      "tool_results": {
+        "items": {
+          "discriminator": {
+            "mapping": {
+              "count_reports_by_category": "#/$defs/CountEvidence",
+              "get_report_detail": "#/$defs/DetailEvidence",
+              "lookup_status": "#/$defs/StatusEvidence",
+              "search_by_title": "#/$defs/TitleEvidence"
+            },
+            "propertyName": "tool"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/StatusEvidence"
+            },
+            {
+              "$ref": "#/$defs/TitleEvidence"
+            },
+            {
+              "$ref": "#/$defs/DetailEvidence"
+            },
+            {
+              "$ref": "#/$defs/CountEvidence"
+            }
+          ]
+        },
+        "title": "Tool Results",
+        "type": "array"
+      },
+      "validation": {
+        "$ref": "#/$defs/Validation"
+      },
+      "latency_ms": {
+        "title": "Latency Ms",
+        "type": "number"
+      }
+    },
+    "required": [
+      "request_id",
+      "status",
+      "answer",
+      "sources",
+      "tool_trace",
+      "validation",
+      "latency_ms"
+    ],
+    "title": "AskResponse",
+    "type": "object"
+  },
+  "RagAskRequest": {
+    "additionalProperties": false,
+    "properties": {
+      "question": {
+        "maxLength": 300,
+        "minLength": 5,
+        "title": "Question",
+        "type": "string"
+      },
+      "category_code": {
+        "anyOf": [
+          {
+            "enum": [
+              "EXPERIMENT",
+              "DAILY_WORK",
+              "RESEARCH_PLAN",
+              "DATA_PROCESSING",
+              "PROMPT",
+              "MEETING"
+            ],
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Category Code"
+      }
+    },
+    "required": [
+      "question"
+    ],
+    "title": "RagAskRequest",
+    "type": "object"
+  },
+  "RagAskResponse": {
+    "$defs": {
+      "Source": {
+        "additionalProperties": false,
+        "properties": {
+          "source_id": {
+            "title": "Source Id",
+            "type": "string"
+          },
+          "report_id": {
+            "maximum": 9223372036854775807,
+            "minimum": 1,
+            "title": "Report Id",
+            "type": "integer"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "category_code": {
+            "enum": [
+              "EXPERIMENT",
+              "DAILY_WORK",
+              "RESEARCH_PLAN",
+              "DATA_PROCESSING",
+              "PROMPT",
+              "MEETING"
+            ],
+            "title": "Category Code",
+            "type": "string"
+          },
+          "revision": {
+            "minimum": 1,
+            "title": "Revision",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "source_id",
+          "report_id",
+          "title",
+          "category_code",
+          "revision"
+        ],
+        "title": "Source",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "request_id": {
+        "title": "Request Id",
+        "type": "string"
+      },
+      "status": {
+        "enum": [
+          "completed",
+          "insufficient_evidence"
+        ],
+        "title": "Status",
+        "type": "string"
+      },
+      "answer": {
+        "title": "Answer",
+        "type": "string"
+      },
+      "sources": {
+        "items": {
+          "$ref": "#/$defs/Source"
+        },
+        "title": "Sources",
+        "type": "array"
+      },
+      "latency_ms": {
+        "title": "Latency Ms",
+        "type": "number"
+      }
+    },
+    "required": [
+      "request_id",
+      "status",
+      "answer",
+      "sources",
+      "latency_ms"
+    ],
+    "title": "RagAskResponse",
+    "type": "object"
+  },
+  "request_examples": [
+    {
+      "question": "RAG 검색 품질 개선 관련 연구 내용을 알려줘.",
+      "category_code": null
+    },
+    {
+      "question": "보고서 63번의 현재 인덱싱 상태를 알려줘.",
+      "category_code": null
+    },
+    {
+      "question": "제목에 RAG가 들어간 보고서를 찾아줘.",
+      "category_code": null
+    },
+    {
+      "question": "보고서 63번의 상세 내용을 보여줘.",
+      "category_code": null
+    },
+    {
+      "question": "보고서 유형별 등록 건수를 알려줘.",
+      "category_code": null
+    },
+    {
+      "question": "제목에 RAG가 들어간 보고서를 찾아서 첫 번째 보고서의 상세 내용을 보여줘.",
+      "category_code": null
+    },
+    {
+      "question": "보고서 63번의 핵심 내용과 현재 인덱싱 상태를 알려줘.",
+      "category_code": null
+    }
+  ],
+  "response_examples": [
+    {
+      "case": "rag",
+      "http": 200,
+      "data": {
+        "request_id": "req-demo-001",
+        "status": "completed",
+        "answer": "검색 후보와 최종 근거를 분리해 평가합니다. [RPT-63]",
+        "sources": [
+          {
+            "source_id": "RPT-63",
+            "report_id": 63,
+            "title": "RAG 검색 품질 개선 계획 (예시)",
+            "category_code": "RESEARCH_PLAN",
+            "revision": 1
+          }
+        ],
+        "tool_trace": [
+          {
+            "tool_call_id": "call-01",
+            "tool": "rag_search",
+            "status": "found"
+          }
+        ],
+        "tool_results": [],
+        "validation": {
+          "citations_match_context": true,
+          "required_tools_observed": true
+        },
+        "latency_ms": 1240.0
+      }
+    },
+    {
+      "case": "status",
+      "http": 200,
+      "data": {
+        "request_id": "req-demo-002",
+        "status": "completed",
+        "answer": "보고서 63: index_status=ready, revision=1, embedding_fresh=true",
+        "sources": [],
+        "tool_trace": [
+          {
+            "tool_call_id": "call-01",
+            "tool": "lookup_status",
+            "status": "found"
+          }
+        ],
+        "tool_results": [
+          {
+            "tool": "lookup_status",
+            "tool_call_id": "call-01",
+            "data": {
+              "status": "found",
+              "report_id": 63,
+              "category_code": "RESEARCH_PLAN",
+              "index_status": "ready",
+              "revision": 1,
+              "embedding_fresh": true
+            }
+          }
+        ],
+        "validation": {
+          "citations_match_context": true,
+          "required_tools_observed": true
+        },
+        "latency_ms": 1240.0
+      }
+    },
+    {
+      "case": "title",
+      "http": 200,
+      "data": {
+        "request_id": "req-demo-003",
+        "status": "completed",
+        "answer": "제목 검색: 2건 반환 (최대 5건)",
+        "sources": [],
+        "tool_trace": [
+          {
+            "tool_call_id": "call-01",
+            "tool": "search_by_title",
+            "status": "found"
+          }
+        ],
+        "tool_results": [
+          {
+            "tool": "search_by_title",
+            "tool_call_id": "call-01",
+            "data": {
+              "status": "found",
+              "keyword": "RAG",
+              "rows": [
+                {
+                  "report_id": 63,
+                  "title": "RAG 검색 품질 개선 계획 (예시)",
+                  "category_code": "RESEARCH_PLAN"
+                },
+                {
+                  "report_id": 131,
+                  "title": "RAG 평가 보고서 (예시)",
+                  "category_code": "EXPERIMENT"
+                }
+              ]
+            }
+          }
+        ],
+        "validation": {
+          "citations_match_context": true,
+          "required_tools_observed": true
+        },
+        "latency_ms": 1240.0
+      }
+    },
+    {
+      "case": "detail",
+      "http": 200,
+      "data": {
+        "request_id": "req-demo-004",
+        "status": "completed",
+        "answer": "보고서 63 상세 정보: tool_results의 본문 preview 확인",
+        "sources": [],
+        "tool_trace": [
+          {
+            "tool_call_id": "call-01",
+            "tool": "get_report_detail",
+            "status": "found"
+          }
+        ],
+        "tool_results": [
+          {
+            "tool": "get_report_detail",
+            "tool_call_id": "call-01",
+            "data": {
+              "status": "found",
+              "report_id": 63,
+              "row": {
+                "report_id": 63,
+                "title": "RAG 검색 품질 개선 계획 (예시)",
+                "category_code": "RESEARCH_PLAN",
+                "revision": 1,
+                "content_preview": "검색 후보와 최종 근거를 구분하여 평가한다. (교육용 본문)",
+                "truncated": false
+              }
+            }
+          }
+        ],
+        "validation": {
+          "citations_match_context": true,
+          "required_tools_observed": true
+        },
+        "latency_ms": 1240.0
+      }
+    },
+    {
+      "case": "count",
+      "http": 200,
+      "data": {
+        "request_id": "req-demo-005",
+        "status": "completed",
+        "answer": "DAILY_WORK: 20건\n\nDATA_PROCESSING: 8건\n\nEXPERIMENT: 12건\n\nMEETING: 0건\n\nPROMPT: 15건\n\nRESEARCH_PLAN: 30건",
+        "sources": [],
+        "tool_trace": [
+          {
+            "tool_call_id": "call-01",
+            "tool": "count_reports_by_category",
+            "status": "found"
+          }
+        ],
+        "tool_results": [
+          {
+            "tool": "count_reports_by_category",
+            "tool_call_id": "call-01",
+            "data": {
+              "status": "found",
+              "rows": [
+                {
+                  "category_code": "DAILY_WORK",
+                  "report_count": 20
+                },
+                {
+                  "category_code": "DATA_PROCESSING",
+                  "report_count": 8
+                },
+                {
+                  "category_code": "EXPERIMENT",
+                  "report_count": 12
+                },
+                {
+                  "category_code": "MEETING",
+                  "report_count": 0
+                },
+                {
+                  "category_code": "PROMPT",
+                  "report_count": 15
+                },
+                {
+                  "category_code": "RESEARCH_PLAN",
+                  "report_count": 30
+                }
+              ]
+            }
+          }
+        ],
+        "validation": {
+          "citations_match_context": true,
+          "required_tools_observed": true
+        },
+        "latency_ms": 1240.0
+      }
+    },
+    {
+      "case": "seq",
+      "http": 200,
+      "data": {
+        "request_id": "req-demo-006",
+        "status": "completed",
+        "answer": "제목 검색: 2건 반환 (최대 5건)\n\n보고서 63 상세 정보: tool_results의 본문 preview 확인",
+        "sources": [],
+        "tool_trace": [
+          {
+            "tool_call_id": "call-01",
+            "tool": "search_by_title",
+            "status": "found"
+          },
+          {
+            "tool_call_id": "call-02",
+            "tool": "get_report_detail",
+            "status": "found"
+          }
+        ],
+        "tool_results": [
+          {
+            "tool": "search_by_title",
+            "tool_call_id": "call-01",
+            "data": {
+              "status": "found",
+              "keyword": "RAG",
+              "rows": [
+                {
+                  "report_id": 63,
+                  "title": "RAG 검색 품질 개선 계획 (예시)",
+                  "category_code": "RESEARCH_PLAN"
+                },
+                {
+                  "report_id": 131,
+                  "title": "RAG 평가 보고서 (예시)",
+                  "category_code": "EXPERIMENT"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "get_report_detail",
+            "tool_call_id": "call-02",
+            "data": {
+              "status": "found",
+              "report_id": 63,
+              "row": {
+                "report_id": 63,
+                "title": "RAG 검색 품질 개선 계획 (예시)",
+                "category_code": "RESEARCH_PLAN",
+                "revision": 1,
+                "content_preview": "검색 후보와 최종 근거를 구분하여 평가한다. (교육용 본문)",
+                "truncated": false
+              }
+            }
+          }
+        ],
+        "validation": {
+          "citations_match_context": true,
+          "required_tools_observed": true
+        },
+        "latency_ms": 1240.0
+      }
+    },
+    {
+      "case": "compound",
+      "http": 200,
+      "data": {
+        "request_id": "req-demo-007",
+        "status": "completed",
+        "answer": "검색 후보와 최종 근거를 분리해 평가합니다. [RPT-63]\n\n보고서 63: index_status=ready, revision=1, embedding_fresh=true",
+        "sources": [
+          {
+            "source_id": "RPT-63",
+            "report_id": 63,
+            "title": "RAG 검색 품질 개선 계획 (예시)",
+            "category_code": "RESEARCH_PLAN",
+            "revision": 1
+          }
+        ],
+        "tool_trace": [
+          {
+            "tool_call_id": "call-01",
+            "tool": "rag_search",
+            "status": "found"
+          },
+          {
+            "tool_call_id": "call-02",
+            "tool": "lookup_status",
+            "status": "found"
+          }
+        ],
+        "tool_results": [
+          {
+            "tool": "lookup_status",
+            "tool_call_id": "call-02",
+            "data": {
+              "status": "found",
+              "report_id": 63,
+              "category_code": "RESEARCH_PLAN",
+              "index_status": "ready",
+              "revision": 1,
+              "embedding_fresh": true
+            }
+          }
+        ],
+        "validation": {
+          "citations_match_context": true,
+          "required_tools_observed": true
+        },
+        "latency_ms": 1240.0
+      }
+    },
+    {
+      "case": "empty",
+      "http": 200,
+      "data": {
+        "request_id": "req-demo-008",
+        "status": "insufficient_evidence",
+        "answer": "조건에 맞는 조회 결과 또는 근거가 없습니다.",
+        "sources": [],
+        "tool_trace": [
+          {
+            "tool_call_id": "call-01",
+            "tool": "search_by_title",
+            "status": "not_found"
+          }
+        ],
+        "tool_results": [
+          {
+            "tool": "search_by_title",
+            "tool_call_id": "call-01",
+            "data": {
+              "status": "not_found",
+              "keyword": "NO_MATCH_DEMO",
+              "rows": []
+            }
+          }
+        ],
+        "validation": {
+          "citations_match_context": true,
+          "required_tools_observed": false
+        },
+        "latency_ms": 1200.0
+      }
+    },
+    {
+      "case": "reject",
+      "http": 200,
+      "data": {
+        "request_id": "req-demo-009",
+        "status": "incomplete",
+        "answer": "필요한 Tool 결과 또는 근거가 충분히 확인되지 않았습니다.",
+        "sources": [],
+        "tool_trace": [],
+        "tool_results": [],
+        "validation": {
+          "citations_match_context": true,
+          "required_tools_observed": false
+        },
+        "latency_ms": 1200.0
+      }
+    },
+    {
+      "case": "partial",
+      "http": 200,
+      "data": {
+        "request_id": "req-demo-010",
+        "status": "incomplete",
+        "answer": "필요한 Tool 결과 또는 근거가 충분히 확인되지 않았습니다.",
+        "sources": [],
+        "tool_trace": [
+          {
+            "tool_call_id": "call-01",
+            "tool": "lookup_status",
+            "status": "found"
+          }
+        ],
+        "tool_results": [
+          {
+            "tool": "lookup_status",
+            "tool_call_id": "call-01",
+            "data": {
+              "status": "found",
+              "report_id": 63,
+              "category_code": "RESEARCH_PLAN",
+              "index_status": "ready",
+              "revision": 1,
+              "embedding_fresh": true
+            }
+          }
+        ],
+        "validation": {
+          "citations_match_context": true,
+          "required_tools_observed": false
+        },
+        "latency_ms": 1240.0
+      }
+    },
+    {
+      "case": "invalid",
+      "http": 422,
+      "data": {
+        "error": {
+          "code": "VALIDATION_ERROR",
+          "message": "입력 형식과 범위를 확인하세요.",
+          "details": {
+            "reason": "invalid_report_id",
+            "retryable": false
+          }
+        }
+      }
+    },
+    {
+      "case": "timeout",
+      "http": 504,
+      "data": {
+        "error": {
+          "code": "LLM_TIMEOUT",
+          "message": "LLM 응답 시간이 초과되었습니다.",
+          "details": {
+            "reason": "timeout",
+            "retryable": true
+          }
+        }
+      }
+    },
+    {
+      "case": "db503",
+      "http": 503,
+      "data": {
+        "error": {
+          "code": "DB_UNAVAILABLE",
+          "message": "기존 report_agent_lab 연결·스키마·권한을 확인하세요.",
+          "details": {}
+        }
+      }
+    },
+    {
+      "case": "citation500",
+      "http": 500,
+      "data": {
+        "error": {
+          "code": "OUTPUT_CONTRACT_ERROR",
+          "message": "모델 출력 형식 또는 출처 계약 위반입니다.",
+          "details": {
+            "reason": "agent_citation",
+            "retryable": false
+          }
+        }
+      }
+    }
+  ],
+  "fixture_files": [
+    "fixtures/ui_cases.json",
+    "fixtures/extra_cases.json"
+  ],
+  "allowed_files": [
+    "app/static/index.html",
+    "app/static/styles.css",
+    "app/static/app.js"
+  ],
+  "ReportDraft": {
+    "additionalProperties": false,
+    "properties": {
+      "category_code": {
+        "enum": [
+          "EXPERIMENT",
+          "DAILY_WORK",
+          "RESEARCH_PLAN",
+          "DATA_PROCESSING",
+          "PROMPT",
+          "MEETING"
+        ],
+        "title": "Category Code",
+        "type": "string"
+      },
+      "title": {
+        "maxLength": 170,
+        "minLength": 1,
+        "title": "Title",
+        "type": "string"
+      },
+      "author": {
+        "maxLength": 100,
+        "minLength": 1,
+        "title": "Author",
+        "type": "string"
+      },
+      "content": {
+        "maxLength": 20000,
+        "minLength": 1,
+        "title": "Content",
+        "type": "string"
+      },
+      "overview": {
+        "maxLength": 1000,
+        "minLength": 10,
+        "title": "Overview",
+        "type": "string"
+      },
+      "details": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "title": "Details",
+        "type": "object"
+      }
+    },
+    "required": [
+      "category_code",
+      "title",
+      "author",
+      "content",
+      "overview",
+      "details"
+    ],
+    "title": "ReportDraft",
+    "type": "object"
+  },
+  "ReportUpdate": {
+    "additionalProperties": false,
+    "properties": {
+      "category_code": {
+        "enum": [
+          "EXPERIMENT",
+          "DAILY_WORK",
+          "RESEARCH_PLAN",
+          "DATA_PROCESSING",
+          "PROMPT",
+          "MEETING"
+        ],
+        "title": "Category Code",
+        "type": "string"
+      },
+      "title": {
+        "maxLength": 170,
+        "minLength": 1,
+        "title": "Title",
+        "type": "string"
+      },
+      "author": {
+        "maxLength": 100,
+        "minLength": 1,
+        "title": "Author",
+        "type": "string"
+      },
+      "content": {
+        "maxLength": 20000,
+        "minLength": 1,
+        "title": "Content",
+        "type": "string"
+      },
+      "overview": {
+        "maxLength": 1000,
+        "minLength": 10,
+        "title": "Overview",
+        "type": "string"
+      },
+      "details": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "title": "Details",
+        "type": "object"
+      },
+      "revision": {
+        "maximum": 2147483647,
+        "minimum": 1,
+        "title": "Revision",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "category_code",
+      "title",
+      "author",
+      "content",
+      "overview",
+      "details",
+      "revision"
+    ],
+    "title": "ReportUpdate",
+    "type": "object"
+  },
+  "ReportDetail": {
+    "additionalProperties": false,
+    "properties": {
+      "report_id": {
+        "maximum": 9223372036854775807,
+        "minimum": 1,
+        "title": "Report Id",
+        "type": "integer"
+      },
+      "title": {
+        "title": "Title",
+        "type": "string"
+      },
+      "category_code": {
+        "enum": [
+          "EXPERIMENT",
+          "DAILY_WORK",
+          "RESEARCH_PLAN",
+          "DATA_PROCESSING",
+          "PROMPT",
+          "MEETING"
+        ],
+        "title": "Category Code",
+        "type": "string"
+      },
+      "revision": {
+        "maximum": 2147483647,
+        "minimum": 1,
+        "title": "Revision",
+        "type": "integer"
+      },
+      "index_status": {
+        "enum": [
+          "pending",
+          "ready",
+          "failed"
+        ],
+        "title": "Index Status",
+        "type": "string"
+      },
+      "embedding_fresh": {
+        "title": "Embedding Fresh",
+        "type": "boolean"
+      },
+      "editable": {
+        "title": "Editable",
+        "type": "boolean"
+      },
+      "author": {
+        "title": "Author",
+        "type": "string"
+      },
+      "content": {
+        "title": "Content",
+        "type": "string"
+      },
+      "overview": {
+        "title": "Overview",
+        "type": "string"
+      },
+      "details": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "title": "Details",
+        "type": "object"
+      },
+      "active_version_no": {
+        "anyOf": [
+          {
+            "maximum": 2147483647,
+            "minimum": 1,
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Active Version No"
+      }
+    },
+    "required": [
+      "report_id",
+      "title",
+      "category_code",
+      "revision",
+      "index_status",
+      "embedding_fresh",
+      "editable",
+      "author",
+      "content",
+      "overview",
+      "details"
+    ],
+    "title": "ReportDetail",
+    "type": "object"
+  },
+  "ReportList": {
+    "$defs": {
+      "ReportRow": {
+        "additionalProperties": false,
+        "properties": {
+          "report_id": {
+            "maximum": 9223372036854775807,
+            "minimum": 1,
+            "title": "Report Id",
+            "type": "integer"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "category_code": {
+            "enum": [
+              "EXPERIMENT",
+              "DAILY_WORK",
+              "RESEARCH_PLAN",
+              "DATA_PROCESSING",
+              "PROMPT",
+              "MEETING"
+            ],
+            "title": "Category Code",
+            "type": "string"
+          },
+          "revision": {
+            "maximum": 2147483647,
+            "minimum": 1,
+            "title": "Revision",
+            "type": "integer"
+          },
+          "index_status": {
+            "enum": [
+              "pending",
+              "ready",
+              "failed"
+            ],
+            "title": "Index Status",
+            "type": "string"
+          },
+          "embedding_fresh": {
+            "title": "Embedding Fresh",
+            "type": "boolean"
+          },
+          "editable": {
+            "title": "Editable",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "report_id",
+          "title",
+          "category_code",
+          "revision",
+          "index_status",
+          "embedding_fresh",
+          "editable"
+        ],
+        "title": "ReportRow",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "rows": {
+        "items": {
+          "$ref": "#/$defs/ReportRow"
+        },
+        "title": "Rows",
+        "type": "array"
+      },
+      "total": {
+        "minimum": 0,
+        "title": "Total",
+        "type": "integer"
+      },
+      "page": {
+        "minimum": 1,
+        "title": "Page",
+        "type": "integer"
+      },
+      "page_size": {
+        "maximum": 100,
+        "minimum": 1,
+        "title": "Page Size",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "rows",
+      "total",
+      "page",
+      "page_size"
+    ],
+    "title": "ReportList",
+    "type": "object"
+  },
+  "ReportSummary": {
+    "$defs": {
+      "CategorySummary": {
+        "additionalProperties": false,
+        "properties": {
+          "category_code": {
+            "enum": [
+              "EXPERIMENT",
+              "DAILY_WORK",
+              "RESEARCH_PLAN",
+              "DATA_PROCESSING",
+              "PROMPT",
+              "MEETING"
+            ],
+            "title": "Category Code",
+            "type": "string"
+          },
+          "report_count": {
+            "minimum": 0,
+            "title": "Report Count",
+            "type": "integer"
+          },
+          "fresh_count": {
+            "minimum": 0,
+            "title": "Fresh Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "category_code",
+          "report_count",
+          "fresh_count"
+        ],
+        "title": "CategorySummary",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "rows": {
+        "items": {
+          "$ref": "#/$defs/CategorySummary"
+        },
+        "title": "Rows",
+        "type": "array"
+      }
+    },
+    "required": [
+      "rows"
+    ],
+    "title": "ReportSummary",
+    "type": "object"
+  },
+  "IndexRequest": {
+    "additionalProperties": false,
+    "properties": {
+      "revision": {
+        "maximum": 2147483647,
+        "minimum": 1,
+        "title": "Revision",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "revision"
+    ],
+    "title": "IndexRequest",
+    "type": "object"
+  },
+  "report_endpoints": [
+    "GET /api/v1/reports",
+    "GET /api/v1/reports/{id}",
+    "POST /api/v1/reports",
+    "PUT /api/v1/reports/{id}",
+    "DELETE /api/v1/reports/{id}?revision=1",
+    "GET /api/v1/reports/summary",
+    "POST /api/v1/reports/{id}/index",
+    "GET /api/v1/reports/{id}/index-status"
+  ]
+}

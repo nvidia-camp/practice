@@ -1,0 +1,716 @@
+[
+  {
+    "id": "rag",
+    "label": "의미 검색",
+    "question": "RAG 검색 품질 개선 관련 연구 내용을 알려줘.",
+    "http": 200,
+    "data": {
+      "request_id": "req-demo-001",
+      "status": "completed",
+      "answer": "검색 후보와 최종 근거를 분리해 평가합니다. [RPT-63]",
+      "sources": [
+        {
+          "source_id": "RPT-63",
+          "report_id": 63,
+          "title": "RAG 검색 품질 개선 계획 (예시)",
+          "category_code": "RESEARCH_PLAN",
+          "revision": 1
+        }
+      ],
+      "tool_trace": [
+        {
+          "tool_call_id": "call-01",
+          "tool": "rag_search",
+          "status": "found"
+        }
+      ],
+      "tool_results": [],
+      "validation": {
+        "citations_match_context": true,
+        "required_tools_observed": true
+      },
+      "latency_ms": 1240.0
+    }
+  },
+  {
+    "id": "status",
+    "label": "상태 조회",
+    "question": "보고서 63번의 현재 인덱싱 상태를 알려줘.",
+    "http": 200,
+    "data": {
+      "request_id": "req-demo-002",
+      "status": "completed",
+      "answer": "보고서 63: index_status=ready, revision=1, embedding_fresh=true",
+      "sources": [],
+      "tool_trace": [
+        {
+          "tool_call_id": "call-01",
+          "tool": "lookup_status",
+          "status": "found"
+        }
+      ],
+      "tool_results": [
+        {
+          "tool": "lookup_status",
+          "tool_call_id": "call-01",
+          "data": {
+            "status": "found",
+            "report_id": 63,
+            "category_code": "RESEARCH_PLAN",
+            "index_status": "ready",
+            "revision": 1,
+            "embedding_fresh": true
+          }
+        }
+      ],
+      "validation": {
+        "citations_match_context": true,
+        "required_tools_observed": true
+      },
+      "latency_ms": 1240.0
+    }
+  },
+  {
+    "id": "title",
+    "label": "제목 검색",
+    "question": "제목에 RAG가 들어간 보고서를 찾아줘.",
+    "http": 200,
+    "data": {
+      "request_id": "req-demo-003",
+      "status": "completed",
+      "answer": "제목 검색: 2건 반환 (최대 5건)",
+      "sources": [],
+      "tool_trace": [
+        {
+          "tool_call_id": "call-01",
+          "tool": "search_by_title",
+          "status": "found"
+        }
+      ],
+      "tool_results": [
+        {
+          "tool": "search_by_title",
+          "tool_call_id": "call-01",
+          "data": {
+            "status": "found",
+            "keyword": "RAG",
+            "rows": [
+              {
+                "report_id": 63,
+                "title": "RAG 검색 품질 개선 계획 (예시)",
+                "category_code": "RESEARCH_PLAN"
+              },
+              {
+                "report_id": 131,
+                "title": "RAG 평가 보고서 (예시)",
+                "category_code": "EXPERIMENT"
+              }
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "citations_match_context": true,
+        "required_tools_observed": true
+      },
+      "latency_ms": 1240.0
+    }
+  },
+  {
+    "id": "detail",
+    "label": "상세 조회",
+    "question": "보고서 63번의 상세 내용을 보여줘.",
+    "http": 200,
+    "data": {
+      "request_id": "req-demo-004",
+      "status": "completed",
+      "answer": "보고서 63 상세 정보: tool_results의 본문 preview 확인",
+      "sources": [],
+      "tool_trace": [
+        {
+          "tool_call_id": "call-01",
+          "tool": "get_report_detail",
+          "status": "found"
+        }
+      ],
+      "tool_results": [
+        {
+          "tool": "get_report_detail",
+          "tool_call_id": "call-01",
+          "data": {
+            "status": "found",
+            "report_id": 63,
+            "row": {
+              "report_id": 63,
+              "title": "RAG 검색 품질 개선 계획 (예시)",
+              "category_code": "RESEARCH_PLAN",
+              "revision": 1,
+              "content_preview": "검색 후보와 최종 근거를 구분하여 평가한다. (교육용 본문)",
+              "truncated": false
+            }
+          }
+        }
+      ],
+      "validation": {
+        "citations_match_context": true,
+        "required_tools_observed": true
+      },
+      "latency_ms": 1240.0
+    }
+  },
+  {
+    "id": "count",
+    "label": "건수 집계",
+    "question": "보고서 유형별 등록 건수를 알려줘.",
+    "http": 200,
+    "data": {
+      "request_id": "req-demo-005",
+      "status": "completed",
+      "answer": "DAILY_WORK: 20건\n\nDATA_PROCESSING: 8건\n\nEXPERIMENT: 12건\n\nMEETING: 0건\n\nPROMPT: 15건\n\nRESEARCH_PLAN: 30건",
+      "sources": [],
+      "tool_trace": [
+        {
+          "tool_call_id": "call-01",
+          "tool": "count_reports_by_category",
+          "status": "found"
+        }
+      ],
+      "tool_results": [
+        {
+          "tool": "count_reports_by_category",
+          "tool_call_id": "call-01",
+          "data": {
+            "status": "found",
+            "rows": [
+              {
+                "category_code": "DAILY_WORK",
+                "report_count": 20
+              },
+              {
+                "category_code": "DATA_PROCESSING",
+                "report_count": 8
+              },
+              {
+                "category_code": "EXPERIMENT",
+                "report_count": 12
+              },
+              {
+                "category_code": "MEETING",
+                "report_count": 0
+              },
+              {
+                "category_code": "PROMPT",
+                "report_count": 15
+              },
+              {
+                "category_code": "RESEARCH_PLAN",
+                "report_count": 30
+              }
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "citations_match_context": true,
+        "required_tools_observed": true
+      },
+      "latency_ms": 1240.0
+    }
+  },
+  {
+    "id": "seq",
+    "label": "제목 → 상세",
+    "question": "제목에 RAG가 들어간 보고서를 찾아서 첫 번째 보고서의 상세 내용을 보여줘.",
+    "http": 200,
+    "data": {
+      "request_id": "req-demo-006",
+      "status": "completed",
+      "answer": "제목 검색: 2건 반환 (최대 5건)\n\n보고서 63 상세 정보: tool_results의 본문 preview 확인",
+      "sources": [],
+      "tool_trace": [
+        {
+          "tool_call_id": "call-01",
+          "tool": "search_by_title",
+          "status": "found"
+        },
+        {
+          "tool_call_id": "call-02",
+          "tool": "get_report_detail",
+          "status": "found"
+        }
+      ],
+      "tool_results": [
+        {
+          "tool": "search_by_title",
+          "tool_call_id": "call-01",
+          "data": {
+            "status": "found",
+            "keyword": "RAG",
+            "rows": [
+              {
+                "report_id": 63,
+                "title": "RAG 검색 품질 개선 계획 (예시)",
+                "category_code": "RESEARCH_PLAN"
+              },
+              {
+                "report_id": 131,
+                "title": "RAG 평가 보고서 (예시)",
+                "category_code": "EXPERIMENT"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "get_report_detail",
+          "tool_call_id": "call-02",
+          "data": {
+            "status": "found",
+            "report_id": 63,
+            "row": {
+              "report_id": 63,
+              "title": "RAG 검색 품질 개선 계획 (예시)",
+              "category_code": "RESEARCH_PLAN",
+              "revision": 1,
+              "content_preview": "검색 후보와 최종 근거를 구분하여 평가한다. (교육용 본문)",
+              "truncated": false
+            }
+          }
+        }
+      ],
+      "validation": {
+        "citations_match_context": true,
+        "required_tools_observed": true
+      },
+      "latency_ms": 1240.0
+    }
+  },
+  {
+    "id": "compound",
+    "label": "내용 + 상태",
+    "question": "보고서 63번의 핵심 내용과 현재 인덱싱 상태를 알려줘.",
+    "http": 200,
+    "data": {
+      "request_id": "req-demo-007",
+      "status": "completed",
+      "answer": "검색 후보와 최종 근거를 분리해 평가합니다. [RPT-63]\n\n보고서 63: index_status=ready, revision=1, embedding_fresh=true",
+      "sources": [
+        {
+          "source_id": "RPT-63",
+          "report_id": 63,
+          "title": "RAG 검색 품질 개선 계획 (예시)",
+          "category_code": "RESEARCH_PLAN",
+          "revision": 1
+        }
+      ],
+      "tool_trace": [
+        {
+          "tool_call_id": "call-01",
+          "tool": "rag_search",
+          "status": "found"
+        },
+        {
+          "tool_call_id": "call-02",
+          "tool": "lookup_status",
+          "status": "found"
+        }
+      ],
+      "tool_results": [
+        {
+          "tool": "lookup_status",
+          "tool_call_id": "call-02",
+          "data": {
+            "status": "found",
+            "report_id": 63,
+            "category_code": "RESEARCH_PLAN",
+            "index_status": "ready",
+            "revision": 1,
+            "embedding_fresh": true
+          }
+        }
+      ],
+      "validation": {
+        "citations_match_context": true,
+        "required_tools_observed": true
+      },
+      "latency_ms": 1240.0
+    }
+  },
+  {
+    "id": "empty",
+    "label": "검색 결과 없음",
+    "question": "제목에 \"NO_MATCH_DEMO\"가 들어간 보고서를 찾아서 첫 번째 보고서의 상세 내용을 보여줘.",
+    "http": 200,
+    "data": {
+      "request_id": "req-demo-008",
+      "status": "insufficient_evidence",
+      "answer": "조건에 맞는 조회 결과 또는 근거가 없습니다.",
+      "sources": [],
+      "tool_trace": [
+        {
+          "tool_call_id": "call-01",
+          "tool": "search_by_title",
+          "status": "not_found"
+        }
+      ],
+      "tool_results": [
+        {
+          "tool": "search_by_title",
+          "tool_call_id": "call-01",
+          "data": {
+            "status": "not_found",
+            "keyword": "NO_MATCH_DEMO",
+            "rows": []
+          }
+        }
+      ],
+      "validation": {
+        "citations_match_context": true,
+        "required_tools_observed": false
+      },
+      "latency_ms": 1200.0
+    }
+  },
+  {
+    "id": "reject",
+    "label": "업무 미완료",
+    "question": "보고서 63번의 현재 인덱싱 상태를 알려줘.",
+    "http": 200,
+    "data": {
+      "request_id": "req-demo-009",
+      "status": "incomplete",
+      "answer": "필요한 Tool 결과 또는 근거가 충분히 확인되지 않았습니다.",
+      "sources": [],
+      "tool_trace": [],
+      "tool_results": [],
+      "validation": {
+        "citations_match_context": true,
+        "required_tools_observed": false
+      },
+      "latency_ms": 1200.0
+    }
+  },
+  {
+    "id": "partial",
+    "label": "부분 결과 있음",
+    "question": "보고서 63번의 핵심 내용과 현재 인덱싱 상태를 알려줘.",
+    "http": 200,
+    "data": {
+      "request_id": "req-demo-010",
+      "status": "incomplete",
+      "answer": "필요한 Tool 결과 또는 근거가 충분히 확인되지 않았습니다.",
+      "sources": [],
+      "tool_trace": [
+        {
+          "tool_call_id": "call-01",
+          "tool": "lookup_status",
+          "status": "found"
+        }
+      ],
+      "tool_results": [
+        {
+          "tool": "lookup_status",
+          "tool_call_id": "call-01",
+          "data": {
+            "status": "found",
+            "report_id": 63,
+            "category_code": "RESEARCH_PLAN",
+            "index_status": "ready",
+            "revision": 1,
+            "embedding_fresh": true
+          }
+        }
+      ],
+      "validation": {
+        "citations_match_context": true,
+        "required_tools_observed": false
+      },
+      "latency_ms": 1240.0
+    }
+  },
+  {
+    "id": "invalid",
+    "label": "입력 오류 · 422",
+    "question": "보고서 0번의 상세 내용을 보여줘.",
+    "http": 422,
+    "data": {
+      "error": {
+        "code": "VALIDATION_ERROR",
+        "message": "입력 형식과 범위를 확인하세요.",
+        "details": {
+          "reason": "invalid_report_id",
+          "retryable": false
+        }
+      }
+    }
+  },
+  {
+    "id": "timeout",
+    "label": "LLM Timeout · 504",
+    "question": "보고서 63번의 현재 인덱싱 상태를 알려줘.",
+    "http": 504,
+    "data": {
+      "error": {
+        "code": "LLM_TIMEOUT",
+        "message": "LLM 응답 시간이 초과되었습니다.",
+        "details": {
+          "reason": "timeout",
+          "retryable": true
+        }
+      }
+    }
+  },
+  {
+    "id": "network",
+    "label": "네트워크 오류",
+    "question": "보고서 유형별 등록 건수를 알려줘.",
+    "http": 0,
+    "data": null
+  },
+  {
+    "id": "badjson",
+    "label": "JSON 아님",
+    "question": "보고서 유형별 등록 건수를 알려줘.",
+    "http": 200,
+    "badjson": true,
+    "data": null
+  },
+  {
+    "id": "db503",
+    "label": "DB 오류 · 503",
+    "question": "보고서 유형별 등록 건수를 알려줘.",
+    "http": 503,
+    "data": {
+      "error": {
+        "code": "DB_UNAVAILABLE",
+        "message": "기존 report_agent_lab 연결·스키마·권한을 확인하세요.",
+        "details": {}
+      }
+    }
+  },
+  {
+    "id": "citation500",
+    "label": "출처 검증 오류 · 500",
+    "question": "RAG 검색 품질 개선 관련 연구 내용을 알려줘.",
+    "http": 500,
+    "data": {
+      "error": {
+        "code": "OUTPUT_CONTRACT_ERROR",
+        "message": "모델 출력 형식 또는 출처 계약 위반입니다.",
+        "details": {
+          "reason": "agent_citation",
+          "retryable": false
+        }
+      }
+    }
+  },
+  {
+    "id": "xss",
+    "label": "본문의 HTML 문자 · 안전 표시",
+    "question": "보고서 63번의 상세 내용을 보여줘.",
+    "http": 200,
+    "data": {
+      "request_id": "req-demo-004",
+      "status": "completed",
+      "answer": "보고서 63 상세 정보: tool_results의 본문 preview 확인",
+      "sources": [],
+      "tool_trace": [
+        {
+          "tool_call_id": "call-01",
+          "tool": "get_report_detail",
+          "status": "found"
+        }
+      ],
+      "tool_results": [
+        {
+          "tool": "get_report_detail",
+          "tool_call_id": "call-01",
+          "data": {
+            "status": "found",
+            "report_id": 63,
+            "row": {
+              "report_id": 63,
+              "title": "RAG 검색 품질 개선 계획 (예시)",
+              "category_code": "RESEARCH_PLAN",
+              "revision": 1,
+              "content_preview": "<img src=x onerror=\"alert(1)\">\nHTML이 아닌 텍스트로 표시됩니다.",
+              "truncated": false
+            }
+          }
+        }
+      ],
+      "validation": {
+        "citations_match_context": true,
+        "required_tools_observed": true
+      },
+      "latency_ms": 1240.0
+    }
+  },
+  {
+    "id": "bigint",
+    "label": "안전 정수 범위 초과",
+    "question": "보고서 9223372036854775807번의 상세 내용을 보여줘.",
+    "http": 200,
+    "data": {
+      "request_id": "req-demo-004",
+      "status": "completed",
+      "answer": "보고서 9223372036854775807 상세 정보: tool_results의 본문 preview 확인",
+      "sources": [],
+      "tool_trace": [
+        {
+          "tool_call_id": "call-01",
+          "tool": "get_report_detail",
+          "status": "found"
+        }
+      ],
+      "tool_results": [
+        {
+          "tool": "get_report_detail",
+          "tool_call_id": "call-01",
+          "data": {
+            "status": "found",
+            "report_id": 9223372036854775807,
+            "row": {
+              "report_id": 9223372036854775807,
+              "title": "RAG 검색 품질 개선 계획 (예시)",
+              "category_code": "RESEARCH_PLAN",
+              "revision": 1,
+              "content_preview": "검색 후보와 최종 근거를 구분하여 평가한다. (교육용 본문)",
+              "truncated": false
+            }
+          }
+        }
+      ],
+      "validation": {
+        "citations_match_context": true,
+        "required_tools_observed": true
+      },
+      "latency_ms": 1240.0
+    }
+  },
+  {
+    "id": "badshape",
+    "label": "JSON 구조 오류 · 집계 필드 누락",
+    "question": "보고서 유형별 등록 건수를 알려줘.",
+    "http": 200,
+    "data": {
+      "request_id": "req-demo-005",
+      "status": "completed",
+      "answer": "DAILY_WORK: 20건\n\nDATA_PROCESSING: 8건\n\nEXPERIMENT: 12건\n\nMEETING: 0건\n\nPROMPT: 15건\n\nRESEARCH_PLAN: 30건",
+      "sources": [],
+      "tool_trace": [
+        {
+          "tool_call_id": "call-01",
+          "tool": "count_reports_by_category",
+          "status": "found"
+        }
+      ],
+      "tool_results": [
+        {
+          "tool": "count_reports_by_category",
+          "tool_call_id": "call-01",
+          "data": {
+            "status": "found",
+            "rows": [
+              {
+                "category_code": "DAILY_WORK"
+              },
+              {
+                "category_code": "DATA_PROCESSING",
+                "report_count": 8
+              },
+              {
+                "category_code": "EXPERIMENT",
+                "report_count": 12
+              },
+              {
+                "category_code": "MEETING",
+                "report_count": 0
+              },
+              {
+                "category_code": "PROMPT",
+                "report_count": 15
+              },
+              {
+                "category_code": "RESEARCH_PLAN",
+                "report_count": 30
+              }
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "citations_match_context": true,
+        "required_tools_observed": true
+      },
+      "latency_ms": 1240.0
+    }
+  },
+  {
+    "id": "bodyfail",
+    "label": "응답 Body 읽기 실패",
+    "question": "보고서 유형별 등록 건수를 알려줘.",
+    "http": 200,
+    "data": {
+      "request_id": "req-demo-005",
+      "status": "completed",
+      "answer": "DAILY_WORK: 20건\n\nDATA_PROCESSING: 8건\n\nEXPERIMENT: 12건\n\nMEETING: 0건\n\nPROMPT: 15건\n\nRESEARCH_PLAN: 30건",
+      "sources": [],
+      "tool_trace": [
+        {
+          "tool_call_id": "call-01",
+          "tool": "count_reports_by_category",
+          "status": "found"
+        }
+      ],
+      "tool_results": [
+        {
+          "tool": "count_reports_by_category",
+          "tool_call_id": "call-01",
+          "data": {
+            "status": "found",
+            "rows": [
+              {
+                "category_code": "DAILY_WORK",
+                "report_count": 20
+              },
+              {
+                "category_code": "DATA_PROCESSING",
+                "report_count": 8
+              },
+              {
+                "category_code": "EXPERIMENT",
+                "report_count": 12
+              },
+              {
+                "category_code": "MEETING",
+                "report_count": 0
+              },
+              {
+                "category_code": "PROMPT",
+                "report_count": 15
+              },
+              {
+                "category_code": "RESEARCH_PLAN",
+                "report_count": 30
+              }
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "citations_match_context": true,
+        "required_tools_observed": true
+      },
+      "latency_ms": 1240.0
+    },
+    "bodyfail": true
+  },
+  {
+    "id": "httphtml",
+    "label": "HTTP 503 · HTML 오류 Body",
+    "question": "보고서 유형별 등록 건수를 알려줘.",
+    "http": 503,
+    "data": null,
+    "badjson": true
+  }
+]

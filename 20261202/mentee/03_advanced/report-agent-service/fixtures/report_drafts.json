@@ -1,0 +1,73 @@
+[
+  {
+    "category_code": "EXPERIMENT",
+    "title": "Day33 통합 검증 보고서",
+    "author": "Day33 실습",
+    "content": "교육용 보고서: 검색 근거를 확인하고 실제 API와 임베딩의 결과를 검증한다.",
+    "overview": "교육용 보고서의 검색 근거 인용 및 API 통합 검증을 수행한다.",
+    "details": {
+      "experiment_date": "2026-12-02",
+      "hypothesis": "동일 평가 조건을 사용한다.",
+      "result_summary": "근거 표시를 검증했다."
+    }
+  },
+  {
+    "category_code": "DAILY_WORK",
+    "title": "Day33 통합 검증 보고서",
+    "author": "Day33 실습",
+    "content": "교육용 보고서: 검색 근거를 확인하고 실제 API와 임베딩의 결과를 검증한다.",
+    "overview": "교육용 보고서의 검색 근거 인용 및 API 통합 검증을 수행한다.",
+    "details": {
+      "work_date": "2026-12-02",
+      "progress": "API 연결 및 RAG 검증",
+      "blockers": ""
+    }
+  },
+  {
+    "category_code": "RESEARCH_PLAN",
+    "title": "Day33 통합 검증 보고서",
+    "author": "Day33 실습",
+    "content": "교육용 보고서: 검색 근거를 확인하고 실제 API와 임베딩의 결과를 검증한다.",
+    "overview": "교육용 보고서의 검색 근거 인용 및 API 통합 검증을 수행한다.",
+    "details": {
+      "research_goal": "검색 근거 정확도 향상",
+      "methodology": "기준선과 비교군 평가",
+      "target_date": "2026-12-31"
+    }
+  },
+  {
+    "category_code": "DATA_PROCESSING",
+    "title": "Day33 통합 검증 보고서",
+    "author": "Day33 실습",
+    "content": "교육용 보고서: 검색 근거를 확인하고 실제 API와 임베딩의 결과를 검증한다.",
+    "overview": "교육용 보고서의 검색 근거 인용 및 API 통합 검증을 수행한다.",
+    "details": {
+      "dataset_name": "교육용 가상 데이터",
+      "processing_steps": "정제 및 검증",
+      "quality_notes": ""
+    }
+  },
+  {
+    "category_code": "PROMPT",
+    "title": "Day33 통합 검증 보고서",
+    "author": "Day33 실습",
+    "content": "교육용 보고서: 검색 근거를 확인하고 실제 API와 임베딩의 결과를 검증한다.",
+    "overview": "교육용 보고서의 검색 근거 인용 및 API 통합 검증을 수행한다.",
+    "details": {
+      "purpose": "출처 인용 검증",
+      "prompt_text": "문서 근거를 확인해 답한다."
+    }
+  },
+  {
+    "category_code": "MEETING",
+    "title": "Day33 통합 검증 보고서",
+    "author": "Day33 실습",
+    "content": "교육용 보고서: 검색 근거를 확인하고 실제 API와 임베딩의 결과를 검증한다.",
+    "overview": "교육용 보고서의 검색 근거 인용 및 API 통합 검증을 수행한다.",
+    "details": {
+      "meeting_at": "2026-12-02T09:30:00+09:00",
+      "attendees": "실습 참여자",
+      "decisions": "API 통합 검증을 진행한다."
+    }
+  }
+]
