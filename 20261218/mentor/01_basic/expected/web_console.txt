@@ -1,0 +1,2 @@
+{'heading': 'Welcome to nginx!', 'links': [{'text': 'nginx.org', 'href': 'http://nginx.org/'}, {'text': 'nginx.com', 'href': 'http://nginx.com/'}]}
+success 04_web_collection\outputs\web_1oy21ujl

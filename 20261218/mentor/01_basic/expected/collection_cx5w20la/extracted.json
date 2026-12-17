@@ -1,0 +1,13 @@
+{
+  "heading": "Welcome to nginx!",
+  "links": [
+    {
+      "text": "nginx.org",
+      "href": "http://nginx.org/"
+    },
+    {
+      "text": "nginx.com",
+      "href": "http://nginx.com/"
+    }
+  ]
+}

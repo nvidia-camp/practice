@@ -1,0 +1,140 @@
+[
+  {
+    "id": "20261221-B-01-01",
+    "period": 1,
+    "file": "01_data_profiling/profile_data.py",
+    "topic": "원천 표의 크기 확인"
+  },
+  {
+    "id": "20261221-B-01-02",
+    "period": 1,
+    "file": "01_data_profiling/profile_data.py",
+    "topic": "전체 결측 셀 집계"
+  },
+  {
+    "id": "20261221-B-01-03",
+    "period": 1,
+    "file": "01_data_profiling/profile_data.py",
+    "topic": "같은 값을 가진 모든 행 찾기"
+  },
+  {
+    "id": "20261221-B-01-04",
+    "period": 1,
+    "file": "01_data_profiling/visualize_profile.py",
+    "topic": "분포와 상자 그림의 연계"
+  },
+  {
+    "id": "20261221-B-01-05",
+    "period": 1,
+    "file": "01_data_profiling/bean_profile.py",
+    "topic": "Dry Bean의 원본 규모와 품종별 행 수 확인"
+  },
+  {
+    "id": "20261221-B-02-01",
+    "period": 2,
+    "file": "02_schema_quality/validate_schema.py",
+    "topic": "입력 표와 스키마의 일치 검사"
+  },
+  {
+    "id": "20261221-B-02-02",
+    "period": 2,
+    "file": "02_schema_quality/validate_schema.py",
+    "topic": "행별 라벨 허용값 검사"
+  },
+  {
+    "id": "20261221-B-03-01",
+    "period": 3,
+    "file": "03_missing_duplicate/missing_report.py",
+    "topic": "열 이름을 유지한 결측 집계"
+  },
+  {
+    "id": "20261221-B-03-02",
+    "period": 3,
+    "file": "03_missing_duplicate/detect_duplicates.py",
+    "topic": "원천 필드 기준으로 중복 후보 표시"
+  },
+  {
+    "id": "20261221-B-03-03",
+    "period": 3,
+    "file": "03_missing_duplicate/bean_duplicates.py",
+    "topic": "식별자를 제외하고 동일한 원본 행과 초과분 구분"
+  },
+  {
+    "id": "20261221-B-04-01",
+    "period": 4,
+    "file": "04_outlier_cleaning/detect_outliers.py",
+    "topic": "제1·제3사분위수 계산"
+  },
+  {
+    "id": "20261221-B-04-02",
+    "period": 4,
+    "file": "04_outlier_cleaning/detect_outliers.py",
+    "topic": "사분위 범위 계산"
+  },
+  {
+    "id": "20261221-B-04-03",
+    "period": 4,
+    "file": "04_outlier_cleaning/detect_outliers.py",
+    "topic": "경계 밖의 이상치 후보 찾기"
+  },
+  {
+    "id": "20261221-B-05-01",
+    "period": 5,
+    "file": "05_data_integration/merge_labels.py",
+    "topic": "원천 행을 보존하는 라벨 결합"
+  },
+  {
+    "id": "20261221-B-05-02",
+    "period": 5,
+    "file": "05_data_integration/aggregate.py",
+    "topic": "클래스별 네 가지 통계 집계"
+  },
+  {
+    "id": "20261221-B-06-01",
+    "period": 6,
+    "file": "06_feature_engineering/make_features.py",
+    "topic": "꽃잎 면적의 대용 특성 생성"
+  },
+  {
+    "id": "20261221-B-06-02",
+    "period": 6,
+    "file": "06_feature_engineering/make_features.py",
+    "topic": "분모를 검사한 뒤 비율 계산"
+  },
+  {
+    "id": "20261221-B-07-01",
+    "period": 7,
+    "file": "07_data_validation/quality_gate.py",
+    "topic": "실패를 가장 먼저 반영하는 품질 판정"
+  },
+  {
+    "id": "20261221-B-07-02",
+    "period": 7,
+    "file": "07_data_validation/quality_check.py",
+    "topic": "유효한 수치 행 수 계산"
+  },
+  {
+    "id": "20261221-B-07-03",
+    "period": 7,
+    "file": "07_data_validation/quality_check.py",
+    "topic": "가공 결과의 행 식별자 검사"
+  },
+  {
+    "id": "20261221-B-08-01",
+    "period": 8,
+    "file": "08_preprocessing_pipeline/run_preprocessing.py",
+    "topic": "정제 결과와 검토 후보의 분리"
+  },
+  {
+    "id": "20261221-B-08-02",
+    "period": 8,
+    "file": "08_preprocessing_pipeline/run_preprocessing.py",
+    "topic": "결합 표와 결합 보고서 전달"
+  },
+  {
+    "id": "20261221-B-08-03",
+    "period": 8,
+    "file": "08_preprocessing_pipeline/bean_transfer.py",
+    "topic": "전달할 열과 학습에 쓸 열 구분"
+  }
+]

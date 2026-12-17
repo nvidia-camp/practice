@@ -1,0 +1,12 @@
+{
+  "run_id": "collection_ybfb_mlb",
+  "mode": "reuse",
+  "status": "partial",
+  "states": [
+    "not_run",
+    "not_run",
+    "success",
+    "success"
+  ],
+  "finished_at": "2026-12-16T08:07:10.224618+00:00"
+}

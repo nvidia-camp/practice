@@ -1,0 +1,2271 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12월 21일 · 정형 데이터 처리 · 수강생용</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f0f4f7;color:#173246;font:16px/1.75 "Malgun Gothic","Noto Sans CJK KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.02em}
+main,header div,nav div{width:min(1100px,94%);margin:auto}
+header{padding:30px 0;background:#112f48;color:white}
+header small{color:#b9e7e1;font-weight:700;letter-spacing:.035em}
+h1{font-size:clamp(24px,3vw,36px);margin:6px 0;line-height:1.42}
+header p{margin:4px 0;color:#edf5ff}
+nav{position:sticky;top:0;background:white;border-bottom:1px solid #c9d9e3;z-index:2}
+nav div{display:flex;gap:20px;overflow:auto;white-space:nowrap;padding:12px 0}
+nav a{color:#143f65;text-decoration:none;font-weight:bold;font-size:15px}
+nav a:focus,nav a:hover,a:hover{text-decoration:underline}
+a{color:#0a5f90;text-underline-offset:3px}
+article{background:#fff;border:1px solid #d1dfe7;border-radius:12px;margin:22px 0;padding:clamp(18px,3.4vw,42px)}
+[id]{scroll-margin-top:78px}
+article h1{font-size:26px;color:#143d63}article h2{font-size:22px;margin:28px 0 8px;padding-top:16px;border-top:1px solid #dbe5ec}
+article h3{font-size:18px;color:#006c63;margin:23px 0 9px}
+h2:first-child{margin:0;padding:0;border:none}
+p{margin:8px 0 12px}code{font-family:Consolas,monospace;background:#eaf2f7;color:#164978;font-size:14px;padding:2px 5px;border-radius:4px;word-break:break-word}
+pre{padding:15px 20px;background:#122e43;border-radius:9px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
+pre code{background:none;color:#f4f9ff;padding:0;font-size:15px}
+table{border-collapse:collapse;width:100%;margin:12px 0 20px;font-size:15px;box-shadow:0 0 0 1px #dbe6eb}
+td,th{padding:9px 13px;text-align:left;border-bottom:1px solid #dae5ec}
+th{color:#1c4561;background:#e8f1f6}tr:nth-child(even){background:#f7fafc}
+td:first-child{white-space:nowrap}ul,ol{padding-left:25px}
+strong{color:#005e5d}li+li{margin-top:6px}
+.table{overflow-x:auto}.hint{background:#e4f5f0;padding:13px 17px;border-left:4px solid #247567}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px}.toc a{text-decoration:none;font-size:15px;font-weight:700;color:#13536c;border:1px solid #c1d4dd;padding:5px 13px;border-radius:6px}.toc a:hover{background:#e7f1f6}
+@media(max-width:700px){body{font-size:15px}nav div{gap:14px}article h1{font-size:22px}article h2{font-size:20px}td,th{padding:8px}table{min-width:530px}td:first-child{white-space:normal}article{margin:14px 0}}
+@media print{nav,.toc{display:none}body,header{background:white;color:#122e43;font-size:10pt}header small,header p{color:inherit}article{border:none;break-before:page;padding:0}article:first-child{break-before:auto}pre,table{break-inside:avoid}h2,h3{break-after:avoid}pre code{color:#122e43}pre{background:#eef3f6}}
+
+thead th:first-child,tbody td:first-child{white-space:nowrap}table td{vertical-align:top}table td:nth-child(2) code{overflow-wrap:anywhere}pre{overflow-x:auto}td:nth-child(2){min-width:120px}
+aside{border-left:4px solid #23847d;padding:10px 18px;background:#ecf8f5;margin:14px 0}
+summary{color:#0c5c74;font-weight:700;cursor:pointer}details{background:#f5f9fb;border:1px solid #d8e6ed;border-radius:10px;padding:12px 16px;margin:13px 0}
+details code{color:#164066} .up{font-size:14px} .toc a{background:white}
+@media print{nav,.up,.toc{display:none}article{border:none;padding:0;break-before:page}tr,pre,details{break-inside:avoid}html{font-size:11pt}pre code{color:#000}}
+</style><style>/*day21*/.tablebox{overflow-x:auto} td,th{vertical-align:top}td:first-child{white-space:normal;min-width:6em} td code{overflow-wrap:anywhere} .jump{display:flex;gap:7px;flex-wrap:wrap;padding:8px 0 12px}.jump a{padding:6px 12px;border-radius:7px;background:#e8f4f4;text-decoration:none;font-weight:700;color:#005d5e}.jump a:hover{background:#c9e9e8;text-decoration:underline}pre{overflow-x:auto;white-space:pre}nav div{align-items:center}.note{font-weight:700;color:#046c67} @media(max-width:640px){table{min-width:570px}article{padding:14px}nav div{gap:14px}}@media print{nav,.jump{display:none}article{break-before:page}pre{white-space:pre-wrap}}</style></head><body><header id="start"><div><small>DAY 02　/　2026.12.21 (월)　·　수강생용　·　v2</small><h1>정형 데이터 처리</h1><p>Iris로 전처리를 익히고 Dry Bean 원본부터 12/23에 전달할 검토 자료까지 확인합니다.</p></div></header><nav><div><a href="#start">시작하기</a><a href="#level1">기본 23개</a><a href="#level2">중급 33개</a><a href="#level3">심화 43개</a><a href="#reports">문서 작성</a><a href="#verify">오류와 검증</a></div></nav><main><article id="intro"><h1>12월 21일 · 정형 데이터 처리 · 수강생용</h1>
+<p>압축을 전부 풀고 <code>semester_02_datasets</code> 위치를 유지합니다. 아래에서 한 난이도를 골라 해당 폴더의 <code>README.md</code>와 <code>TODO_목록.md</code>를 엽니다.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>난이도</th>
+<th align="right">과제</th>
+<th>중점</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>01_basic</code></td>
+<td align="right">23개</td>
+<td>원천 탐색부터 정제·결합·검증과 인계까지</td>
+</tr>
+<tr>
+<td><code>02_intermediate</code></td>
+<td align="right">33개</td>
+<td>Excel 자동 추출, 결측·이상치 처리 비교, 도시 GeoJSON과 표준화</td>
+</tr>
+<tr>
+<td><code>03_advanced</code></td>
+<td align="right">43개</td>
+<td>복수 위반 사유, 식별자 보존, 수치 허용오차와 파일 무결성</td>
+</tr>
+</tbody></table></div>
+<p>코드에서 <code># TODO 20261221-B-01-01</code>처럼 날짜·난이도·교시·일련번호로 표시된 주석을 찾습니다. 같은 번호의 BEGIN과 END 사이에서 <code>raise NotImplementedError(...)</code>를 직접 작성한 코드로 교체합니다. 선택한 난이도의 해당 교시만 순서대로 채웁니다.</p>
+<h2>실행 환경</h2>
+<p>Windows 11의 VS Code에서 선택한 난이도 폴더를 열고 터미널 프로필을 <strong>Git Bash</strong>로 선택합니다. Python 3.10~3.13 가상환경을 권장합니다. 기존 가상환경을 활성화했다면 설치 단계로 넘어가세요. 처음이라면 이 폴더에서 다음 두 줄을 실행합니다.</p>
+<pre><code class="language-bash">python -m venv .venv
+source .venv/Scripts/activate
+</code></pre>
+<p>VS Code의 <code>Python: Select Interpreter</code>에서 같은 가상환경을 선택하세요. 다음 명령으로 위치와 패키지, 공통 데이터 15개, Word·Excel 양식을 확인합니다.</p>
+<pre><code class="language-bash">python -c &quot;import sys; print(sys.executable)&quot;
+python -m pip install -r ../requirements.txt
+python ../check_environment.py
+</code></pre>
+<p>설치 후 필수 실습은 오프라인으로 가능합니다. <code>dotenv</code>를 찾지 못하면 같은 터미널에서 위 설치 명령을 다시 실행하세요. <code>python-dotenv</code>가 설치됩니다. API 키와 <code>.env</code> 없이도 진행할 수 있습니다.</p>
+<h2>두 데이터의 역할</h2>
+<p>Iris로 1~8교시 전처리 과정을 완성합니다. 1·3·8교시에는 같은 절차를 Dry Bean에 적용해 12/23의 검토 자료를 만듭니다. 기존 <code>project.json</code>이나 Iris 결과를 교체하지 않습니다.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>교시</th>
+<th>Dry Bean에서 할 일</th>
+<th>확인할 결과</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><code>python dry_bean.py inspect</code>로 출처와 품종별 건수 확인</td>
+<td>13,611행 × 17열, 품종 7개</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>python dry_bean.py review</code>로 같은 행 표시</td>
+<td>후보 136행, 초과 68행, 삭제 0행</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>python dry_bean.py handoff</code> 실행 후 <code>python dry_bean.py verify</code>로 검증</td>
+<td>13,611행 × 18열, <code>review_required</code>, <code>approved=false</code></td>
+</tr>
+</tbody></table></div>
+<p>각 행은 해당 교시의 TODO를 완료한 뒤 실행합니다. <code>outputs/dry_bean/latest.json</code>에 적힌 <code>handoff_…</code> 폴더 전체가 전달 단위입니다. 표의 <code>sample_id</code>는 추적용입니다. 학습 입력에는 16개 측정값만 들어갑니다. 12/28에 동일값 한 건씩 남기기로 검토를 마치면 별도 학습용 사본은 13,543행입니다. 12/21에는 13,611행을 보존합니다.</p>
+<p>12/18 개인 실행 이력을 연결하려면 난이도별 <code>README.md</code>의 <code>--day18</code> 예시를 확인하세요. 기본 설정은 동일한 12/18 v4 원본을 사용합니다.</p>
+<h2>실행과 제출 확인</h2>
+<p>매 교시 <code>check_progress.py</code>로 미완성 위치를 찾고 해당 교시의 과제와 대표 명령을 마칩니다. 예를 들어 3교시는 <code>python check_progress.py --through 3</code>을 실행하고 해당 교시 코드를 완성한 뒤 대표 명령과 <code>python dry_bean.py review</code>를 실행합니다. 마지막에 <code>python check_submission.py --through 3</code>으로 확인합니다.</p>
+<p>8교시까지 마친 뒤 아래 두 명령을 실행합니다. 단위 테스트 32개에는 별도 임시 폴더에서 새로 실행하는 통합 검사도 포함됩니다.</p>
+<pre><code class="language-bash">python check_submission.py
+python -m unittest discover -s tests -v
+</code></pre>
+<p>Word 6종과 Excel 3종 및 <code>reports/Dry_Bean_검토기록.md</code>의 수치와 해석은 직접 확인합니다. <code>문서작성안내.md</code>와 난이도별 <code>Dry_Bean_인계.md</code>를 참고하세요.</p>
+</article>
+<article id="level1"><div class="note">기본 23개　/　01_basic</div><div class="jump"><a href="#l1h1">1교시</a><a href="#l1h2">2교시</a><a href="#l1h3">3교시</a><a href="#l1h4">4교시</a><a href="#l1h5">5교시</a><a href="#l1h6">6교시</a><a href="#l1h7">7교시</a><a href="#l1h8">8교시</a><a href="#l1end">12/23 인계</a></div><h1>01_basic · 정형 데이터 처리 · 과제 23개</h1>
+<h2>실행 환경</h2>
+<p>Windows 11의 VS Code에서 선택한 난이도 폴더를 열고 터미널 프로필을 <strong>Git Bash</strong>로 선택합니다. Python 3.10~3.13 가상환경을 권장합니다. 기존 가상환경을 활성화했다면 설치 단계로 넘어가세요. 처음이라면 이 폴더에서 다음 두 줄을 실행합니다.</p>
+<pre><code class="language-bash">python -m venv .venv
+source .venv/Scripts/activate
+</code></pre>
+<p>VS Code의 <code>Python: Select Interpreter</code>에서 같은 가상환경을 선택하세요. 다음 명령으로 위치와 패키지, 공통 데이터 15개, Word·Excel 양식을 확인합니다.</p>
+<pre><code class="language-bash">python -c &quot;import sys; print(sys.executable)&quot;
+python -m pip install -r ../requirements.txt
+python ../check_environment.py
+</code></pre>
+<p>설치 후 필수 실습은 오프라인으로 가능합니다. <code>dotenv</code>를 찾지 못하면 같은 터미널에서 위 설치 명령을 다시 실행하세요. <code>python-dotenv</code>가 설치됩니다. API 키와 <code>.env</code> 없이도 진행할 수 있습니다.</p>
+<h2>두 데이터의 역할</h2>
+<p>Iris로 1~8교시 전처리 과정을 완성합니다. 1·3·8교시에는 같은 절차를 Dry Bean에 적용해 12/23의 검토 자료를 만듭니다. 기존 <code>project.json</code>이나 Iris 결과를 교체하지 않습니다.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>교시</th>
+<th>Dry Bean에서 할 일</th>
+<th>확인할 결과</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><code>python dry_bean.py inspect</code>로 출처와 품종별 건수 확인</td>
+<td>13,611행 × 17열, 품종 7개</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>python dry_bean.py review</code>로 같은 행 표시</td>
+<td>후보 136행, 초과 68행, 삭제 0행</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>python dry_bean.py handoff</code> 실행 후 <code>python dry_bean.py verify</code>로 검증</td>
+<td>13,611행 × 18열, <code>review_required</code>, <code>approved=false</code></td>
+</tr>
+</tbody></table></div>
+<p>각 행은 해당 교시의 TODO를 완료한 뒤 실행합니다. <code>outputs/dry_bean/latest.json</code>에 적힌 <code>handoff_…</code> 폴더 전체가 전달 단위입니다. 표의 <code>sample_id</code>는 추적용입니다. 학습 입력에는 16개 측정값만 들어갑니다. 12/28에 동일값 한 건씩 남기기로 검토를 마치면 별도 학습용 사본은 13,543행입니다. 12/21에는 13,611행을 보존합니다.</p>
+<h2>12/18 원본 선택</h2>
+<p>1교시 코드를 채운 후 아래 두 방법 중 <strong>하나</strong>를 사용합니다. 다른 교시의 실행 명령은 같습니다.</p>
+<ul>
+<li><strong>12/18에서 직접 수집한 기록을 이어갈 때</strong>는 1교시 명령의 <code>python dry_bean.py inspect</code> 한 줄을 다음 명령으로 바꾸세요. 인수는 12/18에 실제로 실행한 <strong>난이도 폴더</strong>로 수정합니다. 12/21과 난이도가 달라도 됩니다.</li>
+</ul>
+<pre><code class="language-bash">python dry_bean.py inspect --day18 &quot;C:/workspace/20261218_Data_Collection_v4/mentee/01_basic&quot;
+</code></pre>
+<ul>
+<li><strong>12/18 작업본이 없을 때</strong>는 1교시 명령을 그대로 실행하세요. <code>semester_02_datasets</code>에 들어 있는 동일한 v4 원본을 사용합니다. 개인 실행 이력은 포함되지 않습니다.</li>
+</ul>
+<p>직접 지정한 경로에서는 <code>data/raw/files/Dry_Bean_Dataset.xlsx</code>와 <code>01_data_exploration/outputs/</code> 아래의 최신 <code>inspection.json</code>을 대조합니다. 검사 기록이 없으면 12/18의 1교시를 먼저 실행하세요. 불일치하면 멈춥니다. 다른 파일로 자동 전환하지 않습니다. <code>profile.json</code>의 <code>origin</code>은 각각 <code>day18_working_copy</code>, <code>bundled_12_18_v4</code>입니다.</p>
+<p>같은 위치를 계속 쓰려면 이 난이도 폴더에서 <code>cp -n .env.example .env</code>를 실행한 뒤 <code>.env</code>에서 필요한 줄의 맨 앞 <code>#</code>을 지우고 실제 절대 경로를 넣으세요. <code>DAY18_LEVEL</code>은 12/18 개인 난이도 폴더, <code>DATASETS_ROOT</code>는 공통 데이터 폴더 자체, <code>SHOW_PLOTS=1</code>은 그래프 창 표시용입니다. 셸 변수가 파일보다 우선하며 <code>--day18</code>이 최우선입니다. 기존 설정을 해제하려면 해당 줄을 주석 처리하고 Git Bash에서 <code>unset DAY18_LEVEL DATASETS_ROOT SHOW_PLOTS</code>를 실행합니다. 개인 <code>.env</code>는 제출하지 않습니다.</p>
+<h2>진행 순서</h2>
+<p>한 교시씩 진행합니다. 해당 파일의 TODO를 읽고 같은 번호의 BEGIN과 END 사이에 있는 미구현 예외 한 줄을 본인의 코드로 교체하세요.</p>
+<p>4교시부터 중간 산출물의 해시를 확인합니다. 앞 단계를 다시 실행했다면 이후 교시도 순서대로 실행하세요. 원천이나 스키마를 바꾸면 1교시부터 재실행합니다. 각 교시의 README에 결과 파일과 문서 작성 시점이 있습니다.</p>
+<h3>1교시 · 원천 탐색과 자료사전</h3>
+<p>원천에서 관측 한 건이 무엇인지 정하고 데이터의 크기와 분포를 기록합니다.</p>
+<pre><code class="language-bash">python check_progress.py --through 1
+python 01_data_profiling/profile_data.py
+python dry_bean.py inspect
+python check_submission.py --through 1
+</code></pre>
+<h3>2교시 · 스키마와 품질 규칙</h3>
+<p>품질관리 계획서에 먼저 기준을 적고, 실제 표에서 열의 순서와 행별 조건을 검사합니다.</p>
+<pre><code class="language-bash">python check_progress.py --through 2
+python 02_schema_quality/validate_schema.py
+python check_submission.py --through 2
+</code></pre>
+<h3>3교시 · 결측과 동일값 후보</h3>
+<p>실제 원천의 결측과 동일값 후보를 검토하고, 오류를 넣은 별도 사본의 격리 사유를 비교합니다.</p>
+<pre><code class="language-bash">python check_progress.py --through 3
+python 03_missing_duplicate/missing_report.py
+python dry_bean.py review
+python check_submission.py --through 3
+</code></pre>
+<h3>4교시 · 이상치 후보와 정제</h3>
+<p>Wine의 마그네슘 분포에서 이상치 처리 방법을 비교하고, 별도로 Iris를 정제합니다.</p>
+<pre><code class="language-bash">python check_progress.py --through 4
+python 04_outlier_cleaning/detect_outliers.py
+python check_submission.py --through 4
+</code></pre>
+<h3>5교시 · 결합과 그룹별 집계</h3>
+<p>4교시 정제본에 라벨 이름을 붙이고 품종별 꽃잎 길이의 건수·평균·최솟값·최댓값을 집계합니다.</p>
+<pre><code class="language-bash">python check_progress.py --through 5
+python 05_data_integration/aggregate.py
+python check_submission.py --through 5
+</code></pre>
+<h3>6교시 · 파생 특성과 누수 예방</h3>
+<p>5교시 결합본으로 꽃잎 넓이의 대용값과 길이 대 폭의 비율을 추가합니다.</p>
+<pre><code class="language-bash">python check_progress.py --through 6
+python 06_feature_engineering/make_features.py
+python check_submission.py --through 6
+</code></pre>
+<h3>7교시 · 품질 판정과 근거</h3>
+<p>4교시 정제·격리·후보 표와 6교시 가공본을 대조해 품질관리 계획서의 규칙별 결과를 기록합니다.</p>
+<pre><code class="language-bash">python check_progress.py --through 7
+python 07_data_validation/quality_check.py
+python check_submission.py --through 7
+</code></pre>
+<h3>8교시 · 통합 실행과 재현성</h3>
+<p>앞에서 완성한 함수를 같은 원천에 다시 적용합니다. 6교시 가공본과 비교한 뒤 통합 실행을 한 번 더 수행합니다.</p>
+<pre><code class="language-bash">python check_progress.py --through 8
+python 08_preprocessing_pipeline/run_preprocessing.py --compare-previous
+python 08_preprocessing_pipeline/verify_outputs.py --require-comparison
+python 08_preprocessing_pipeline/run_preprocessing.py --compare-previous
+python 08_preprocessing_pipeline/verify_outputs.py --require-comparison
+python dry_bean.py handoff
+python dry_bean.py verify
+python check_submission.py --through 8
+</code></pre>
+<h2>제출 전 확인</h2>
+<p>기본 실습을 모두 마친 후 <code>python -m unittest discover -s tests -v</code>를 실행합니다. 전처리 완료와 사용 승인은 구분합니다. 정상적인 기본 판정은 <code>review_required</code>이고 승인값은 <code>false</code>입니다. 실패가 표시되면 원인을 먼저 해결합니다. <code>--evidence-only</code>는 실패 기록만 조사하는 선택 옵션입니다.</p>
+<p>그래프는 PNG로 저장합니다. 표시 창을 열려면 Git Bash에서 <code>export SHOW_PLOTS=1</code>을 실행합니다. 기본값은 <code>unset SHOW_PLOTS</code>로 복구합니다. <code>.env</code>에도 설정된 경우 해당 줄을 주석 처리하세요.</p>
+<h2>문서 작성</h2>
+<p><code>reports/Dry_Bean_검토기록.md</code>는 1·3·8교시에 이어 씁니다. 아래 기존 9종 문서는 각각의 교시에서 지정한 데이터를 기준으로 작성합니다.</p>
+<p>Word 6종·Excel 3종은 <code>reports/</code>에서 확인합니다. 프로그램 결과를 수기로 바꾸지 말고 실제 그래프와 수치를 양식에 옮기고 검토 근거를 적으세요. 12월 18일 수집 문서는 기존 파일을 재사용해 출처를 추적하세요.</p>
+<h2>직접 확보한 데이터</h2>
+<p><code>자율데이터_사용안내.md</code> 참고. 1교시의 <code>--input</code> 탐색 옵션은 기본 프로젝트를 바꾸지 않습니다. 전체 파이프라인을 자율 데이터로 바꾸려면 project.json과 Schema를 함께 변경합니다. Iris와 다른 데이터에는 Iris의 꽃잎 수식·라벨을 강제하지 않습니다. Wine 이상치/결측/Scaling은 공통 보조 시연으로 계속 사용합니다. 18일 API 응답이 있는 경우 5교시에서 선택 변환합니다.</p>
+<p><code>check_submission.py</code>와 전체 단위 테스트는 기본 Iris와 Dry Bean 과제를 대상으로 합니다. 자율 데이터에서는 <code>check_progress.py</code>와 8교시의 <code>verify_outputs.py --require-comparison</code>을 사용하고 선택한 규칙에 따라 결과를 판정합니다.</p>
+<div class="jump"><a href="#l1h1">1교시</a><a href="#l1h2">2교시</a><a href="#l1h3">3교시</a><a href="#l1h4">4교시</a><a href="#l1h5">5교시</a><a href="#l1h6">6교시</a><a href="#l1h7">7교시</a><a href="#l1h8">8교시</a><a href="#l1end">12/23 인계</a></div></article>
+<article id="l1h1"><div class="note">01_basic　/　01_data_profiling</div><h1>1교시 · 원천 탐색과 자료사전</h1>
+<p>강의자료 6~13쪽　·　01_basic</p>
+<p>원천에서 관측 한 건이 무엇인지 정하고 데이터의 크기와 분포를 기록합니다.</p>
+<h2>1. 작성할 코드</h2>
+<p>아래 파일의 TODO를 찾으세요. 같은 번호의 BEGIN과 END 사이에서 <code>raise NotImplementedError(...)</code> 한 줄을 직접 작성한 코드로 교체합니다. 앞뒤의 들여쓰기를 확인하세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>파일</th>
+<th>수행할 작업</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261221-B-01-01</td>
+<td><code>profile_data.py</code></td>
+<td>df의 shape에서 행과 열의 개수를 순서대로 읽으세요. 행 수를 rows, 열 수를 columns에 담아 아래 반환 사전에 연결하세요.</td>
+</tr>
+<tr>
+<td>20261221-B-01-02</td>
+<td><code>profile_data.py</code></td>
+<td>df의 모든 셀에서 결측 여부를 판별해 전체 개수를 구하세요. 합계를 파이썬 정수 missing에 담으세요. 한 행에 두 칸이 비면 2건입니다.</td>
+</tr>
+<tr>
+<td>20261221-B-01-03</td>
+<td><code>profile_data.py</code></td>
+<td>df의 모든 열이 같은 행을 묶고 각 묶음의 첫 행도 포함해 세세요. 같은 값이 두 번 이상 나온 묶음에 속한 전체 행 수를 정수 candidates에 담으세요.</td>
+</tr>
+<tr>
+<td>20261221-B-01-04</td>
+<td><code>visualize_profile.py</code></td>
+<td>앞에서 유한한 숫자만 골라 둔 s로 히스토그램을 그리세요. 위쪽 축 ax1에 12개 구간의 빈도를 표시하세요. 아래쪽 상자 그림은 유지하세요.</td>
+</tr>
+<tr>
+<td>20261221-B-01-05</td>
+<td><code>bean_profile.py</code></td>
+<td>원본 frame에는 측정값 16열과 Class가 있습니다. 행 수 rows, 전체 결측 셀 수 missing, Class별 건수 사전 counts를 구하세요. 세 값을 rows, missing, counts 순서로 반환합니다. 행 수는 행 축에서, 결측은 두 축 전체에서 세고 품종 이름을 사전의 키로 쓰세요.</td>
+</tr>
+</tbody></table></div>
+<h2>2. 실행과 결과 확인</h2>
+<p><code>01_basic</code> 폴더에서 실행합니다. 첫 명령은 1교시까지 남은 미구현 위치와 문법 오류를 확인합니다.</p>
+<pre><code class="language-bash">python check_progress.py --through 1
+python 01_data_profiling/profile_data.py
+</code></pre>
+<p><strong>선택 실습</strong>　<code>python 01_data_profiling/profile_data.py --dataset wine --column magnesium</code> 또는 <code>--dataset excel</code>, <code>--dataset dry_bean --column Area</code> · 일반 파일은 <code>--input &quot;C:/경로/파일.csv&quot; --column 값열</code> (JSON 배열 Key는 <code>--records-key</code> 지정). 별도 exploration 폴더에 저장합니다.</p>
+<p><strong>기본 실습의 확인 기준</strong>　Iris 150행 5열, 결측 셀 0개, 동일값 후보 2행, 초과분 1행입니다.</p>
+<p>해당 교시의 <code>outputs/</code>에서 다음 파일을 확인합니다.</p>
+<p><code>data_profile.json</code>, <code>profile_report.csv</code>, <code>figures/distribution.png</code> (Histogram/Box Plot), <code>figures/class_distribution.png</code></p>
+<p>기본 실습에서 해당 교시까지의 Iris와 Dry Bean 결과를 점검합니다.</p>
+<p><strong>Dry Bean</strong>　17열에서 측정값 16개와 정답 <code>Class</code>를 나눕니다. <code>outputs/dry_bean/profile.json</code>의 출처·해시·품종 수를 확인하세요. 결측은 0개이고 7품종의 합은 13,611행입니다. 12/18 실습 기록을 연결하려면 아래 <code>inspect</code>에 <code>--day18 &quot;실제 난이도 폴더&quot;</code>를 붙입니다.</p>
+<p><code>reports/Dry_Bean_검토기록.md</code>의 1교시 항목을 작성하세요.</p>
+<pre><code class="language-bash">python dry_bean.py inspect
+python check_submission.py --through 1
+</code></pre>
+<p><strong>생각해 볼 질문</strong>　같은 값을 가진 두 행을 왜 모두 남기나요?</p>
+<h3>12/18 원본 선택</h3>
+<p>1교시 코드를 채운 후 아래 두 방법 중 <strong>하나</strong>를 사용합니다. 다른 교시의 실행 명령은 같습니다.</p>
+<ul>
+<li><strong>12/18에서 직접 수집한 기록을 이어갈 때</strong>는 1교시 명령의 <code>python dry_bean.py inspect</code> 한 줄을 다음 명령으로 바꾸세요. 인수는 12/18에 실제로 실행한 <strong>난이도 폴더</strong>로 수정합니다. 12/21과 난이도가 달라도 됩니다.</li>
+</ul>
+<pre><code class="language-bash">python dry_bean.py inspect --day18 &quot;C:/workspace/20261218_Data_Collection_v4/mentee/01_basic&quot;
+</code></pre>
+<ul>
+<li><strong>12/18 작업본이 없을 때</strong>는 1교시 명령을 그대로 실행하세요. <code>semester_02_datasets</code>에 들어 있는 동일한 v4 원본을 사용합니다. 개인 실행 이력은 포함되지 않습니다.</li>
+</ul>
+<p>직접 지정한 경로에서는 <code>data/raw/files/Dry_Bean_Dataset.xlsx</code>와 <code>01_data_exploration/outputs/</code> 아래의 최신 <code>inspection.json</code>을 대조합니다. 검사 기록이 없으면 12/18의 1교시를 먼저 실행하세요. 불일치하면 멈춥니다. 다른 파일로 자동 전환하지 않습니다. <code>profile.json</code>의 <code>origin</code>은 각각 <code>day18_working_copy</code>, <code>bundled_12_18_v4</code>입니다.</p>
+<p>같은 위치를 계속 쓰려면 이 난이도 폴더에서 <code>cp -n .env.example .env</code>를 실행한 뒤 <code>.env</code>에서 필요한 줄의 맨 앞 <code>#</code>을 지우고 실제 절대 경로를 넣으세요. <code>DAY18_LEVEL</code>은 12/18 개인 난이도 폴더, <code>DATASETS_ROOT</code>는 공통 데이터 폴더 자체, <code>SHOW_PLOTS=1</code>은 그래프 창 표시용입니다. 셸 변수가 파일보다 우선하며 <code>--day18</code>이 최우선입니다. 기존 설정을 해제하려면 해당 줄을 주석 처리하고 Git Bash에서 <code>unset DAY18_LEVEL DATASETS_ROOT SHOW_PLOTS</code>를 실행합니다. 개인 <code>.env</code>는 제출하지 않습니다.</p>
+<h2>3. 필수 문서 작성</h2>
+<p><strong>Excel 직접 작성</strong>　 <code>reports/data_dictionary.xlsx</code>의 자동 제공 열 A:C를 실제 결과와 대조하고, 의미·정의 자료형·단위·필수 여부·제약·역할·근거를 작성합니다. 6교시까지 이 파일을 이어서 수정합니다.</p>
+<p><strong>Word 직접 작성</strong>　 <code>reports/data_profiling_report.docx</code>에 실제 행/열/결측/중복 후보 및 통계량을 기록합니다. Word 삽입 &gt; 그림으로 <code>01_data_profiling/outputs/figures/distribution.png</code>를 삽입하고 해석합니다. 독립 측정 정확성은 미검증으로 남깁니다.</p>
+<p><code>reports/</code>에 준비된 양식을 사용하세요. 12월 18일 문서는 필요하면 <code>reports/previous_collection/</code>에 따로 보존합니다.</p>
+<h2>4. 완료 기준</h2>
+<ul>
+<li><input disabled="" type="checkbox"> 해당 교시의 과제와 대표 명령 확인</li>
+<li><input disabled="" type="checkbox"> 자동 생성 파일의 실제 수치와 그래프 대조</li>
+<li><input disabled="" type="checkbox"> 문서에 판정 근거와 미확인 항목 기록</li>
+</ul>
+<div class="jump"><a href="#l1h1">1교시</a><a href="#l1h2">2교시</a><a href="#l1h3">3교시</a><a href="#l1h4">4교시</a><a href="#l1h5">5교시</a><a href="#l1h6">6교시</a><a href="#l1h7">7교시</a><a href="#l1h8">8교시</a><a href="#l1end">12/23 인계</a></div></article>
+<article id="l1h2"><div class="note">01_basic　/　02_schema_quality</div><h1>2교시 · 스키마와 품질 규칙</h1>
+<p>강의자료 14~22쪽　·　01_basic</p>
+<p>품질관리 계획서에 먼저 기준을 적고, 실제 표에서 열의 순서와 행별 조건을 검사합니다.</p>
+<h2>1. 작성할 코드</h2>
+<p>아래 파일의 TODO를 찾으세요. 같은 번호의 BEGIN과 END 사이에서 <code>raise NotImplementedError(...)</code> 한 줄을 직접 작성한 코드로 교체합니다. 앞뒤의 들여쓰기를 확인하세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>파일</th>
+<th>수행할 작업</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261221-B-02-01</td>
+<td><code>validate_schema.py</code></td>
+<td>raw의 열 이름·개수·순서를 schema의 required 목록과 대조하세요. 하나라도 다르거나 데이터가 비어 있으면 ValueError로 중단하세요. 정상이면 다음 줄로 진행하세요.</td>
+</tr>
+<tr>
+<td>20261221-B-02-02</td>
+<td><code>validate_schema.py</code></td>
+<td>schema의 allowed_target이 있으면 x의 지정된 label 열에서 허용값에 속한 행을 찾으세요. 결과를 행별 불리언 Series인 label_ok에 담으세요. 제한이 없으면 원래 인덱스에 맞춰 모두 True로 두세요.</td>
+</tr>
+</tbody></table></div>
+<h2>2. 실행과 결과 확인</h2>
+<p><code>01_basic</code> 폴더에서 실행합니다. 첫 명령은 2교시까지 남은 미구현 위치와 문법 오류를 확인합니다.</p>
+<pre><code class="language-bash">python check_progress.py --through 2
+python 02_schema_quality/validate_schema.py
+</code></pre>
+<p><strong>선택 실습</strong>　<code>python 02_schema_quality/cast_types.py</code>로 가상 변환 오류를 확인합니다.</p>
+<p><strong>기본 실습의 확인 기준</strong>　필수 열 5개가 같은 순서로 있고 150행이 유효합니다. 빈 표와 순서가 바뀐 표는 거부합니다.</p>
+<p>해당 교시의 <code>outputs/</code>에서 다음 파일을 확인합니다.</p>
+<p><code>schema_validation.json</code>, <code>invalid_rows.csv</code> · 선택 실행 시 <code>fixture_cast_comparison.csv</code></p>
+<p>기본 실습에서 해당 교시까지의 Iris와 Dry Bean 결과를 점검합니다.</p>
+<pre><code class="language-bash">python check_submission.py --through 2
+</code></pre>
+<p><strong>생각해 볼 질문</strong>　열이 모두 있는데도 빈 표를 거부하는 이유는 무엇인가요?</p>
+<p><strong>Dry Bean</strong>　<code>02_schema_quality/schema.drybean.json</code>에서 <code>required</code>의 순서, <code>numeric</code>의 16열과 <code>label</code>을 찾아보세요. <code>AspectRation</code>은 원문 표기입니다. 임의로 고치면 후속 매핑이 달라집니다.</p>
+<h2>3. 필수 문서 작성</h2>
+<p><strong>Word 직접 작성(코딩 전)</strong>　 <code>reports/data_quality_plan.docx</code>에 COM-001, VAL-001/002, UNI-001, CON-001, REC-001, ACC-001, OUT-001의 목표·검사 방법·격리·검토 기준을 작성합니다. <code>reports/preprocessing_design.docx</code>의 Load, Clean, Duplicate, Outlier, Mapping, Feature, Validate/Export 초안을 작성합니다. <code>schema.json</code>의 값과 문서 기준을 대조합니다. 출처 및 버전 검토는 담당자 업무입니다.</p>
+<p><code>reports/</code>에 준비된 양식을 사용하세요. 12월 18일 문서는 필요하면 <code>reports/previous_collection/</code>에 따로 보존합니다.</p>
+<h2>4. 완료 기준</h2>
+<ul>
+<li><input disabled="" type="checkbox"> 해당 교시의 과제와 대표 명령 확인</li>
+<li><input disabled="" type="checkbox"> 자동 생성 파일의 실제 수치와 그래프 대조</li>
+<li><input disabled="" type="checkbox"> 문서에 판정 근거와 미확인 항목 기록</li>
+</ul>
+<div class="jump"><a href="#l1h1">1교시</a><a href="#l1h2">2교시</a><a href="#l1h3">3교시</a><a href="#l1h4">4교시</a><a href="#l1h5">5교시</a><a href="#l1h6">6교시</a><a href="#l1h7">7교시</a><a href="#l1h8">8교시</a><a href="#l1end">12/23 인계</a></div></article>
+<article id="l1h3"><div class="note">01_basic　/　03_missing_duplicate</div><h1>3교시 · 결측과 동일값 후보</h1>
+<p>강의자료 23~31쪽　·　01_basic</p>
+<p>실제 원천의 결측과 동일값 후보를 검토하고, 오류를 넣은 별도 사본의 격리 사유를 비교합니다.</p>
+<h2>1. 작성할 코드</h2>
+<p>아래 파일의 TODO를 찾으세요. 같은 번호의 BEGIN과 END 사이에서 <code>raise NotImplementedError(...)</code> 한 줄을 직접 작성한 코드로 교체합니다. 앞뒤의 들여쓰기를 확인하세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>파일</th>
+<th>수행할 작업</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261221-B-03-01</td>
+<td><code>missing_report.py</code></td>
+<td>df에서 열마다 비어 있는 셀의 개수를 따로 세세요. 열 이름을 인덱스로 유지하는 Series를 count에 담으세요. 전체 합계로 줄이지 마세요.</td>
+</tr>
+<tr>
+<td>20261221-B-03-02</td>
+<td><code>detect_duplicates.py</code></td>
+<td>비교에는 columns로 전달받은 원천 열만 사용하고 sample_id는 제외하세요. 같은 값이 있는 묶음의 첫 행까지 모두 True인 행별 mask를 만드세요. 실제 행 선택은 다음 줄에서 합니다.</td>
+</tr>
+<tr>
+<td>20261221-B-03-03</td>
+<td><code>bean_duplicates.py</code></td>
+<td>식별자 추가 전 원본 frame의 17열 전체를 비교하세요. 같은 묶음의 첫 행도 표시한 불리언 Series를 mask에 담습니다. 각 묶음에서 첫 행만 남긴다고 가정할 때 나머지 행 수를 정수 extra로 계산하고 mask, extra 순서로 반환합니다. 원본을 삭제하거나 정렬하지 마세요.</td>
+</tr>
+</tbody></table></div>
+<h2>2. 실행과 결과 확인</h2>
+<p><code>01_basic</code> 폴더에서 실행합니다. 첫 명령은 3교시까지 남은 미구현 위치와 문법 오류를 확인합니다.</p>
+<pre><code class="language-bash">python check_progress.py --through 3
+python 03_missing_duplicate/missing_report.py
+</code></pre>
+<p><strong>기본 실습의 확인 기준</strong>　원천은 격리 0행, 동일값 후보 ID는 102·143입니다. 시험 사본의 격리 2행을 원천 오류로 보고하지 마세요.</p>
+<p>해당 교시의 <code>outputs/</code>에서 다음 파일을 확인합니다.</p>
+<p><code>missing_report.csv</code>, <code>duplicate_candidates.csv</code>, <code>rejected_rows.csv</code>, <code>missing_duplicate_summary.json</code>, <code>fixtures/figures/missing_comparison.png</code>, <code>fixtures/figures/timeseries_missing.png</code>, <code>fixtures/fixture_rejected_rows.csv</code>, <code>fixtures/imputation_comparison.csv</code></p>
+<p>기본 실습에서 해당 교시까지의 Iris와 Dry Bean 결과를 점검합니다.</p>
+<p><strong>Dry Bean</strong>　<code>outputs/dry_bean/candidates.csv</code>와 <code>review.json</code>을 대조하세요. 원본 17열이 모두 같은 쌍은 68개입니다. 첫 행까지 표시하면 후보 136행, 한 행씩 남긴다고 가정하면 초과분 68행입니다. 원천에서 삭제한 행은 0개입니다.</p>
+<p><code>reports/Dry_Bean_검토기록.md</code>의 3교시 항목을 작성하세요.</p>
+<pre><code class="language-bash">python dry_bean.py review
+python check_submission.py --through 3
+</code></pre>
+<p><strong>생각해 볼 질문</strong>　격리 2행인데 규칙별 위반 건수의 합은 왜 3인가요?</p>
+<h2>3. 필수 문서 작성</h2>
+<p><strong>Word 갱신(전/후)</strong>　 2교시 <code>reports/preprocessing_design.docx</code>의 Clean/Duplicate 항목 및 3~4교시 갱신 칸에 결측·중복 정책, 비교 subset, 후보와 초과 행의 차이, 격리 결과 및 근거를 기록합니다. 실제 결과와 <code>fixtures/</code>의 오류 주입 결과를 분리합니다. <code>fixtures/figures/missing_comparison.png</code>는 교육용 사본이라는 설명과 함께 첨부합니다.</p>
+<p><code>reports/</code>에 준비된 양식을 사용하세요. 12월 18일 문서는 필요하면 <code>reports/previous_collection/</code>에 따로 보존합니다.</p>
+<h2>4. 완료 기준</h2>
+<ul>
+<li><input disabled="" type="checkbox"> 해당 교시의 과제와 대표 명령 확인</li>
+<li><input disabled="" type="checkbox"> 자동 생성 파일의 실제 수치와 그래프 대조</li>
+<li><input disabled="" type="checkbox"> 문서에 판정 근거와 미확인 항목 기록</li>
+</ul>
+<div class="jump"><a href="#l1h1">1교시</a><a href="#l1h2">2교시</a><a href="#l1h3">3교시</a><a href="#l1h4">4교시</a><a href="#l1h5">5교시</a><a href="#l1h6">6교시</a><a href="#l1h7">7교시</a><a href="#l1h8">8교시</a><a href="#l1end">12/23 인계</a></div></article>
+<article id="l1h4"><div class="note">01_basic　/　04_outlier_cleaning</div><h1>4교시 · 이상치 후보와 정제</h1>
+<p>강의자료 32~39쪽　·　01_basic</p>
+<p>Wine의 마그네슘 분포에서 이상치 처리 방법을 비교하고, 별도로 Iris를 정제합니다.</p>
+<h2>1. 작성할 코드</h2>
+<p>아래 파일의 TODO를 찾으세요. 같은 번호의 BEGIN과 END 사이에서 <code>raise NotImplementedError(...)</code> 한 줄을 직접 작성한 코드로 교체합니다. 앞뒤의 들여쓰기를 확인하세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>파일</th>
+<th>수행할 작업</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261221-B-04-01</td>
+<td><code>detect_outliers.py</code></td>
+<td>수치열 s에서 누적 비율 25%와 75%에 해당하는 값을 순서대로 구하세요. 작은 쪽을 q1, 큰 쪽을 q3에 담아 아래 경계 계산에 사용하세요.</td>
+</tr>
+<tr>
+<td>20261221-B-04-02</td>
+<td><code>detect_outliers.py</code></td>
+<td>위에서 구한 두 사분위수로 중앙 50% 구간의 폭을 구하세요. 상위 사분위수에서 하위 사분위수를 뺀 값을 iqr에 담으세요.</td>
+</tr>
+<tr>
+<td>20261221-B-04-03</td>
+<td><code>detect_outliers.py</code></td>
+<td>s에서 lower 미만이거나 upper 초과인 값만 후보로 표시하세요. 행별 불리언 결과를 mask에 담으세요. 경계와 같은 값은 후보에서 제외하세요.</td>
+</tr>
+</tbody></table></div>
+<h2>2. 실행과 결과 확인</h2>
+<p><code>01_basic</code> 폴더에서 실행합니다. 첫 명령은 4교시까지 남은 미구현 위치와 문법 오류를 확인합니다.</p>
+<pre><code class="language-bash">python check_progress.py --through 4
+python 04_outlier_cleaning/detect_outliers.py
+</code></pre>
+<p><strong>기본 실습의 확인 기준</strong>　Wine 경계는 59.5와 135.5, 후보는 4행입니다. 5교시에 넘길 Iris 정제본은 ID를 포함한 150행 6열입니다.</p>
+<p>해당 교시의 <code>outputs/</code>에서 다음 파일을 확인합니다.</p>
+<p><code>cleaned.csv</code>, <code>rejected_rows.csv</code>, <code>duplicate_candidates.csv</code>, <code>cleaning_summary.json</code>, <code>wine/outlier_candidates.csv</code>, <code>wine/outlier_summary.json</code>, <code>wine/figures/iqr_boxplot.png</code>, <code>wine/figures/zscore.png</code>, <code>wine/figures/cleaning_comparison.png</code>, <code>wine/policy_comparison.csv</code></p>
+<p>기본 실습에서 해당 교시까지의 Iris와 Dry Bean 결과를 점검합니다.</p>
+<pre><code class="language-bash">python check_submission.py --through 4
+</code></pre>
+<p><strong>생각해 볼 질문</strong>　왜 150행에서 4행을 빼지 않나요?</p>
+<p><strong>Dry Bean</strong>　Iris의 정제 규칙과 Wine의 IQR 경계값을 다른 단위의 콩 면적에 그대로 적용하면 어떤 문제가 생길까요? Dry Bean은 8교시에 별도 스키마로 검사합니다.</p>
+<h2>3. 필수 문서 작성</h2>
+<p><strong>Word 갱신</strong>　 <code>reports/preprocessing_design.docx</code> Outlier 및 3~4교시 항목에 Wine의 Q1/Q3, k, 경계, 후보값과 건수(기본 k=1.5에서 4행), 자동 삭제 금지 및 정책 비교 근거를 기록합니다. 주 프로젝트 정제 건수는 <code>cleaning_summary.json</code>에서 확인합니다. 기준 변경 시 <code>data_quality_plan.docx</code>의 버전/사유도 갱신합니다. <code>wine/figures/iqr_boxplot.png</code>와 정책 비교 PNG 경로·해석을 기록합니다.</p>
+<p><code>reports/</code>에 준비된 양식을 사용하세요. 12월 18일 문서는 필요하면 <code>reports/previous_collection/</code>에 따로 보존합니다.</p>
+<h2>4. 완료 기준</h2>
+<ul>
+<li><input disabled="" type="checkbox"> 해당 교시의 과제와 대표 명령 확인</li>
+<li><input disabled="" type="checkbox"> 자동 생성 파일의 실제 수치와 그래프 대조</li>
+<li><input disabled="" type="checkbox"> 문서에 판정 근거와 미확인 항목 기록</li>
+</ul>
+<div class="jump"><a href="#l1h1">1교시</a><a href="#l1h2">2교시</a><a href="#l1h3">3교시</a><a href="#l1h4">4교시</a><a href="#l1h5">5교시</a><a href="#l1h6">6교시</a><a href="#l1h7">7교시</a><a href="#l1h8">8교시</a><a href="#l1end">12/23 인계</a></div></article>
+<article id="l1h5"><div class="note">01_basic　/　05_data_integration</div><h1>5교시 · 결합과 그룹별 집계</h1>
+<p>강의자료 40~48쪽　·　01_basic</p>
+<p>4교시 정제본에 라벨 이름을 붙이고 품종별 꽃잎 길이의 건수·평균·최솟값·최댓값을 집계합니다.</p>
+<h2>1. 작성할 코드</h2>
+<p>아래 파일의 TODO를 찾으세요. 같은 번호의 BEGIN과 END 사이에서 <code>raise NotImplementedError(...)</code> 한 줄을 직접 작성한 코드로 교체합니다. 앞뒤의 들여쓰기를 확인하세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>파일</th>
+<th>수행할 작업</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261221-B-05-01</td>
+<td><code>merge_labels.py</code></td>
+<td>clean을 왼쪽, lookup을 오른쪽에 놓고 label 열로 왼쪽 결합하세요. 오른쪽 키가 중복되면 거부하는 다대일 검사를 켜고, 일치 여부를 담은 _merge 열까지 포함해 merged에 저장하세요.</td>
+</tr>
+<tr>
+<td>20261221-B-05-02</td>
+<td><code>aggregate.py</code></td>
+<td>df를 group으로 묶고 field의 행 수·평균·최솟값·최댓값을 구하세요. 그룹 열을 일반 열로 유지하고 count, mean, minimum, maximum 순서로 구성한 표를 summary에 담으세요.</td>
+</tr>
+</tbody></table></div>
+<h2>2. 실행과 결과 확인</h2>
+<p><code>01_basic</code> 폴더에서 실행합니다. 첫 명령은 5교시까지 남은 미구현 위치와 문법 오류를 확인합니다.</p>
+<pre><code class="language-bash">python check_progress.py --through 5
+python 05_data_integration/aggregate.py
+</code></pre>
+<p><strong>선택 실습</strong>　실제 18일 저장 날씨 응답이 있을 때 <code>python 05_data_integration/weather_to_table.py &quot;data/raw/previous_collection/weather_raw.json&quot;</code>. 실제 파일명과 경로로 바꿉니다. 미확보면 건너뜁니다.</p>
+<p><strong>기본 실습의 확인 기준</strong>　결합 결과 150행 7열, 미매칭 0건입니다. class_summary.csv는 species, count, mean, minimum, maximum 순서로 품종 3행을 담습니다.</p>
+<p>해당 교시의 <code>outputs/</code>에서 다음 파일을 확인합니다.</p>
+<p><code>merged.csv</code>, <code>merge_report.json</code>, <code>class_summary.csv</code>, <code>figures/class_summary.png</code></p>
+<p>기본 실습에서 해당 교시까지의 Iris와 Dry Bean 결과를 점검합니다.</p>
+<pre><code class="language-bash">python check_submission.py --through 5
+</code></pre>
+<p><strong>생각해 볼 질문</strong>　행 수가 같으면 결합은 정상인가요?</p>
+<p><strong>Dry Bean</strong>　<code>sample_id</code>는 원본 순서로 생성합니다. Iris의 1번과 Dry Bean의 1번은 서로 다른 관측입니다. 두 표를 이 번호로 결합하지 마세요.</p>
+<h2>3. 필수 문서 작성</h2>
+<p><strong>Excel 직접 작성(결합 전/후)</strong>　 <code>reports/data_mapping.xlsx</code>에서 원천→목적 필드, Key, N:1, 라벨 대응, 미매칭 정책, 검증 기준을 작성합니다. <code>reports/preprocessing_design.docx</code> Mapping 및 5~6교시 갱신 칸에 실제 행 수/미매칭 수와 <code>merge_report.json</code> 경로를 기록합니다. <code>figures/class_summary.png</code>를 검토 자료로 사용합니다. Lookup 없는 자율 데이터는 해당 없음과 이유를 적습니다.</p>
+<p><code>reports/</code>에 준비된 양식을 사용하세요. 12월 18일 문서는 필요하면 <code>reports/previous_collection/</code>에 따로 보존합니다.</p>
+<h2>4. 완료 기준</h2>
+<ul>
+<li><input disabled="" type="checkbox"> 해당 교시의 과제와 대표 명령 확인</li>
+<li><input disabled="" type="checkbox"> 자동 생성 파일의 실제 수치와 그래프 대조</li>
+<li><input disabled="" type="checkbox"> 문서에 판정 근거와 미확인 항목 기록</li>
+</ul>
+<div class="jump"><a href="#l1h1">1교시</a><a href="#l1h2">2교시</a><a href="#l1h3">3교시</a><a href="#l1h4">4교시</a><a href="#l1h5">5교시</a><a href="#l1h6">6교시</a><a href="#l1h7">7교시</a><a href="#l1h8">8교시</a><a href="#l1end">12/23 인계</a></div></article>
+<article id="l1h6"><div class="note">01_basic　/　06_feature_engineering</div><h1>6교시 · 파생 특성과 누수 예방</h1>
+<p>강의자료 49~56쪽　·　01_basic</p>
+<p>5교시 결합본으로 꽃잎 넓이의 대용값과 길이 대 폭의 비율을 추가합니다.</p>
+<h2>1. 작성할 코드</h2>
+<p>아래 파일의 TODO를 찾으세요. 같은 번호의 BEGIN과 END 사이에서 <code>raise NotImplementedError(...)</code> 한 줄을 직접 작성한 코드로 교체합니다. 앞뒤의 들여쓰기를 확인하세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>파일</th>
+<th>수행할 작업</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261221-B-06-01</td>
+<td><code>make_features.py</code></td>
+<td>스키마가 고른 입력 열 a와 b의 같은 행끼리 곱하세요. 원래 인덱스를 유지한 결과를 v에 담으세요. 열 이름을 직접 고정하지 마세요.</td>
+</tr>
+<tr>
+<td>20261221-B-06-02</td>
+<td><code>make_features.py</code></td>
+<td>분모 b의 어느 행에라도 0이 있으면 나누기 전에 ValueError로 중단하세요. 모두 통과하면 같은 행에서 a를 b로 나눈 값을 v에 담으세요. 분모를 임의로 바꾸지 마세요.</td>
+</tr>
+</tbody></table></div>
+<h2>2. 실행과 결과 확인</h2>
+<p><code>01_basic</code> 폴더에서 실행합니다. 첫 명령은 6교시까지 남은 미구현 위치와 문법 오류를 확인합니다.</p>
+<pre><code class="language-bash">python check_progress.py --through 6
+python 06_feature_engineering/make_features.py
+</code></pre>
+<p><strong>기본 실습의 확인 기준</strong>　가공본 150행 9열입니다. 첫 행의 두 특성은 약 0.28과 7입니다. sample_id는 식별자이고 target과 species는 라벨 정보입니다.</p>
+<p>해당 교시의 <code>outputs/</code>에서 다음 파일을 확인합니다.</p>
+<p><code>features.csv</code>, <code>figures/feature_distribution.png</code></p>
+<p>기본 실습에서 해당 교시까지의 Iris와 Dry Bean 결과를 점검합니다.</p>
+<pre><code class="language-bash">python check_submission.py --through 6
+</code></pre>
+<p><strong>생각해 볼 질문</strong>　9개 열을 모두 모델 입력에 사용해도 될까요?</p>
+<p><strong>Dry Bean</strong>　Dry Bean은 순서가 정해진 측정값 16개를 사용합니다. <code>sample_id</code>는 추적용, <code>Class</code>는 정답입니다. 12/28에 분할한 뒤 훈련 세트에서만 표준화 통계를 구합니다.</p>
+<h2>3. 필수 문서 작성</h2>
+<p><strong>Excel 직접 작성(생성 전/후)</strong>　 <code>reports/feature_definition.xlsx</code>에 Feature 입력 필드·계산식·단위·조건·검증·사용 구분을 작성합니다. <code>reports/data_dictionary.xlsx</code>의 파생 필드와 ID/라벨 구분을 갱신하고 <code>reports/preprocessing_design.docx</code> Feature 항목도 갱신합니다. 실제 <code>features.csv</code> 및 PNG를 근거로 작성하며 학습용 전체 fit 금지. Feature가 없는 자율 데이터는 그 이유를 명시합니다.</p>
+<p><code>reports/</code>에 준비된 양식을 사용하세요. 12월 18일 문서는 필요하면 <code>reports/previous_collection/</code>에 따로 보존합니다.</p>
+<h2>4. 완료 기준</h2>
+<ul>
+<li><input disabled="" type="checkbox"> 해당 교시의 과제와 대표 명령 확인</li>
+<li><input disabled="" type="checkbox"> 자동 생성 파일의 실제 수치와 그래프 대조</li>
+<li><input disabled="" type="checkbox"> 문서에 판정 근거와 미확인 항목 기록</li>
+</ul>
+<div class="jump"><a href="#l1h1">1교시</a><a href="#l1h2">2교시</a><a href="#l1h3">3교시</a><a href="#l1h4">4교시</a><a href="#l1h5">5교시</a><a href="#l1h6">6교시</a><a href="#l1h7">7교시</a><a href="#l1h8">8교시</a><a href="#l1end">12/23 인계</a></div></article>
+<article id="l1h7"><div class="note">01_basic　/　07_data_validation</div><h1>7교시 · 품질 판정과 근거</h1>
+<p>강의자료 57~65쪽　·　01_basic</p>
+<p>4교시 정제·격리·후보 표와 6교시 가공본을 대조해 품질관리 계획서의 규칙별 결과를 기록합니다.</p>
+<h2>1. 작성할 코드</h2>
+<p>아래 파일의 TODO를 찾으세요. 같은 번호의 BEGIN과 END 사이에서 <code>raise NotImplementedError(...)</code> 한 줄을 직접 작성한 코드로 교체합니다. 앞뒤의 들여쓰기를 확인하세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>파일</th>
+<th>수행할 작업</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261221-B-07-01</td>
+<td><code>quality_gate.py</code></td>
+<td>checks 안에서 status가 정확히 &quot;failed&quot;인 항목을 찾으세요. 하나라도 있으면 즉시 &quot;failed&quot;를 반환하세요. 없을 때만 아래 검토 조건으로 진행하세요.</td>
+</tr>
+<tr>
+<td>20261221-B-07-02</td>
+<td><code>quality_check.py</code></td>
+<td>row_checks가 반환한 valid_value에서 참인 행만 세세요. 정수 valid_rows에 담아 다음 줄의 VAL-001에 전달하세요. 다른 규칙의 마스크와 섞지 마세요.</td>
+</tr>
+<tr>
+<td>20261221-B-07-03</td>
+<td><code>quality_check.py</code></td>
+<td>processed의 sample_id가 전체 표에서 한 번씩만 나타나는지 검사하세요. 중복이 없을 때만 참이 되는 불리언 하나를 unique에 담으세요.</td>
+</tr>
+</tbody></table></div>
+<h2>2. 실행과 결과 확인</h2>
+<p><code>01_basic</code> 폴더에서 실행합니다. 첫 명령은 7교시까지 남은 미구현 위치와 문법 오류를 확인합니다.</p>
+<pre><code class="language-bash">python check_progress.py --through 7
+python 07_data_validation/quality_check.py
+</code></pre>
+<p><strong>기본 실습의 확인 기준</strong>　기본 판정은 review_required이고 approved는 false입니다. 독립적인 정확성·적시성 확인 2건은 not_checked로 유지합니다.</p>
+<p>해당 교시의 <code>outputs/</code>에서 다음 파일을 확인합니다.</p>
+<p><code>quality_report.json</code>, <code>validation_results.csv</code></p>
+<p>기본 실습에서 해당 교시까지의 Iris와 Dry Bean 결과를 점검합니다.</p>
+<pre><code class="language-bash">python check_submission.py --through 7
+</code></pre>
+<p><strong>생각해 볼 질문</strong>　검토 사유와 실패가 겹치면 무엇을 우선하나요?</p>
+<p><strong>Dry Bean</strong>　<code>review_required</code>는 같은 값이 실제로 같은 콩인지 추가 근거가 필요하다는 뜻입니다. 후보가 정제본에도 있으므로 후보 수를 정제 행 수에 다시 더하지 않습니다.</p>
+<h2>3. 필수 문서 작성</h2>
+<p><strong>Word 직접 작성</strong>　 <code>reports/quality_assessment_report.docx</code>에 2교시 계획서의 Rule ID별 목표, <code>quality_report.json</code> 및 <code>validation_results.csv</code>의 실제 결과·판정·후속 조치를 기록합니다. 4교시 실제 Wine 그래프 또는 6교시 Feature PNG를 근거로 삽입하고 대상이 무엇인지 명시합니다. <code>not_checked</code>를 pass로 바꾸지 않습니다.</p>
+<p><code>reports/</code>에 준비된 양식을 사용하세요. 12월 18일 문서는 필요하면 <code>reports/previous_collection/</code>에 따로 보존합니다.</p>
+<h2>4. 완료 기준</h2>
+<ul>
+<li><input disabled="" type="checkbox"> 해당 교시의 과제와 대표 명령 확인</li>
+<li><input disabled="" type="checkbox"> 자동 생성 파일의 실제 수치와 그래프 대조</li>
+<li><input disabled="" type="checkbox"> 문서에 판정 근거와 미확인 항목 기록</li>
+</ul>
+<div class="jump"><a href="#l1h1">1교시</a><a href="#l1h2">2교시</a><a href="#l1h3">3교시</a><a href="#l1h4">4교시</a><a href="#l1h5">5교시</a><a href="#l1h6">6교시</a><a href="#l1h7">7교시</a><a href="#l1h8">8교시</a><a href="#l1end">12/23 인계</a></div></article>
+<article id="l1h8"><div class="note">01_basic　/　08_preprocessing_pipeline</div><h1>8교시 · 통합 실행과 재현성</h1>
+<p>강의자료 66~74쪽　·　01_basic</p>
+<p>앞에서 완성한 함수를 같은 원천에 다시 적용합니다. 6교시 가공본과 비교한 뒤 통합 실행을 한 번 더 수행합니다.</p>
+<h2>1. 작성할 코드</h2>
+<p>아래 파일의 TODO를 찾으세요. 같은 번호의 BEGIN과 END 사이에서 <code>raise NotImplementedError(...)</code> 한 줄을 직접 작성한 코드로 교체합니다. 앞뒤의 들여쓰기를 확인하세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>파일</th>
+<th>수행할 작업</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261221-B-08-01</td>
+<td><code>run_preprocessing.py</code></td>
+<td>현재 입력과 규칙이 담긴 ctx, 이번 실행의 저장 폴더 out으로 4교시 clean_project를 호출하세요. 정제본 clean, 격리본 rejected, 동일값 후보 candidates 순서로 세 결과를 받으세요.</td>
+</tr>
+<tr>
+<td>20261221-B-08-02</td>
+<td><code>run_preprocessing.py</code></td>
+<td>5교시 merge_labels에 정제본 clean과 현재 규칙 ctx.schema를 전달하세요. 반환되는 결합 표를 merged에, 결합 건수와 상태를 담은 사전을 merge_report에 받으세요.</td>
+</tr>
+<tr>
+<td>20261221-B-08-03</td>
+<td><code>bean_transfer.py</code></td>
+<td>processed는 sample_id, 16개 측정값, Class 순서의 표입니다. schema의 numeric 목록을 읽어 열 이름과 순서를 정하세요. 모든 행에서 해당 열만 같은 순서로 선택한 독립적인 DataFrame을 반환합니다. 원본과 전달 CSV는 그대로 두세요.</td>
+</tr>
+</tbody></table></div>
+<h2>2. 실행과 결과 확인</h2>
+<p><code>01_basic</code> 폴더에서 실행합니다. 첫 명령은 8교시까지 남은 미구현 위치와 문법 오류를 확인합니다.</p>
+<pre><code class="language-bash">python check_progress.py --through 8
+python 08_preprocessing_pipeline/run_preprocessing.py --compare-previous
+python 08_preprocessing_pipeline/verify_outputs.py --require-comparison
+python 08_preprocessing_pipeline/run_preprocessing.py --compare-previous
+python 08_preprocessing_pipeline/verify_outputs.py --require-comparison
+</code></pre>
+<p>위 네 명령을 차례로 실행합니다. 두 기록에서 <code>files</code>의 <code>processed.csv</code> 해시를 대조하세요. 실패하면 터미널에 표시된 실행 폴더의 <code>preprocessing_manifest.json</code>에서 <code>stage</code>와 <code>error</code>를 읽습니다. 실패 증빙만 조사할 때는 <code>python 08_preprocessing_pipeline/verify_outputs.py --evidence-only</code>를 사용합니다. 이 명령은 수업 완료 확인에 사용할 수 없습니다.</p>
+<p><strong>기본 실습의 확인 기준</strong>　두 실행은 서로 다른 폴더에 저장됩니다. 각 실행의 stage는 completed, previous_stage_comparison은 pass, status는 review_required, approved는 false입니다.</p>
+<p>실행별 <code>outputs/preprocess_…/</code>에서 다음 파일을 확인합니다.</p>
+<p><code>processed.csv</code>, <code>cleaned.csv</code>, <code>rejected_rows.csv</code>, <code>duplicate_candidates.csv</code>, <code>quality_report.json</code>, <code>validation_results.csv</code>, <code>preprocessing_manifest.json</code>, <code>figures/preprocessing_comparison.png</code> (실행 성공·검토용 결과 기준)</p>
+<p>기본 실습에서 해당 교시까지의 Iris와 Dry Bean 결과를 점검합니다.</p>
+<p><strong>Dry Bean</strong>　<code>outputs/dry_bean/latest.json</code>의 <code>folder</code>가 가리키는 폴더에서 <code>drybean/processed.csv</code> 13,611행 × 18열과 <code>handoff.json</code>의 해시를 대조합니다. 12/23에는 이 폴더 전체를 검토용으로 넘기세요. <code>Dry_Bean_인계.md</code>에 복사 위치와 오프라인 명령이 있습니다.</p>
+<p><code>reports/Dry_Bean_검토기록.md</code>의 8교시 항목을 작성하세요.</p>
+<pre><code class="language-bash">python dry_bean.py handoff
+python dry_bean.py verify
+python check_submission.py --through 8
+</code></pre>
+<p><strong>생각해 볼 질문</strong>　두 번 실행한 기록 파일도 바이트 단위로 같아야 하나요?</p>
+<h2>3. 필수 문서 작성</h2>
+<p><strong>Word 직접 작성</strong>　 <code>reports/preprocessing_report.docx</code>에 실제 통합 실행의 전후 shape, 격리 건수, 규칙, 해시 및 재실행 비교, 문제와 후속 조치를 기록하고 <code>preprocess_&lt;실행ID&gt;/figures/preprocessing_comparison.png</code>를 삽입합니다. <code>reports/dataset_specification.docx</code>에 최종 파일·버전·필드·Feature/ID/라벨 구분, 사용 제한과 승인 상태를 작성합니다. 모든 문서 및 실제 실행 파일을 함께 제출합니다.</p>
+<p><code>reports/</code>에 준비된 양식을 사용하세요. 12월 18일 문서는 필요하면 <code>reports/previous_collection/</code>에 따로 보존합니다.</p>
+<h2>4. 완료 기준</h2>
+<ul>
+<li><input disabled="" type="checkbox"> 해당 교시의 과제와 대표 명령 확인</li>
+<li><input disabled="" type="checkbox"> 자동 생성 파일의 실제 수치와 그래프 대조</li>
+<li><input disabled="" type="checkbox"> 문서에 판정 근거와 미확인 항목 기록</li>
+<li><input disabled="" type="checkbox"> 두 실행의 가공본 해시 대조 및 9종 문서와 검토 기록 확인</li>
+<li><input disabled="" type="checkbox"> 기본 프로젝트에서 <code>python -m unittest discover -s tests -v</code>로 전체 테스트 실행</li>
+</ul>
+<div class="jump"><a href="#l1h1">1교시</a><a href="#l1h2">2교시</a><a href="#l1h3">3교시</a><a href="#l1h4">4교시</a><a href="#l1h5">5교시</a><a href="#l1h6">6교시</a><a href="#l1h7">7교시</a><a href="#l1h8">8교시</a><a href="#l1end">12/23 인계</a></div></article>
+<article id="l1end"><h1>Dry Bean · 12/21에서 12/23으로 넘길 검토 자료</h1>
+<p>12/21의 결과는 <code>review_required</code>, <code>approved=false</code>입니다. 오프라인 매핑 검토에만 사용하세요. DB 적재, 학습, 배포 승인 여부는 별도 판단입니다.</p>
+<h2>다음 담당자에게 전달하기</h2>
+<ol>
+<li>12/21 난이도 폴더의 Git Bash에서 <code>python dry_bean.py verify</code>를 실행합니다. <code>outputs/dry_bean/latest.json</code>의 <code>folder</code>에 기록된 <code>handoff_…</code> 폴더 전체를 전달하세요. 이전 실행본과 섞지 마세요.</li>
+<li><code>drybean/processed.csv</code>와 같은 폴더의 <code>preprocessing_manifest.json</code>, <code>quality_report.json</code>, 중복 후보, 개별 산출물을 그대로 유지합니다. 원천 사본, 매핑표, 다음 수업용 설정과 <code>handoff.json</code>도 함께 보냅니다.</li>
+<li>받는 사람은 원본 SHA-256과 품질 상태를 대조하세요. <code>handoff.json</code>의 <code>profile.origin</code>은 <code>day18_working_copy</code> 또는 <code>bundled_12_18_v4</code>입니다. 두 번째는 공통 원본이며, 12/18의 개인 실행 이력이 없습니다.</li>
+</ol>
+<h2>12/23에 오프라인으로 매핑하기</h2>
+<p>12/23 실습 폴더 사본에서 작업합니다. 12/21과 같은 난이도를 선택하고 기본 과제를 완성한 코드로 확인합니다. 기본 <code>project.json</code>과 <code>previous_results/day02</code>는 보존하세요. 같은 이름의 파일이 있으면 새 실습 사본에서 시작합니다.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>전달 폴더 안의 파일</th>
+<th>수신 위치</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>drybean/</code> 폴더 전체</td>
+<td><code>Day04/previous_results/drybean/</code> 바로 아래에 <code>processed.csv</code>가 위치</td>
+</tr>
+<tr>
+<td><code>project.drybean.json</code></td>
+<td>12/23 난이도 폴더 바로 아래</td>
+</tr>
+<tr>
+<td><code>data/mapping.drybean.json</code></td>
+<td>같은 난이도의 <code>data/mapping.drybean.json</code></td>
+</tr>
+<tr>
+<td><code>data/raw/own/Dry_Bean_Dataset.xlsx</code></td>
+<td>같은 난이도의 <code>data/raw/own/Dry_Bean_Dataset.xlsx</code></td>
+</tr>
+</tbody></table></div>
+<p>12/23 난이도 폴더의 Git Bash에서 실행합니다.</p>
+<pre><code class="language-bash">python 03_relational_loading/load_data.py --offline --config project.drybean.json
+python 08_etl_pipeline/main.py --offline --config project.drybean.json
+</code></pre>
+<p><code>input_audit.json</code>의 <code>counts.structured_records</code>가 13,611인지 확인합니다. 식별자 <code>sample_id</code>는 정수, 16개 측정값은 실수, <code>Class</code>는 문자열입니다. DB 적재·임베딩은 실행되지 않습니다. 성공한 오프라인 검사로 실제 DB 적재 성공을 주장할 수 없습니다.</p>
+<h2>12/28 학습 데이터의 경계</h2>
+<p>동일한 값 68쌍에 속한 136행은 검토 대상입니다. 콩의 고유 식별 정보가 없으므로 같은 개체를 두 번 측정했다고 단정할 수 없습니다. 12/21·12/23에는 13,611행을 보존합니다. 후속 검토에서 동일값이 분할 경계를 넘지 않도록 쌍마다 한 건만 남기는 정책을 정했다면, 별도 학습 사본은 13,543행입니다. 숫자 16개만 입력으로 사용하고 <code>Class</code>는 <code>target</code>으로 한 번만 둡니다. <code>sample_id</code>와 원본 행 번호는 입력에서 빼고, 표준화 통계는 훈련 데이터로만 구합니다. 12/21에는 학습 CSV를 생성하지 않습니다.</p>
+<h2>원천과 변경 기록</h2>
+<p>Koklu, M. &amp; Ozkan, I. A. (2020). Dry Bean Dataset. <a href="https://archive.ics.uci.edu/dataset/602/dry+bean+dataset">UCI Machine Learning Repository</a> · <a href="https://doi.org/10.24432/C50S4B">DOI</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. 측정값과 원문 열 이름 <code>AspectRation</code>을 유지하고 원본 순서대로 1부터 <code>sample_id</code>를 붙여 CSV로 변환했습니다. 출처와 변경 기록을 보존하세요. 원본 해시는 <code>a9efa69741c6c5d95167c962a13da23a456f7e940402a5add12639790e01f714</code>입니다.</p>
+<h1>Dry Bean 검토 기록 · 01_basic</h1>
+<p>1·3·8교시에 나누어 작성합니다. 맨 오른쪽 칸에 본인의 결과와 판단 근거를 적으세요. 자동 생성 파일은 수정하지 않습니다.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>교시</th>
+<th>확인 항목</th>
+<th>결과와 판단 근거</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>profile.json · 출처와 행의 의미</td>
+<td>작성란</td>
+</tr>
+<tr>
+<td>1</td>
+<td>원본 SHA-256</td>
+<td>작성란</td>
+</tr>
+<tr>
+<td>1</td>
+<td>시트, 행·열과 결측</td>
+<td>작성란</td>
+</tr>
+<tr>
+<td>1</td>
+<td>품종별 건수와 합계</td>
+<td>작성란</td>
+</tr>
+<tr>
+<td>3</td>
+<td>review.json · 비교 기준과 판정</td>
+<td>작성란</td>
+</tr>
+<tr>
+<td>3</td>
+<td>동일한 값이 나왔을 때의 조치</td>
+<td>작성란</td>
+</tr>
+<tr>
+<td>8</td>
+<td>handoff.json · processed.csv SHA-256</td>
+<td>작성란</td>
+</tr>
+<tr>
+<td>8</td>
+<td>전달할 표와 사용 범위</td>
+<td>작성란</td>
+</tr>
+<tr>
+<td>8</td>
+<td>학습용 사본을 만든다면</td>
+<td>작성란</td>
+</tr>
+</tbody></table></div>
+<p>출처와 이용 조건은 <code>Dry_Bean_인계.md</code>에서 확인합니다. 검증 명령이 통과해도 이 기록의 의미와 근거는 별도로 검토합니다.</p>
+<div class="jump"><a href="#l1h1">1교시</a><a href="#l1h2">2교시</a><a href="#l1h3">3교시</a><a href="#l1h4">4교시</a><a href="#l1h5">5교시</a><a href="#l1h6">6교시</a><a href="#l1h7">7교시</a><a href="#l1h8">8교시</a><a href="#l1end">12/23 인계</a></div></article>
+<article id="level2"><div class="note">중급 33개　/　02_intermediate</div><div class="jump"><a href="#l2h1">1교시</a><a href="#l2h2">2교시</a><a href="#l2h3">3교시</a><a href="#l2h4">4교시</a><a href="#l2h5">5교시</a><a href="#l2h6">6교시</a><a href="#l2h7">7교시</a><a href="#l2h8">8교시</a><a href="#l2end">12/23 인계</a></div><h1>02_intermediate · 정형 데이터 처리 · 과제 33개</h1>
+<h2>실행 환경</h2>
+<p>Windows 11의 VS Code에서 선택한 난이도 폴더를 열고 터미널 프로필을 <strong>Git Bash</strong>로 선택합니다. Python 3.10~3.13 가상환경을 권장합니다. 기존 가상환경을 활성화했다면 설치 단계로 넘어가세요. 처음이라면 이 폴더에서 다음 두 줄을 실행합니다.</p>
+<pre><code class="language-bash">python -m venv .venv
+source .venv/Scripts/activate
+</code></pre>
+<p>VS Code의 <code>Python: Select Interpreter</code>에서 같은 가상환경을 선택하세요. 다음 명령으로 위치와 패키지, 공통 데이터 15개, Word·Excel 양식을 확인합니다.</p>
+<pre><code class="language-bash">python -c &quot;import sys; print(sys.executable)&quot;
+python -m pip install -r ../requirements.txt
+python ../check_environment.py
+</code></pre>
+<p>설치 후 필수 실습은 오프라인으로 가능합니다. <code>dotenv</code>를 찾지 못하면 같은 터미널에서 위 설치 명령을 다시 실행하세요. <code>python-dotenv</code>가 설치됩니다. API 키와 <code>.env</code> 없이도 진행할 수 있습니다.</p>
+<h2>두 데이터의 역할</h2>
+<p>Iris로 1~8교시 전처리 과정을 완성합니다. 1·3·8교시에는 같은 절차를 Dry Bean에 적용해 12/23의 검토 자료를 만듭니다. 기존 <code>project.json</code>이나 Iris 결과를 교체하지 않습니다.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>교시</th>
+<th>Dry Bean에서 할 일</th>
+<th>확인할 결과</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><code>python dry_bean.py inspect</code>로 출처와 품종별 건수 확인</td>
+<td>13,611행 × 17열, 품종 7개</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>python dry_bean.py review</code>로 같은 행 표시</td>
+<td>후보 136행, 초과 68행, 삭제 0행</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>python dry_bean.py handoff</code> 실행 후 <code>python dry_bean.py verify</code>로 검증</td>
+<td>13,611행 × 18열, <code>review_required</code>, <code>approved=false</code></td>
+</tr>
+</tbody></table></div>
+<p>각 행은 해당 교시의 TODO를 완료한 뒤 실행합니다. <code>outputs/dry_bean/latest.json</code>에 적힌 <code>handoff_…</code> 폴더 전체가 전달 단위입니다. 표의 <code>sample_id</code>는 추적용입니다. 학습 입력에는 16개 측정값만 들어갑니다. 12/28에 동일값 한 건씩 남기기로 검토를 마치면 별도 학습용 사본은 13,543행입니다. 12/21에는 13,611행을 보존합니다.</p>
+<h2>12/18 원본 선택</h2>
+<p>1교시 코드를 채운 후 아래 두 방법 중 <strong>하나</strong>를 사용합니다. 다른 교시의 실행 명령은 같습니다.</p>
+<ul>
+<li><strong>12/18에서 직접 수집한 기록을 이어갈 때</strong>는 1교시 명령의 <code>python dry_bean.py inspect</code> 한 줄을 다음 명령으로 바꾸세요. 인수는 12/18에 실제로 실행한 <strong>난이도 폴더</strong>로 수정합니다. 12/21과 난이도가 달라도 됩니다.</li>
+</ul>
+<pre><code class="language-bash">python dry_bean.py inspect --day18 &quot;C:/workspace/20261218_Data_Collection_v4/mentee/02_intermediate&quot;
+</code></pre>
+<ul>
+<li><strong>12/18 작업본이 없을 때</strong>는 1교시 명령을 그대로 실행하세요. <code>semester_02_datasets</code>에 들어 있는 동일한 v4 원본을 사용합니다. 개인 실행 이력은 포함되지 않습니다.</li>
+</ul>
+<p>직접 지정한 경로에서는 <code>data/raw/files/Dry_Bean_Dataset.xlsx</code>와 <code>01_data_exploration/outputs/</code> 아래의 최신 <code>inspection.json</code>을 대조합니다. 검사 기록이 없으면 12/18의 1교시를 먼저 실행하세요. 불일치하면 멈춥니다. 다른 파일로 자동 전환하지 않습니다. <code>profile.json</code>의 <code>origin</code>은 각각 <code>day18_working_copy</code>, <code>bundled_12_18_v4</code>입니다.</p>
+<p>같은 위치를 계속 쓰려면 이 난이도 폴더에서 <code>cp -n .env.example .env</code>를 실행한 뒤 <code>.env</code>에서 필요한 줄의 맨 앞 <code>#</code>을 지우고 실제 절대 경로를 넣으세요. <code>DAY18_LEVEL</code>은 12/18 개인 난이도 폴더, <code>DATASETS_ROOT</code>는 공통 데이터 폴더 자체, <code>SHOW_PLOTS=1</code>은 그래프 창 표시용입니다. 셸 변수가 파일보다 우선하며 <code>--day18</code>이 최우선입니다. 기존 설정을 해제하려면 해당 줄을 주석 처리하고 Git Bash에서 <code>unset DAY18_LEVEL DATASETS_ROOT SHOW_PLOTS</code>를 실행합니다. 개인 <code>.env</code>는 제출하지 않습니다.</p>
+<h2>진행 순서</h2>
+<p>한 교시씩 진행합니다. 해당 파일의 TODO를 읽고 같은 번호의 BEGIN과 END 사이에 있는 미구현 예외 한 줄을 본인의 코드로 교체하세요.</p>
+<p>4교시부터 중간 산출물의 해시를 확인합니다. 앞 단계를 다시 실행했다면 이후 교시도 순서대로 실행하세요. 원천이나 스키마를 바꾸면 1교시부터 재실행합니다. 각 교시의 README에 결과 파일과 문서 작성 시점이 있습니다.</p>
+<h3>1교시 · 원천 탐색과 자료사전</h3>
+<p>원천에서 관측 한 건이 무엇인지 정하고 데이터의 크기와 분포를 기록합니다.</p>
+<pre><code class="language-bash">python check_progress.py --through 1
+python 01_data_profiling/profile_data.py --auto-dictionary
+python dry_bean.py inspect
+python check_submission.py --through 1
+</code></pre>
+<h3>2교시 · 스키마와 품질 규칙</h3>
+<p>품질관리 계획서에 먼저 기준을 적고, 실제 표에서 열의 순서와 행별 조건을 검사합니다.</p>
+<pre><code class="language-bash">python check_progress.py --through 2
+python 02_schema_quality/validate_schema.py
+python check_submission.py --through 2
+</code></pre>
+<h3>3교시 · 결측과 동일값 후보</h3>
+<p>실제 원천의 결측과 동일값 후보를 검토하고, 오류를 넣은 별도 사본의 격리 사유를 비교합니다.</p>
+<pre><code class="language-bash">python check_progress.py --through 3
+python 03_missing_duplicate/missing_report.py
+python dry_bean.py review
+python check_submission.py --through 3
+</code></pre>
+<h3>4교시 · 이상치 후보와 정제</h3>
+<p>Wine의 마그네슘 분포에서 이상치 처리 방법을 비교하고, 별도로 Iris를 정제합니다.</p>
+<pre><code class="language-bash">python check_progress.py --through 4
+python 04_outlier_cleaning/detect_outliers.py
+python check_submission.py --through 4
+</code></pre>
+<h3>5교시 · 결합과 그룹별 집계</h3>
+<p>4교시 정제본에 라벨 이름을 붙이고 품종별 꽃잎 길이의 건수·평균·최솟값·최댓값을 집계합니다.</p>
+<pre><code class="language-bash">python check_progress.py --through 5
+python 05_data_integration/aggregate.py
+python check_submission.py --through 5
+</code></pre>
+<h3>6교시 · 파생 특성과 누수 예방</h3>
+<p>5교시 결합본으로 꽃잎 넓이의 대용값과 길이 대 폭의 비율을 추가합니다.</p>
+<pre><code class="language-bash">python check_progress.py --through 6
+python 06_feature_engineering/make_features.py
+python check_submission.py --through 6
+</code></pre>
+<h3>7교시 · 품질 판정과 근거</h3>
+<p>4교시 정제·격리·후보 표와 6교시 가공본을 대조해 품질관리 계획서의 규칙별 결과를 기록합니다.</p>
+<pre><code class="language-bash">python check_progress.py --through 7
+python 07_data_validation/quality_check.py
+python check_submission.py --through 7
+</code></pre>
+<h3>8교시 · 통합 실행과 재현성</h3>
+<p>앞에서 완성한 함수를 같은 원천에 다시 적용합니다. 6교시 가공본과 비교한 뒤 통합 실행을 한 번 더 수행합니다.</p>
+<pre><code class="language-bash">python check_progress.py --through 8
+python 08_preprocessing_pipeline/run_preprocessing.py --compare-previous
+python 08_preprocessing_pipeline/verify_outputs.py --require-comparison
+python 08_preprocessing_pipeline/run_preprocessing.py --compare-previous
+python 08_preprocessing_pipeline/verify_outputs.py --require-comparison
+python dry_bean.py handoff
+python dry_bean.py verify
+python check_submission.py --through 8
+</code></pre>
+<h2>제출 전 확인</h2>
+<p>기본 실습을 모두 마친 후 <code>python -m unittest discover -s tests -v</code>를 실행합니다. 전처리 완료와 사용 승인은 구분합니다. 정상적인 기본 판정은 <code>review_required</code>이고 승인값은 <code>false</code>입니다. 실패가 표시되면 원인을 먼저 해결합니다. <code>--evidence-only</code>는 실패 기록만 조사하는 선택 옵션입니다.</p>
+<p>그래프는 PNG로 저장합니다. 표시 창을 열려면 Git Bash에서 <code>export SHOW_PLOTS=1</code>을 실행합니다. 기본값은 <code>unset SHOW_PLOTS</code>로 복구합니다. <code>.env</code>에도 설정된 경우 해당 줄을 주석 처리하세요.</p>
+<h2>문서 작성</h2>
+<p><code>reports/Dry_Bean_검토기록.md</code>는 1·3·8교시에 이어 씁니다. 아래 기존 9종 문서는 각각의 교시에서 지정한 데이터를 기준으로 작성합니다.</p>
+<p>Word 6종·Excel 3종은 <code>reports/</code>에서 확인합니다. 프로그램 결과를 수기로 바꾸지 말고 실제 그래프와 수치를 양식에 옮기고 검토 근거를 적으세요. 12월 18일 수집 문서는 기존 파일을 재사용해 출처를 추적하세요.</p>
+<h2>직접 확보한 데이터</h2>
+<p><code>자율데이터_사용안내.md</code> 참고. 1교시의 <code>--input</code> 탐색 옵션은 기본 프로젝트를 바꾸지 않습니다. 전체 파이프라인을 자율 데이터로 바꾸려면 project.json과 Schema를 함께 변경합니다. Iris와 다른 데이터에는 Iris의 꽃잎 수식·라벨을 강제하지 않습니다. Wine 이상치/결측/Scaling은 공통 보조 시연으로 계속 사용합니다. 18일 API 응답이 있는 경우 5교시에서 선택 변환합니다.</p>
+<p><code>check_submission.py</code>와 전체 단위 테스트는 기본 Iris와 Dry Bean 과제를 대상으로 합니다. 자율 데이터에서는 <code>check_progress.py</code>와 8교시의 <code>verify_outputs.py --require-comparison</code>을 사용하고 선택한 규칙에 따라 결과를 판정합니다.</p>
+<div class="jump"><a href="#l2h1">1교시</a><a href="#l2h2">2교시</a><a href="#l2h3">3교시</a><a href="#l2h4">4교시</a><a href="#l2h5">5교시</a><a href="#l2h6">6교시</a><a href="#l2h7">7교시</a><a href="#l2h8">8교시</a><a href="#l2end">12/23 인계</a></div></article>
+<article id="l2h1"><div class="note">02_intermediate　/　01_data_profiling</div><h1>1교시 · 원천 탐색과 자료사전</h1>
+<p>강의자료 6~13쪽　·　02_intermediate</p>
+<p>원천에서 관측 한 건이 무엇인지 정하고 데이터의 크기와 분포를 기록합니다.</p>
+<h2>1. 작성할 코드</h2>
+<p>아래 파일의 TODO를 찾으세요. 같은 번호의 BEGIN과 END 사이에서 <code>raise NotImplementedError(...)</code> 한 줄을 직접 작성한 코드로 교체합니다. 앞뒤의 들여쓰기를 확인하세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>파일</th>
+<th>수행할 작업</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261221-I-01-01</td>
+<td><code>profile_data.py</code></td>
+<td>df의 shape에서 행과 열의 개수를 순서대로 읽으세요. 행 수를 rows, 열 수를 columns에 담아 아래 반환 사전에 연결하세요.</td>
+</tr>
+<tr>
+<td>20261221-I-01-02</td>
+<td><code>profile_data.py</code></td>
+<td>df의 모든 셀에서 결측 여부를 판별해 전체 개수를 구하세요. 합계를 파이썬 정수 missing에 담으세요. 한 행에 두 칸이 비면 2건입니다.</td>
+</tr>
+<tr>
+<td>20261221-I-01-03</td>
+<td><code>profile_data.py</code></td>
+<td>df의 모든 열이 같은 행을 묶고 각 묶음의 첫 행도 포함해 세세요. 같은 값이 두 번 이상 나온 묶음에 속한 전체 행 수를 정수 candidates에 담으세요.</td>
+</tr>
+<tr>
+<td>20261221-I-01-04</td>
+<td><code>profile_data.py</code></td>
+<td>df의 수치형과 문자열 열을 모두 포함해 기초 통계를 구하세요. 원래 열 이름을 행 인덱스로, 통계 항목을 열로 배치한 표를 stats에 담으세요.</td>
+</tr>
+<tr>
+<td>20261221-I-01-05</td>
+<td><code>visualize_profile.py</code></td>
+<td>앞에서 유한한 숫자만 골라 둔 s로 히스토그램을 그리세요. 위쪽 축 ax1에 12개 구간의 빈도를 표시하세요. 아래쪽 상자 그림은 유지하세요.</td>
+</tr>
+<tr>
+<td>20261221-I-01-06</td>
+<td><code>dictionary_auto.py</code></td>
+<td>반복문에서 현재 열 c의 이름, 현재 자료형, 결측 수를 이 순서로 구하세요. 앞의 두 항목은 문자열, 결측 수는 정수로 만들어 auto 시트에 한 행씩 추가하세요.</td>
+</tr>
+<tr>
+<td>20261221-I-01-07</td>
+<td><code>bean_profile.py</code></td>
+<td>원본 frame에는 측정값 16열과 Class가 있습니다. 행 수 rows, 전체 결측 셀 수 missing, Class별 건수 사전 counts를 구하세요. 세 값을 rows, missing, counts 순서로 반환합니다. 행 수는 행 축에서, 결측은 두 축 전체에서 세고 품종 이름을 사전의 키로 쓰세요.</td>
+</tr>
+</tbody></table></div>
+<h2>2. 실행과 결과 확인</h2>
+<p><code>02_intermediate</code> 폴더에서 실행합니다. 첫 명령은 1교시까지 남은 미구현 위치와 문법 오류를 확인합니다.</p>
+<pre><code class="language-bash">python check_progress.py --through 1
+python 01_data_profiling/profile_data.py --auto-dictionary
+</code></pre>
+<p><strong>대표 명령에 포함된 필수 작업</strong>　<code>--auto-dictionary</code> 옵션과 20261221-I-01-06을 함께 사용합니다. <code>outputs/data_dictionary_auto.xlsx</code>의 자동 추출 시트를 열어 <code>reports/data_dictionary.xlsx</code>의 A~C 열과 대조하세요. 자동 사본은 직접 작성한 사전을 덮어쓰지 않습니다.</p>
+<p><strong>선택 실습</strong>　<code>python 01_data_profiling/profile_data.py --dataset wine --column magnesium</code> 또는 <code>--dataset excel</code>, <code>--dataset dry_bean --column Area</code> · 일반 파일은 <code>--input &quot;C:/경로/파일.csv&quot; --column 값열</code> (JSON 배열 Key는 <code>--records-key</code> 지정). 별도 exploration 폴더에 저장합니다.</p>
+<p><strong>기본 실습의 확인 기준</strong>　Iris 150행 5열, 결측 셀 0개, 동일값 후보 2행, 초과분 1행입니다.</p>
+<p>해당 교시의 <code>outputs/</code>에서 다음 파일을 확인합니다.</p>
+<p><code>data_profile.json</code>, <code>profile_report.csv</code>, <code>figures/distribution.png</code> (Histogram/Box Plot), <code>figures/class_distribution.png</code>, <code>data_dictionary_auto.xlsx</code></p>
+<p>기본 실습에서 해당 교시까지의 Iris와 Dry Bean 결과를 점검합니다.</p>
+<p><strong>Dry Bean</strong>　17열에서 측정값 16개와 정답 <code>Class</code>를 나눕니다. <code>outputs/dry_bean/profile.json</code>의 출처·해시·품종 수를 확인하세요. 결측은 0개이고 7품종의 합은 13,611행입니다. 12/18 실습 기록을 연결하려면 아래 <code>inspect</code>에 <code>--day18 &quot;실제 난이도 폴더&quot;</code>를 붙입니다.</p>
+<p><code>reports/Dry_Bean_검토기록.md</code>의 1교시 항목을 작성하세요.</p>
+<pre><code class="language-bash">python dry_bean.py inspect
+python check_submission.py --through 1
+</code></pre>
+<p><strong>생각해 볼 질문</strong>　같은 값을 가진 두 행을 왜 모두 남기나요?</p>
+<h3>12/18 원본 선택</h3>
+<p>1교시 코드를 채운 후 아래 두 방법 중 <strong>하나</strong>를 사용합니다. 다른 교시의 실행 명령은 같습니다.</p>
+<ul>
+<li><strong>12/18에서 직접 수집한 기록을 이어갈 때</strong>는 1교시 명령의 <code>python dry_bean.py inspect</code> 한 줄을 다음 명령으로 바꾸세요. 인수는 12/18에 실제로 실행한 <strong>난이도 폴더</strong>로 수정합니다. 12/21과 난이도가 달라도 됩니다.</li>
+</ul>
+<pre><code class="language-bash">python dry_bean.py inspect --day18 &quot;C:/workspace/20261218_Data_Collection_v4/mentee/02_intermediate&quot;
+</code></pre>
+<ul>
+<li><strong>12/18 작업본이 없을 때</strong>는 1교시 명령을 그대로 실행하세요. <code>semester_02_datasets</code>에 들어 있는 동일한 v4 원본을 사용합니다. 개인 실행 이력은 포함되지 않습니다.</li>
+</ul>
+<p>직접 지정한 경로에서는 <code>data/raw/files/Dry_Bean_Dataset.xlsx</code>와 <code>01_data_exploration/outputs/</code> 아래의 최신 <code>inspection.json</code>을 대조합니다. 검사 기록이 없으면 12/18의 1교시를 먼저 실행하세요. 불일치하면 멈춥니다. 다른 파일로 자동 전환하지 않습니다. <code>profile.json</code>의 <code>origin</code>은 각각 <code>day18_working_copy</code>, <code>bundled_12_18_v4</code>입니다.</p>
+<p>같은 위치를 계속 쓰려면 이 난이도 폴더에서 <code>cp -n .env.example .env</code>를 실행한 뒤 <code>.env</code>에서 필요한 줄의 맨 앞 <code>#</code>을 지우고 실제 절대 경로를 넣으세요. <code>DAY18_LEVEL</code>은 12/18 개인 난이도 폴더, <code>DATASETS_ROOT</code>는 공통 데이터 폴더 자체, <code>SHOW_PLOTS=1</code>은 그래프 창 표시용입니다. 셸 변수가 파일보다 우선하며 <code>--day18</code>이 최우선입니다. 기존 설정을 해제하려면 해당 줄을 주석 처리하고 Git Bash에서 <code>unset DAY18_LEVEL DATASETS_ROOT SHOW_PLOTS</code>를 실행합니다. 개인 <code>.env</code>는 제출하지 않습니다.</p>
+<h2>3. 필수 문서 작성</h2>
+<p><strong>Excel 직접 작성</strong>　 <code>reports/data_dictionary.xlsx</code>의 자동 제공 열 A:C를 실제 결과와 대조하고, 의미·정의 자료형·단위·필수 여부·제약·역할·근거를 작성합니다. 6교시까지 이 파일을 이어서 수정합니다.</p>
+<p><strong>Word 직접 작성</strong>　 <code>reports/data_profiling_report.docx</code>에 실제 행/열/결측/중복 후보 및 통계량을 기록합니다. Word 삽입 &gt; 그림으로 <code>01_data_profiling/outputs/figures/distribution.png</code>를 삽입하고 해석합니다. 독립 측정 정확성은 미검증으로 남깁니다.</p>
+<p><code>reports/</code>에 준비된 양식을 사용하세요. 12월 18일 문서는 필요하면 <code>reports/previous_collection/</code>에 따로 보존합니다.</p>
+<h2>4. 완료 기준</h2>
+<ul>
+<li><input disabled="" type="checkbox"> 해당 교시의 과제와 대표 명령 확인</li>
+<li><input disabled="" type="checkbox"> 자동 생성 파일의 실제 수치와 그래프 대조</li>
+<li><input disabled="" type="checkbox"> 문서에 판정 근거와 미확인 항목 기록</li>
+</ul>
+<div class="jump"><a href="#l2h1">1교시</a><a href="#l2h2">2교시</a><a href="#l2h3">3교시</a><a href="#l2h4">4교시</a><a href="#l2h5">5교시</a><a href="#l2h6">6교시</a><a href="#l2h7">7교시</a><a href="#l2h8">8교시</a><a href="#l2end">12/23 인계</a></div></article>
+<article id="l2h2"><div class="note">02_intermediate　/　02_schema_quality</div><h1>2교시 · 스키마와 품질 규칙</h1>
+<p>강의자료 14~22쪽　·　02_intermediate</p>
+<p>품질관리 계획서에 먼저 기준을 적고, 실제 표에서 열의 순서와 행별 조건을 검사합니다.</p>
+<h2>1. 작성할 코드</h2>
+<p>아래 파일의 TODO를 찾으세요. 같은 번호의 BEGIN과 END 사이에서 <code>raise NotImplementedError(...)</code> 한 줄을 직접 작성한 코드로 교체합니다. 앞뒤의 들여쓰기를 확인하세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>파일</th>
+<th>수행할 작업</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261221-I-02-01</td>
+<td><code>validate_schema.py</code></td>
+<td>raw의 열 이름·개수·순서를 schema의 required 목록과 대조하세요. 하나라도 다르거나 데이터가 비어 있으면 ValueError로 중단하세요. 정상이면 다음 줄로 진행하세요.</td>
+</tr>
+<tr>
+<td>20261221-I-02-02</td>
+<td><code>validate_schema.py</code></td>
+<td>schema의 allowed_target이 있으면 x의 지정된 label 열에서 허용값에 속한 행을 찾으세요. 결과를 행별 불리언 Series인 label_ok에 담으세요. 제한이 없으면 원래 인덱스에 맞춰 모두 True로 두세요.</td>
+</tr>
+</tbody></table></div>
+<h2>2. 실행과 결과 확인</h2>
+<p><code>02_intermediate</code> 폴더에서 실행합니다. 첫 명령은 2교시까지 남은 미구현 위치와 문법 오류를 확인합니다.</p>
+<pre><code class="language-bash">python check_progress.py --through 2
+python 02_schema_quality/validate_schema.py
+</code></pre>
+<p><strong>선택 실습</strong>　<code>python 02_schema_quality/cast_types.py</code>로 가상 변환 오류를 확인합니다.</p>
+<p><strong>기본 실습의 확인 기준</strong>　필수 열 5개가 같은 순서로 있고 150행이 유효합니다. 빈 표와 순서가 바뀐 표는 거부합니다.</p>
+<p>해당 교시의 <code>outputs/</code>에서 다음 파일을 확인합니다.</p>
+<p><code>schema_validation.json</code>, <code>invalid_rows.csv</code> · 선택 실행 시 <code>fixture_cast_comparison.csv</code></p>
+<p>기본 실습에서 해당 교시까지의 Iris와 Dry Bean 결과를 점검합니다.</p>
+<pre><code class="language-bash">python check_submission.py --through 2
+</code></pre>
+<p><strong>생각해 볼 질문</strong>　열이 모두 있는데도 빈 표를 거부하는 이유는 무엇인가요?</p>
+<p><strong>Dry Bean</strong>　<code>02_schema_quality/schema.drybean.json</code>에서 <code>required</code>의 순서, <code>numeric</code>의 16열과 <code>label</code>을 찾아보세요. <code>AspectRation</code>은 원문 표기입니다. 임의로 고치면 후속 매핑이 달라집니다.</p>
+<h2>3. 필수 문서 작성</h2>
+<p><strong>Word 직접 작성(코딩 전)</strong>　 <code>reports/data_quality_plan.docx</code>에 COM-001, VAL-001/002, UNI-001, CON-001, REC-001, ACC-001, OUT-001의 목표·검사 방법·격리·검토 기준을 작성합니다. <code>reports/preprocessing_design.docx</code>의 Load, Clean, Duplicate, Outlier, Mapping, Feature, Validate/Export 초안을 작성합니다. <code>schema.json</code>의 값과 문서 기준을 대조합니다. 출처 및 버전 검토는 담당자 업무입니다.</p>
+<p><code>reports/</code>에 준비된 양식을 사용하세요. 12월 18일 문서는 필요하면 <code>reports/previous_collection/</code>에 따로 보존합니다.</p>
+<h2>4. 완료 기준</h2>
+<ul>
+<li><input disabled="" type="checkbox"> 해당 교시의 과제와 대표 명령 확인</li>
+<li><input disabled="" type="checkbox"> 자동 생성 파일의 실제 수치와 그래프 대조</li>
+<li><input disabled="" type="checkbox"> 문서에 판정 근거와 미확인 항목 기록</li>
+</ul>
+<div class="jump"><a href="#l2h1">1교시</a><a href="#l2h2">2교시</a><a href="#l2h3">3교시</a><a href="#l2h4">4교시</a><a href="#l2h5">5교시</a><a href="#l2h6">6교시</a><a href="#l2h7">7교시</a><a href="#l2h8">8교시</a><a href="#l2end">12/23 인계</a></div></article>
+<article id="l2h3"><div class="note">02_intermediate　/　03_missing_duplicate</div><h1>3교시 · 결측과 동일값 후보</h1>
+<p>강의자료 23~31쪽　·　02_intermediate</p>
+<p>실제 원천의 결측과 동일값 후보를 검토하고, 오류를 넣은 별도 사본의 격리 사유를 비교합니다.</p>
+<h2>1. 작성할 코드</h2>
+<p>아래 파일의 TODO를 찾으세요. 같은 번호의 BEGIN과 END 사이에서 <code>raise NotImplementedError(...)</code> 한 줄을 직접 작성한 코드로 교체합니다. 앞뒤의 들여쓰기를 확인하세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>파일</th>
+<th>수행할 작업</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261221-I-03-01</td>
+<td><code>missing_report.py</code></td>
+<td>df에서 열마다 비어 있는 셀의 개수를 따로 세세요. 열 이름을 인덱스로 유지하는 Series를 count에 담으세요. 전체 합계로 줄이지 마세요.</td>
+</tr>
+<tr>
+<td>20261221-I-03-02</td>
+<td><code>detect_duplicates.py</code></td>
+<td>비교에는 columns로 전달받은 원천 열만 사용하고 sample_id는 제외하세요. 같은 값이 있는 묶음의 첫 행까지 모두 True인 행별 mask를 만드세요. 실제 행 선택은 다음 줄에서 합니다.</td>
+</tr>
+<tr>
+<td>20261221-I-03-03</td>
+<td><code>quarantine.py</code></td>
+<td>같은 행의 complete, valid_value, valid_target을 모두 만족할 때만 통과시키세요. 원래 인덱스를 유지한 행별 참·거짓 결과를 good에 담으세요.</td>
+</tr>
+<tr>
+<td>20261221-I-03-04</td>
+<td><code>compare_imputation.py</code></td>
+<td>시험용 missing에서 관측 가능한 값의 평균을 구하고 비어 있는 칸만 채우세요. 결과를 mean_filled에 담고 original과 missing은 각각 그대로 보존하세요.</td>
+</tr>
+<tr>
+<td>20261221-I-03-05</td>
+<td><code>bean_duplicates.py</code></td>
+<td>식별자 추가 전 원본 frame의 17열 전체를 비교하세요. 같은 묶음의 첫 행도 표시한 불리언 Series를 mask에 담습니다. 각 묶음에서 첫 행만 남긴다고 가정할 때 나머지 행 수를 정수 extra로 계산하고 mask, extra 순서로 반환합니다. 원본을 삭제하거나 정렬하지 마세요.</td>
+</tr>
+</tbody></table></div>
+<h2>2. 실행과 결과 확인</h2>
+<p><code>02_intermediate</code> 폴더에서 실행합니다. 첫 명령은 3교시까지 남은 미구현 위치와 문법 오류를 확인합니다.</p>
+<pre><code class="language-bash">python check_progress.py --through 3
+python 03_missing_duplicate/missing_report.py
+</code></pre>
+<p><strong>기본 실습의 확인 기준</strong>　원천은 격리 0행, 동일값 후보 ID는 102·143입니다. 시험 사본의 격리 2행을 원천 오류로 보고하지 마세요.</p>
+<p>해당 교시의 <code>outputs/</code>에서 다음 파일을 확인합니다.</p>
+<p><code>missing_report.csv</code>, <code>duplicate_candidates.csv</code>, <code>rejected_rows.csv</code>, <code>missing_duplicate_summary.json</code>, <code>fixtures/figures/missing_comparison.png</code>, <code>fixtures/figures/timeseries_missing.png</code>, <code>fixtures/fixture_rejected_rows.csv</code>, <code>fixtures/imputation_comparison.csv</code></p>
+<p>기본 실습에서 해당 교시까지의 Iris와 Dry Bean 결과를 점검합니다.</p>
+<p><strong>Dry Bean</strong>　<code>outputs/dry_bean/candidates.csv</code>와 <code>review.json</code>을 대조하세요. 원본 17열이 모두 같은 쌍은 68개입니다. 첫 행까지 표시하면 후보 136행, 한 행씩 남긴다고 가정하면 초과분 68행입니다. 원천에서 삭제한 행은 0개입니다.</p>
+<p><code>reports/Dry_Bean_검토기록.md</code>의 3교시 항목을 작성하세요.</p>
+<pre><code class="language-bash">python dry_bean.py review
+python check_submission.py --through 3
+</code></pre>
+<p><strong>생각해 볼 질문</strong>　격리 2행인데 규칙별 위반 건수의 합은 왜 3인가요?</p>
+<h2>3. 필수 문서 작성</h2>
+<p><strong>Word 갱신(전/후)</strong>　 2교시 <code>reports/preprocessing_design.docx</code>의 Clean/Duplicate 항목 및 3~4교시 갱신 칸에 결측·중복 정책, 비교 subset, 후보와 초과 행의 차이, 격리 결과 및 근거를 기록합니다. 실제 결과와 <code>fixtures/</code>의 오류 주입 결과를 분리합니다. <code>fixtures/figures/missing_comparison.png</code>는 교육용 사본이라는 설명과 함께 첨부합니다.</p>
+<p><code>reports/</code>에 준비된 양식을 사용하세요. 12월 18일 문서는 필요하면 <code>reports/previous_collection/</code>에 따로 보존합니다.</p>
+<h2>4. 완료 기준</h2>
+<ul>
+<li><input disabled="" type="checkbox"> 해당 교시의 과제와 대표 명령 확인</li>
+<li><input disabled="" type="checkbox"> 자동 생성 파일의 실제 수치와 그래프 대조</li>
+<li><input disabled="" type="checkbox"> 문서에 판정 근거와 미확인 항목 기록</li>
+</ul>
+<div class="jump"><a href="#l2h1">1교시</a><a href="#l2h2">2교시</a><a href="#l2h3">3교시</a><a href="#l2h4">4교시</a><a href="#l2h5">5교시</a><a href="#l2h6">6교시</a><a href="#l2h7">7교시</a><a href="#l2h8">8교시</a><a href="#l2end">12/23 인계</a></div></article>
+<article id="l2h4"><div class="note">02_intermediate　/　04_outlier_cleaning</div><h1>4교시 · 이상치 후보와 정제</h1>
+<p>강의자료 32~39쪽　·　02_intermediate</p>
+<p>Wine의 마그네슘 분포에서 이상치 처리 방법을 비교하고, 별도로 Iris를 정제합니다.</p>
+<h2>1. 작성할 코드</h2>
+<p>아래 파일의 TODO를 찾으세요. 같은 번호의 BEGIN과 END 사이에서 <code>raise NotImplementedError(...)</code> 한 줄을 직접 작성한 코드로 교체합니다. 앞뒤의 들여쓰기를 확인하세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>파일</th>
+<th>수행할 작업</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261221-I-04-01</td>
+<td><code>detect_outliers.py</code></td>
+<td>수치열 s에서 누적 비율 25%와 75%에 해당하는 값을 순서대로 구하세요. 작은 쪽을 q1, 큰 쪽을 q3에 담아 아래 경계 계산에 사용하세요.</td>
+</tr>
+<tr>
+<td>20261221-I-04-02</td>
+<td><code>detect_outliers.py</code></td>
+<td>위에서 구한 두 사분위수로 중앙 50% 구간의 폭을 구하세요. 상위 사분위수에서 하위 사분위수를 뺀 값을 iqr에 담으세요.</td>
+</tr>
+<tr>
+<td>20261221-I-04-03</td>
+<td><code>detect_outliers.py</code></td>
+<td>s에서 lower 미만이거나 upper 초과인 값만 후보로 표시하세요. 행별 불리언 결과를 mask에 담으세요. 경계와 같은 값은 후보에서 제외하세요.</td>
+</tr>
+<tr>
+<td>20261221-I-04-04</td>
+<td><code>detect_outliers.py</code></td>
+<td>s의 각 값이 평균에서 얼마나 떨어져 있는지를 앞에서 검사한 모집단 표준편차 std 단위로 나타내세요. 부호를 유지한 결과를 z에 담으세요. 절댓값은 다음 줄의 후보 판정에서만 사용합니다.</td>
+</tr>
+<tr>
+<td>20261221-I-04-05</td>
+<td><code>compare_cleaning.py</code></td>
+<td>s의 하한 미만 값은 lower로, 상한 초과 값은 upper로 바꾸세요. 범위 안의 값과 인덱스는 유지하고 별도 결과를 clipped에 담으세요. s를 덮어쓰지 마세요.</td>
+</tr>
+</tbody></table></div>
+<h2>2. 실행과 결과 확인</h2>
+<p><code>02_intermediate</code> 폴더에서 실행합니다. 첫 명령은 4교시까지 남은 미구현 위치와 문법 오류를 확인합니다.</p>
+<pre><code class="language-bash">python check_progress.py --through 4
+python 04_outlier_cleaning/detect_outliers.py
+</code></pre>
+<p><strong>기본 실습의 확인 기준</strong>　Wine 경계는 59.5와 135.5, 후보는 4행입니다. 5교시에 넘길 Iris 정제본은 ID를 포함한 150행 6열입니다.</p>
+<p>해당 교시의 <code>outputs/</code>에서 다음 파일을 확인합니다.</p>
+<p><code>cleaned.csv</code>, <code>rejected_rows.csv</code>, <code>duplicate_candidates.csv</code>, <code>cleaning_summary.json</code>, <code>wine/outlier_candidates.csv</code>, <code>wine/outlier_summary.json</code>, <code>wine/figures/iqr_boxplot.png</code>, <code>wine/figures/zscore.png</code>, <code>wine/figures/cleaning_comparison.png</code>, <code>wine/policy_comparison.csv</code>, <code>wine/all_columns_iqr.csv</code></p>
+<p>기본 실습에서 해당 교시까지의 Iris와 Dry Bean 결과를 점검합니다.</p>
+<pre><code class="language-bash">python check_submission.py --through 4
+</code></pre>
+<p><strong>생각해 볼 질문</strong>　왜 150행에서 4행을 빼지 않나요?</p>
+<p><strong>Dry Bean</strong>　Iris의 정제 규칙과 Wine의 IQR 경계값을 다른 단위의 콩 면적에 그대로 적용하면 어떤 문제가 생길까요? Dry Bean은 8교시에 별도 스키마로 검사합니다.</p>
+<h2>3. 필수 문서 작성</h2>
+<p><strong>Word 갱신</strong>　 <code>reports/preprocessing_design.docx</code> Outlier 및 3~4교시 항목에 Wine의 Q1/Q3, k, 경계, 후보값과 건수(기본 k=1.5에서 4행), 자동 삭제 금지 및 정책 비교 근거를 기록합니다. 주 프로젝트 정제 건수는 <code>cleaning_summary.json</code>에서 확인합니다. 기준 변경 시 <code>data_quality_plan.docx</code>의 버전/사유도 갱신합니다. <code>wine/figures/iqr_boxplot.png</code>와 정책 비교 PNG 경로·해석을 기록합니다.</p>
+<p><code>reports/</code>에 준비된 양식을 사용하세요. 12월 18일 문서는 필요하면 <code>reports/previous_collection/</code>에 따로 보존합니다.</p>
+<h2>4. 완료 기준</h2>
+<ul>
+<li><input disabled="" type="checkbox"> 해당 교시의 과제와 대표 명령 확인</li>
+<li><input disabled="" type="checkbox"> 자동 생성 파일의 실제 수치와 그래프 대조</li>
+<li><input disabled="" type="checkbox"> 문서에 판정 근거와 미확인 항목 기록</li>
+</ul>
+<div class="jump"><a href="#l2h1">1교시</a><a href="#l2h2">2교시</a><a href="#l2h3">3교시</a><a href="#l2h4">4교시</a><a href="#l2h5">5교시</a><a href="#l2h6">6교시</a><a href="#l2h7">7교시</a><a href="#l2h8">8교시</a><a href="#l2end">12/23 인계</a></div></article>
+<article id="l2h5"><div class="note">02_intermediate　/　05_data_integration</div><h1>5교시 · 결합과 그룹별 집계</h1>
+<p>강의자료 40~48쪽　·　02_intermediate</p>
+<p>4교시 정제본에 라벨 이름을 붙이고 품종별 꽃잎 길이의 건수·평균·최솟값·최댓값을 집계합니다.</p>
+<h2>1. 작성할 코드</h2>
+<p>아래 파일의 TODO를 찾으세요. 같은 번호의 BEGIN과 END 사이에서 <code>raise NotImplementedError(...)</code> 한 줄을 직접 작성한 코드로 교체합니다. 앞뒤의 들여쓰기를 확인하세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>파일</th>
+<th>수행할 작업</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261221-I-05-01</td>
+<td><code>merge_labels.py</code></td>
+<td>clean을 왼쪽, lookup을 오른쪽에 놓고 label 열로 왼쪽 결합하세요. 오른쪽 키가 중복되면 거부하는 다대일 검사를 켜고, 일치 여부를 담은 _merge 열까지 포함해 merged에 저장하세요.</td>
+</tr>
+<tr>
+<td>20261221-I-05-02</td>
+<td><code>merge_labels.py</code></td>
+<td>merged의 _merge 열에서 두 표에 모두 존재한다는 뜻인 both가 아닌 행을 세세요. 미매칭 건수를 정수 unmatched에 담으세요. 이 단계에서는 _merge 열을 지우지 마세요.</td>
+</tr>
+<tr>
+<td>20261221-I-05-03</td>
+<td><code>aggregate.py</code></td>
+<td>df를 group으로 묶고 field의 행 수·평균·최솟값·최댓값을 구하세요. 그룹 열을 일반 열로 유지하고 count, mean, minimum, maximum 순서로 구성한 표를 summary에 담으세요.</td>
+</tr>
+<tr>
+<td>20261221-I-05-04</td>
+<td><code>flatten_geo.py</code></td>
+<td>g 안의 features 목록을 꺼내 각 객체가 한 행이 되도록 중첩 필드를 펼치세요. 중첩 키를 점으로 연결한 표를 flat에 담고 좌표 목록은 여러 행으로 분해하지 마세요.</td>
+</tr>
+</tbody></table></div>
+<h2>2. 실행과 결과 확인</h2>
+<p><code>02_intermediate</code> 폴더에서 실행합니다. 첫 명령은 5교시까지 남은 미구현 위치와 문법 오류를 확인합니다.</p>
+<pre><code class="language-bash">python check_progress.py --through 5
+python 05_data_integration/aggregate.py
+</code></pre>
+<p>대표 명령이 지도 객체 58행을 펼치고 두 원천의 동일성도 확인합니다. 같은 관측을 담은 Iris CSV와 Excel을 이어 붙이면 관측 수가 두 배가 되므로 한쪽만 주 원천으로 사용합니다.</p>
+<p><strong>선택 실습</strong>　실제 18일 저장 날씨 응답이 있을 때 <code>python 05_data_integration/weather_to_table.py &quot;data/raw/previous_collection/weather_raw.json&quot;</code>. 실제 파일명과 경로로 바꿉니다. 미확보면 건너뜁니다.</p>
+<p><strong>기본 실습의 확인 기준</strong>　결합 결과 150행 7열, 미매칭 0건입니다. class_summary.csv는 species, count, mean, minimum, maximum 순서로 품종 3행을 담습니다.</p>
+<p>해당 교시의 <code>outputs/</code>에서 다음 파일을 확인합니다.</p>
+<p><code>merged.csv</code>, <code>merge_report.json</code>, <code>class_summary.csv</code>, <code>figures/class_summary.png</code>, <code>cities.csv</code>, <code>excel_comparison.json</code></p>
+<p>기본 실습에서 해당 교시까지의 Iris와 Dry Bean 결과를 점검합니다.</p>
+<pre><code class="language-bash">python check_submission.py --through 5
+</code></pre>
+<p><strong>생각해 볼 질문</strong>　행 수가 같으면 결합은 정상인가요?</p>
+<p><strong>Dry Bean</strong>　<code>sample_id</code>는 원본 순서로 생성합니다. Iris의 1번과 Dry Bean의 1번은 서로 다른 관측입니다. 두 표를 이 번호로 결합하지 마세요.</p>
+<h2>3. 필수 문서 작성</h2>
+<p><strong>Excel 직접 작성(결합 전/후)</strong>　 <code>reports/data_mapping.xlsx</code>에서 원천→목적 필드, Key, N:1, 라벨 대응, 미매칭 정책, 검증 기준을 작성합니다. <code>reports/preprocessing_design.docx</code> Mapping 및 5~6교시 갱신 칸에 실제 행 수/미매칭 수와 <code>merge_report.json</code> 경로를 기록합니다. <code>figures/class_summary.png</code>를 검토 자료로 사용합니다. Lookup 없는 자율 데이터는 해당 없음과 이유를 적습니다.</p>
+<p><code>reports/</code>에 준비된 양식을 사용하세요. 12월 18일 문서는 필요하면 <code>reports/previous_collection/</code>에 따로 보존합니다.</p>
+<h2>4. 완료 기준</h2>
+<ul>
+<li><input disabled="" type="checkbox"> 해당 교시의 과제와 대표 명령 확인</li>
+<li><input disabled="" type="checkbox"> 자동 생성 파일의 실제 수치와 그래프 대조</li>
+<li><input disabled="" type="checkbox"> 문서에 판정 근거와 미확인 항목 기록</li>
+</ul>
+<div class="jump"><a href="#l2h1">1교시</a><a href="#l2h2">2교시</a><a href="#l2h3">3교시</a><a href="#l2h4">4교시</a><a href="#l2h5">5교시</a><a href="#l2h6">6교시</a><a href="#l2h7">7교시</a><a href="#l2h8">8교시</a><a href="#l2end">12/23 인계</a></div></article>
+<article id="l2h6"><div class="note">02_intermediate　/　06_feature_engineering</div><h1>6교시 · 파생 특성과 누수 예방</h1>
+<p>강의자료 49~56쪽　·　02_intermediate</p>
+<p>5교시 결합본으로 꽃잎 넓이의 대용값과 길이 대 폭의 비율을 추가합니다.</p>
+<h2>1. 작성할 코드</h2>
+<p>아래 파일의 TODO를 찾으세요. 같은 번호의 BEGIN과 END 사이에서 <code>raise NotImplementedError(...)</code> 한 줄을 직접 작성한 코드로 교체합니다. 앞뒤의 들여쓰기를 확인하세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>파일</th>
+<th>수행할 작업</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261221-I-06-01</td>
+<td><code>make_features.py</code></td>
+<td>스키마가 고른 입력 열 a와 b의 같은 행끼리 곱하세요. 원래 인덱스를 유지한 결과를 v에 담으세요. 열 이름을 직접 고정하지 마세요.</td>
+</tr>
+<tr>
+<td>20261221-I-06-02</td>
+<td><code>make_features.py</code></td>
+<td>분모 b의 어느 행에라도 0이 있으면 나누기 전에 ValueError로 중단하세요. 모두 통과하면 같은 행에서 a를 b로 나눈 값을 v에 담으세요. 분모를 임의로 바꾸지 마세요.</td>
+</tr>
+<tr>
+<td>20261221-I-06-03</td>
+<td><code>compare_scaling.py</code></td>
+<td>Wine의 s에서 평균을 빼고 모집단 표준편차로 나눠 z에 담으세요. 원래 s와 아래 Min-Max 계산은 유지하세요. 결과는 분포 비교에만 사용합니다.</td>
+</tr>
+</tbody></table></div>
+<h2>2. 실행과 결과 확인</h2>
+<p><code>02_intermediate</code> 폴더에서 실행합니다. 첫 명령은 6교시까지 남은 미구현 위치와 문법 오류를 확인합니다.</p>
+<pre><code class="language-bash">python check_progress.py --through 6
+python 06_feature_engineering/make_features.py
+</code></pre>
+<p>Wine의 표준화와 Min-Max 비교 그림, 단위 변환·라벨 인코딩 예시는 시연용입니다. 실제 학습에서는 훈련 집합으로 변환 기준을 결정합니다.</p>
+<p><strong>기본 실습의 확인 기준</strong>　가공본 150행 9열입니다. 첫 행의 두 특성은 약 0.28과 7입니다. sample_id는 식별자이고 target과 species는 라벨 정보입니다.</p>
+<p>해당 교시의 <code>outputs/</code>에서 다음 파일을 확인합니다.</p>
+<p><code>features.csv</code>, <code>figures/feature_distribution.png</code>, <code>demonstration/figures/scaling_comparison.png</code>, <code>demonstration/unit_conversion_demo.csv</code>, <code>demonstration/label_encoding_demo.csv</code></p>
+<p>기본 실습에서 해당 교시까지의 Iris와 Dry Bean 결과를 점검합니다.</p>
+<pre><code class="language-bash">python check_submission.py --through 6
+</code></pre>
+<p><strong>생각해 볼 질문</strong>　9개 열을 모두 모델 입력에 사용해도 될까요?</p>
+<p><strong>Dry Bean</strong>　Dry Bean은 순서가 정해진 측정값 16개를 사용합니다. <code>sample_id</code>는 추적용, <code>Class</code>는 정답입니다. 12/28에 분할한 뒤 훈련 세트에서만 표준화 통계를 구합니다.</p>
+<h2>3. 필수 문서 작성</h2>
+<p><strong>Excel 직접 작성(생성 전/후)</strong>　 <code>reports/feature_definition.xlsx</code>에 Feature 입력 필드·계산식·단위·조건·검증·사용 구분을 작성합니다. <code>reports/data_dictionary.xlsx</code>의 파생 필드와 ID/라벨 구분을 갱신하고 <code>reports/preprocessing_design.docx</code> Feature 항목도 갱신합니다. 실제 <code>features.csv</code> 및 PNG를 근거로 작성하며 학습용 전체 fit 금지. Feature가 없는 자율 데이터는 그 이유를 명시합니다.</p>
+<p><code>reports/</code>에 준비된 양식을 사용하세요. 12월 18일 문서는 필요하면 <code>reports/previous_collection/</code>에 따로 보존합니다.</p>
+<h2>4. 완료 기준</h2>
+<ul>
+<li><input disabled="" type="checkbox"> 해당 교시의 과제와 대표 명령 확인</li>
+<li><input disabled="" type="checkbox"> 자동 생성 파일의 실제 수치와 그래프 대조</li>
+<li><input disabled="" type="checkbox"> 문서에 판정 근거와 미확인 항목 기록</li>
+</ul>
+<div class="jump"><a href="#l2h1">1교시</a><a href="#l2h2">2교시</a><a href="#l2h3">3교시</a><a href="#l2h4">4교시</a><a href="#l2h5">5교시</a><a href="#l2h6">6교시</a><a href="#l2h7">7교시</a><a href="#l2h8">8교시</a><a href="#l2end">12/23 인계</a></div></article>
+<article id="l2h7"><div class="note">02_intermediate　/　07_data_validation</div><h1>7교시 · 품질 판정과 근거</h1>
+<p>강의자료 57~65쪽　·　02_intermediate</p>
+<p>4교시 정제·격리·후보 표와 6교시 가공본을 대조해 품질관리 계획서의 규칙별 결과를 기록합니다.</p>
+<h2>1. 작성할 코드</h2>
+<p>아래 파일의 TODO를 찾으세요. 같은 번호의 BEGIN과 END 사이에서 <code>raise NotImplementedError(...)</code> 한 줄을 직접 작성한 코드로 교체합니다. 앞뒤의 들여쓰기를 확인하세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>파일</th>
+<th>수행할 작업</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261221-I-07-01</td>
+<td><code>quality_gate.py</code></td>
+<td>checks 안에서 status가 정확히 &quot;failed&quot;인 항목을 찾으세요. 하나라도 있으면 즉시 &quot;failed&quot;를 반환하세요. 없을 때만 아래 검토 조건으로 진행하세요.</td>
+</tr>
+<tr>
+<td>20261221-I-07-02</td>
+<td><code>quality_check.py</code></td>
+<td>row_checks가 반환한 valid_value에서 참인 행만 세세요. 정수 valid_rows에 담아 다음 줄의 VAL-001에 전달하세요. 다른 규칙의 마스크와 섞지 마세요.</td>
+</tr>
+<tr>
+<td>20261221-I-07-03</td>
+<td><code>quality_check.py</code></td>
+<td>processed의 sample_id가 전체 표에서 한 번씩만 나타나는지 검사하세요. 중복이 없을 때만 참이 되는 불리언 하나를 unique에 담으세요.</td>
+</tr>
+<tr>
+<td>20261221-I-07-04</td>
+<td><code>quality_check.py</code></td>
+<td>raw 행 수가 clean과 rejected의 행 수 합인지, clean 행 수가 가공 행 수 n과 같은지 확인하세요. 두 등식이 맞고 n이 0보다 클 때만 counts_ok를 참으로 두세요.</td>
+</tr>
+</tbody></table></div>
+<h2>2. 실행과 결과 확인</h2>
+<p><code>02_intermediate</code> 폴더에서 실행합니다. 첫 명령은 7교시까지 남은 미구현 위치와 문법 오류를 확인합니다.</p>
+<pre><code class="language-bash">python check_progress.py --through 7
+python 07_data_validation/quality_check.py
+</code></pre>
+<p><strong>기본 실습의 확인 기준</strong>　기본 판정은 review_required이고 approved는 false입니다. 독립적인 정확성·적시성 확인 2건은 not_checked로 유지합니다.</p>
+<p>해당 교시의 <code>outputs/</code>에서 다음 파일을 확인합니다.</p>
+<p><code>quality_report.json</code>, <code>validation_results.csv</code></p>
+<p>기본 실습에서 해당 교시까지의 Iris와 Dry Bean 결과를 점검합니다.</p>
+<pre><code class="language-bash">python check_submission.py --through 7
+</code></pre>
+<p><strong>생각해 볼 질문</strong>　검토 사유와 실패가 겹치면 무엇을 우선하나요?</p>
+<p><strong>Dry Bean</strong>　<code>review_required</code>는 같은 값이 실제로 같은 콩인지 추가 근거가 필요하다는 뜻입니다. 후보가 정제본에도 있으므로 후보 수를 정제 행 수에 다시 더하지 않습니다.</p>
+<h2>3. 필수 문서 작성</h2>
+<p><strong>Word 직접 작성</strong>　 <code>reports/quality_assessment_report.docx</code>에 2교시 계획서의 Rule ID별 목표, <code>quality_report.json</code> 및 <code>validation_results.csv</code>의 실제 결과·판정·후속 조치를 기록합니다. 4교시 실제 Wine 그래프 또는 6교시 Feature PNG를 근거로 삽입하고 대상이 무엇인지 명시합니다. <code>not_checked</code>를 pass로 바꾸지 않습니다.</p>
+<p><code>reports/</code>에 준비된 양식을 사용하세요. 12월 18일 문서는 필요하면 <code>reports/previous_collection/</code>에 따로 보존합니다.</p>
+<h2>4. 완료 기준</h2>
+<ul>
+<li><input disabled="" type="checkbox"> 해당 교시의 과제와 대표 명령 확인</li>
+<li><input disabled="" type="checkbox"> 자동 생성 파일의 실제 수치와 그래프 대조</li>
+<li><input disabled="" type="checkbox"> 문서에 판정 근거와 미확인 항목 기록</li>
+</ul>
+<div class="jump"><a href="#l2h1">1교시</a><a href="#l2h2">2교시</a><a href="#l2h3">3교시</a><a href="#l2h4">4교시</a><a href="#l2h5">5교시</a><a href="#l2h6">6교시</a><a href="#l2h7">7교시</a><a href="#l2h8">8교시</a><a href="#l2end">12/23 인계</a></div></article>
+<article id="l2h8"><div class="note">02_intermediate　/　08_preprocessing_pipeline</div><h1>8교시 · 통합 실행과 재현성</h1>
+<p>강의자료 66~74쪽　·　02_intermediate</p>
+<p>앞에서 완성한 함수를 같은 원천에 다시 적용합니다. 6교시 가공본과 비교한 뒤 통합 실행을 한 번 더 수행합니다.</p>
+<h2>1. 작성할 코드</h2>
+<p>아래 파일의 TODO를 찾으세요. 같은 번호의 BEGIN과 END 사이에서 <code>raise NotImplementedError(...)</code> 한 줄을 직접 작성한 코드로 교체합니다. 앞뒤의 들여쓰기를 확인하세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>파일</th>
+<th>수행할 작업</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261221-I-08-01</td>
+<td><code>run_preprocessing.py</code></td>
+<td>현재 입력과 규칙이 담긴 ctx, 이번 실행의 저장 폴더 out으로 4교시 clean_project를 호출하세요. 정제본 clean, 격리본 rejected, 동일값 후보 candidates 순서로 세 결과를 받으세요.</td>
+</tr>
+<tr>
+<td>20261221-I-08-02</td>
+<td><code>run_preprocessing.py</code></td>
+<td>5교시 merge_labels에 정제본 clean과 현재 규칙 ctx.schema를 전달하세요. 반환되는 결합 표를 merged에, 결합 건수와 상태를 담은 사전을 merge_report에 받으세요.</td>
+</tr>
+<tr>
+<td>20261221-I-08-03</td>
+<td><code>bean_transfer.py</code></td>
+<td>processed는 sample_id, 16개 측정값, Class 순서의 표입니다. schema의 numeric 목록을 읽어 열 이름과 순서를 정하세요. 모든 행에서 해당 열만 같은 순서로 선택한 독립적인 DataFrame을 반환합니다. 원본과 전달 CSV는 그대로 두세요.</td>
+</tr>
+</tbody></table></div>
+<h2>2. 실행과 결과 확인</h2>
+<p><code>02_intermediate</code> 폴더에서 실행합니다. 첫 명령은 8교시까지 남은 미구현 위치와 문법 오류를 확인합니다.</p>
+<pre><code class="language-bash">python check_progress.py --through 8
+python 08_preprocessing_pipeline/run_preprocessing.py --compare-previous
+python 08_preprocessing_pipeline/verify_outputs.py --require-comparison
+python 08_preprocessing_pipeline/run_preprocessing.py --compare-previous
+python 08_preprocessing_pipeline/verify_outputs.py --require-comparison
+</code></pre>
+<p>위 네 명령을 차례로 실행합니다. 두 기록에서 <code>files</code>의 <code>processed.csv</code> 해시를 대조하세요. 실패하면 터미널에 표시된 실행 폴더의 <code>preprocessing_manifest.json</code>에서 <code>stage</code>와 <code>error</code>를 읽습니다. 실패 증빙만 조사할 때는 <code>python 08_preprocessing_pipeline/verify_outputs.py --evidence-only</code>를 사용합니다. 이 명령은 수업 완료 확인에 사용할 수 없습니다.</p>
+<p><strong>기본 실습의 확인 기준</strong>　두 실행은 서로 다른 폴더에 저장됩니다. 각 실행의 stage는 completed, previous_stage_comparison은 pass, status는 review_required, approved는 false입니다.</p>
+<p>실행별 <code>outputs/preprocess_…/</code>에서 다음 파일을 확인합니다.</p>
+<p><code>processed.csv</code>, <code>cleaned.csv</code>, <code>rejected_rows.csv</code>, <code>duplicate_candidates.csv</code>, <code>quality_report.json</code>, <code>validation_results.csv</code>, <code>preprocessing_manifest.json</code>, <code>figures/preprocessing_comparison.png</code> (실행 성공·검토용 결과 기준)</p>
+<p>기본 실습에서 해당 교시까지의 Iris와 Dry Bean 결과를 점검합니다.</p>
+<p><strong>Dry Bean</strong>　<code>outputs/dry_bean/latest.json</code>의 <code>folder</code>가 가리키는 폴더에서 <code>drybean/processed.csv</code> 13,611행 × 18열과 <code>handoff.json</code>의 해시를 대조합니다. 12/23에는 이 폴더 전체를 검토용으로 넘기세요. <code>Dry_Bean_인계.md</code>에 복사 위치와 오프라인 명령이 있습니다.</p>
+<p><code>reports/Dry_Bean_검토기록.md</code>의 8교시 항목을 작성하세요.</p>
+<pre><code class="language-bash">python dry_bean.py handoff
+python dry_bean.py verify
+python check_submission.py --through 8
+</code></pre>
+<p><strong>생각해 볼 질문</strong>　두 번 실행한 기록 파일도 바이트 단위로 같아야 하나요?</p>
+<h2>3. 필수 문서 작성</h2>
+<p><strong>Word 직접 작성</strong>　 <code>reports/preprocessing_report.docx</code>에 실제 통합 실행의 전후 shape, 격리 건수, 규칙, 해시 및 재실행 비교, 문제와 후속 조치를 기록하고 <code>preprocess_&lt;실행ID&gt;/figures/preprocessing_comparison.png</code>를 삽입합니다. <code>reports/dataset_specification.docx</code>에 최종 파일·버전·필드·Feature/ID/라벨 구분, 사용 제한과 승인 상태를 작성합니다. 모든 문서 및 실제 실행 파일을 함께 제출합니다.</p>
+<p><code>reports/</code>에 준비된 양식을 사용하세요. 12월 18일 문서는 필요하면 <code>reports/previous_collection/</code>에 따로 보존합니다.</p>
+<h2>4. 완료 기준</h2>
+<ul>
+<li><input disabled="" type="checkbox"> 해당 교시의 과제와 대표 명령 확인</li>
+<li><input disabled="" type="checkbox"> 자동 생성 파일의 실제 수치와 그래프 대조</li>
+<li><input disabled="" type="checkbox"> 문서에 판정 근거와 미확인 항목 기록</li>
+<li><input disabled="" type="checkbox"> 두 실행의 가공본 해시 대조 및 9종 문서와 검토 기록 확인</li>
+<li><input disabled="" type="checkbox"> 기본 프로젝트에서 <code>python -m unittest discover -s tests -v</code>로 전체 테스트 실행</li>
+</ul>
+<div class="jump"><a href="#l2h1">1교시</a><a href="#l2h2">2교시</a><a href="#l2h3">3교시</a><a href="#l2h4">4교시</a><a href="#l2h5">5교시</a><a href="#l2h6">6교시</a><a href="#l2h7">7교시</a><a href="#l2h8">8교시</a><a href="#l2end">12/23 인계</a></div></article>
+<article id="l2end"><h1>Dry Bean · 12/21에서 12/23으로 넘길 검토 자료</h1>
+<p>12/21의 결과는 <code>review_required</code>, <code>approved=false</code>입니다. 오프라인 매핑 검토에만 사용하세요. DB 적재, 학습, 배포 승인 여부는 별도 판단입니다.</p>
+<h2>다음 담당자에게 전달하기</h2>
+<ol>
+<li>12/21 난이도 폴더의 Git Bash에서 <code>python dry_bean.py verify</code>를 실행합니다. <code>outputs/dry_bean/latest.json</code>의 <code>folder</code>에 기록된 <code>handoff_…</code> 폴더 전체를 전달하세요. 이전 실행본과 섞지 마세요.</li>
+<li><code>drybean/processed.csv</code>와 같은 폴더의 <code>preprocessing_manifest.json</code>, <code>quality_report.json</code>, 중복 후보, 개별 산출물을 그대로 유지합니다. 원천 사본, 매핑표, 다음 수업용 설정과 <code>handoff.json</code>도 함께 보냅니다.</li>
+<li>받는 사람은 원본 SHA-256과 품질 상태를 대조하세요. <code>handoff.json</code>의 <code>profile.origin</code>은 <code>day18_working_copy</code> 또는 <code>bundled_12_18_v4</code>입니다. 두 번째는 공통 원본이며, 12/18의 개인 실행 이력이 없습니다.</li>
+</ol>
+<h2>12/23에 오프라인으로 매핑하기</h2>
+<p>12/23 실습 폴더 사본에서 작업합니다. 12/21과 같은 난이도를 선택하고 기본 과제를 완성한 코드로 확인합니다. 기본 <code>project.json</code>과 <code>previous_results/day02</code>는 보존하세요. 같은 이름의 파일이 있으면 새 실습 사본에서 시작합니다.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>전달 폴더 안의 파일</th>
+<th>수신 위치</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>drybean/</code> 폴더 전체</td>
+<td><code>Day04/previous_results/drybean/</code> 바로 아래에 <code>processed.csv</code>가 위치</td>
+</tr>
+<tr>
+<td><code>project.drybean.json</code></td>
+<td>12/23 난이도 폴더 바로 아래</td>
+</tr>
+<tr>
+<td><code>data/mapping.drybean.json</code></td>
+<td>같은 난이도의 <code>data/mapping.drybean.json</code></td>
+</tr>
+<tr>
+<td><code>data/raw/own/Dry_Bean_Dataset.xlsx</code></td>
+<td>같은 난이도의 <code>data/raw/own/Dry_Bean_Dataset.xlsx</code></td>
+</tr>
+</tbody></table></div>
+<p>12/23 난이도 폴더의 Git Bash에서 실행합니다.</p>
+<pre><code class="language-bash">python 03_relational_loading/load_data.py --offline --config project.drybean.json
+python 08_etl_pipeline/main.py --offline --config project.drybean.json
+</code></pre>
+<p><code>input_audit.json</code>의 <code>counts.structured_records</code>가 13,611인지 확인합니다. 식별자 <code>sample_id</code>는 정수, 16개 측정값은 실수, <code>Class</code>는 문자열입니다. DB 적재·임베딩은 실행되지 않습니다. 성공한 오프라인 검사로 실제 DB 적재 성공을 주장할 수 없습니다.</p>
+<h2>12/28 학습 데이터의 경계</h2>
+<p>동일한 값 68쌍에 속한 136행은 검토 대상입니다. 콩의 고유 식별 정보가 없으므로 같은 개체를 두 번 측정했다고 단정할 수 없습니다. 12/21·12/23에는 13,611행을 보존합니다. 후속 검토에서 동일값이 분할 경계를 넘지 않도록 쌍마다 한 건만 남기는 정책을 정했다면, 별도 학습 사본은 13,543행입니다. 숫자 16개만 입력으로 사용하고 <code>Class</code>는 <code>target</code>으로 한 번만 둡니다. <code>sample_id</code>와 원본 행 번호는 입력에서 빼고, 표준화 통계는 훈련 데이터로만 구합니다. 12/21에는 학습 CSV를 생성하지 않습니다.</p>
+<h2>원천과 변경 기록</h2>
+<p>Koklu, M. &amp; Ozkan, I. A. (2020). Dry Bean Dataset. <a href="https://archive.ics.uci.edu/dataset/602/dry+bean+dataset">UCI Machine Learning Repository</a> · <a href="https://doi.org/10.24432/C50S4B">DOI</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. 측정값과 원문 열 이름 <code>AspectRation</code>을 유지하고 원본 순서대로 1부터 <code>sample_id</code>를 붙여 CSV로 변환했습니다. 출처와 변경 기록을 보존하세요. 원본 해시는 <code>a9efa69741c6c5d95167c962a13da23a456f7e940402a5add12639790e01f714</code>입니다.</p>
+<h1>Dry Bean 검토 기록 · 02_intermediate</h1>
+<p>1·3·8교시에 나누어 작성합니다. 맨 오른쪽 칸에 본인의 결과와 판단 근거를 적으세요. 자동 생성 파일은 수정하지 않습니다.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>교시</th>
+<th>확인 항목</th>
+<th>결과와 판단 근거</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>profile.json · 출처와 행의 의미</td>
+<td>작성란</td>
+</tr>
+<tr>
+<td>1</td>
+<td>원본 SHA-256</td>
+<td>작성란</td>
+</tr>
+<tr>
+<td>1</td>
+<td>시트, 행·열과 결측</td>
+<td>작성란</td>
+</tr>
+<tr>
+<td>1</td>
+<td>품종별 건수와 합계</td>
+<td>작성란</td>
+</tr>
+<tr>
+<td>3</td>
+<td>review.json · 비교 기준과 판정</td>
+<td>작성란</td>
+</tr>
+<tr>
+<td>3</td>
+<td>동일한 값이 나왔을 때의 조치</td>
+<td>작성란</td>
+</tr>
+<tr>
+<td>8</td>
+<td>handoff.json · processed.csv SHA-256</td>
+<td>작성란</td>
+</tr>
+<tr>
+<td>8</td>
+<td>전달할 표와 사용 범위</td>
+<td>작성란</td>
+</tr>
+<tr>
+<td>8</td>
+<td>학습용 사본을 만든다면</td>
+<td>작성란</td>
+</tr>
+</tbody></table></div>
+<p>출처와 이용 조건은 <code>Dry_Bean_인계.md</code>에서 확인합니다. 검증 명령이 통과해도 이 기록의 의미와 근거는 별도로 검토합니다.</p>
+<div class="jump"><a href="#l2h1">1교시</a><a href="#l2h2">2교시</a><a href="#l2h3">3교시</a><a href="#l2h4">4교시</a><a href="#l2h5">5교시</a><a href="#l2h6">6교시</a><a href="#l2h7">7교시</a><a href="#l2h8">8교시</a><a href="#l2end">12/23 인계</a></div></article>
+<article id="level3"><div class="note">심화 43개　/　03_advanced</div><div class="jump"><a href="#l3h1">1교시</a><a href="#l3h2">2교시</a><a href="#l3h3">3교시</a><a href="#l3h4">4교시</a><a href="#l3h5">5교시</a><a href="#l3h6">6교시</a><a href="#l3h7">7교시</a><a href="#l3h8">8교시</a><a href="#l3end">12/23 인계</a></div><h1>03_advanced · 정형 데이터 처리 · 과제 43개</h1>
+<h2>실행 환경</h2>
+<p>Windows 11의 VS Code에서 선택한 난이도 폴더를 열고 터미널 프로필을 <strong>Git Bash</strong>로 선택합니다. Python 3.10~3.13 가상환경을 권장합니다. 기존 가상환경을 활성화했다면 설치 단계로 넘어가세요. 처음이라면 이 폴더에서 다음 두 줄을 실행합니다.</p>
+<pre><code class="language-bash">python -m venv .venv
+source .venv/Scripts/activate
+</code></pre>
+<p>VS Code의 <code>Python: Select Interpreter</code>에서 같은 가상환경을 선택하세요. 다음 명령으로 위치와 패키지, 공통 데이터 15개, Word·Excel 양식을 확인합니다.</p>
+<pre><code class="language-bash">python -c &quot;import sys; print(sys.executable)&quot;
+python -m pip install -r ../requirements.txt
+python ../check_environment.py
+</code></pre>
+<p>설치 후 필수 실습은 오프라인으로 가능합니다. <code>dotenv</code>를 찾지 못하면 같은 터미널에서 위 설치 명령을 다시 실행하세요. <code>python-dotenv</code>가 설치됩니다. API 키와 <code>.env</code> 없이도 진행할 수 있습니다.</p>
+<h2>두 데이터의 역할</h2>
+<p>Iris로 1~8교시 전처리 과정을 완성합니다. 1·3·8교시에는 같은 절차를 Dry Bean에 적용해 12/23의 검토 자료를 만듭니다. 기존 <code>project.json</code>이나 Iris 결과를 교체하지 않습니다.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>교시</th>
+<th>Dry Bean에서 할 일</th>
+<th>확인할 결과</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><code>python dry_bean.py inspect</code>로 출처와 품종별 건수 확인</td>
+<td>13,611행 × 17열, 품종 7개</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>python dry_bean.py review</code>로 같은 행 표시</td>
+<td>후보 136행, 초과 68행, 삭제 0행</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>python dry_bean.py handoff</code> 실행 후 <code>python dry_bean.py verify</code>로 검증</td>
+<td>13,611행 × 18열, <code>review_required</code>, <code>approved=false</code></td>
+</tr>
+</tbody></table></div>
+<p>각 행은 해당 교시의 TODO를 완료한 뒤 실행합니다. <code>outputs/dry_bean/latest.json</code>에 적힌 <code>handoff_…</code> 폴더 전체가 전달 단위입니다. 표의 <code>sample_id</code>는 추적용입니다. 학습 입력에는 16개 측정값만 들어갑니다. 12/28에 동일값 한 건씩 남기기로 검토를 마치면 별도 학습용 사본은 13,543행입니다. 12/21에는 13,611행을 보존합니다.</p>
+<h2>12/18 원본 선택</h2>
+<p>1교시 코드를 채운 후 아래 두 방법 중 <strong>하나</strong>를 사용합니다. 다른 교시의 실행 명령은 같습니다.</p>
+<ul>
+<li><strong>12/18에서 직접 수집한 기록을 이어갈 때</strong>는 1교시 명령의 <code>python dry_bean.py inspect</code> 한 줄을 다음 명령으로 바꾸세요. 인수는 12/18에 실제로 실행한 <strong>난이도 폴더</strong>로 수정합니다. 12/21과 난이도가 달라도 됩니다.</li>
+</ul>
+<pre><code class="language-bash">python dry_bean.py inspect --day18 &quot;C:/workspace/20261218_Data_Collection_v4/mentee/03_advanced&quot;
+</code></pre>
+<ul>
+<li><strong>12/18 작업본이 없을 때</strong>는 1교시 명령을 그대로 실행하세요. <code>semester_02_datasets</code>에 들어 있는 동일한 v4 원본을 사용합니다. 개인 실행 이력은 포함되지 않습니다.</li>
+</ul>
+<p>직접 지정한 경로에서는 <code>data/raw/files/Dry_Bean_Dataset.xlsx</code>와 <code>01_data_exploration/outputs/</code> 아래의 최신 <code>inspection.json</code>을 대조합니다. 검사 기록이 없으면 12/18의 1교시를 먼저 실행하세요. 불일치하면 멈춥니다. 다른 파일로 자동 전환하지 않습니다. <code>profile.json</code>의 <code>origin</code>은 각각 <code>day18_working_copy</code>, <code>bundled_12_18_v4</code>입니다.</p>
+<p>같은 위치를 계속 쓰려면 이 난이도 폴더에서 <code>cp -n .env.example .env</code>를 실행한 뒤 <code>.env</code>에서 필요한 줄의 맨 앞 <code>#</code>을 지우고 실제 절대 경로를 넣으세요. <code>DAY18_LEVEL</code>은 12/18 개인 난이도 폴더, <code>DATASETS_ROOT</code>는 공통 데이터 폴더 자체, <code>SHOW_PLOTS=1</code>은 그래프 창 표시용입니다. 셸 변수가 파일보다 우선하며 <code>--day18</code>이 최우선입니다. 기존 설정을 해제하려면 해당 줄을 주석 처리하고 Git Bash에서 <code>unset DAY18_LEVEL DATASETS_ROOT SHOW_PLOTS</code>를 실행합니다. 개인 <code>.env</code>는 제출하지 않습니다.</p>
+<h2>진행 순서</h2>
+<p>한 교시씩 진행합니다. 해당 파일의 TODO를 읽고 같은 번호의 BEGIN과 END 사이에 있는 미구현 예외 한 줄을 본인의 코드로 교체하세요.</p>
+<p>4교시부터 중간 산출물의 해시를 확인합니다. 앞 단계를 다시 실행했다면 이후 교시도 순서대로 실행하세요. 원천이나 스키마를 바꾸면 1교시부터 재실행합니다. 각 교시의 README에 결과 파일과 문서 작성 시점이 있습니다.</p>
+<h3>1교시 · 원천 탐색과 자료사전</h3>
+<p>원천에서 관측 한 건이 무엇인지 정하고 데이터의 크기와 분포를 기록합니다.</p>
+<pre><code class="language-bash">python check_progress.py --through 1
+python 01_data_profiling/profile_data.py --auto-dictionary
+python dry_bean.py inspect
+python check_submission.py --through 1
+</code></pre>
+<h3>2교시 · 스키마와 품질 규칙</h3>
+<p>품질관리 계획서에 먼저 기준을 적고, 실제 표에서 열의 순서와 행별 조건을 검사합니다.</p>
+<pre><code class="language-bash">python check_progress.py --through 2
+python 02_schema_quality/validate_schema.py
+python check_submission.py --through 2
+</code></pre>
+<h3>3교시 · 결측과 동일값 후보</h3>
+<p>실제 원천의 결측과 동일값 후보를 검토하고, 오류를 넣은 별도 사본의 격리 사유를 비교합니다.</p>
+<pre><code class="language-bash">python check_progress.py --through 3
+python 03_missing_duplicate/missing_report.py
+python dry_bean.py review
+python check_submission.py --through 3
+</code></pre>
+<h3>4교시 · 이상치 후보와 정제</h3>
+<p>Wine의 마그네슘 분포에서 이상치 처리 방법을 비교하고, 별도로 Iris를 정제합니다.</p>
+<pre><code class="language-bash">python check_progress.py --through 4
+python 04_outlier_cleaning/detect_outliers.py
+python check_submission.py --through 4
+</code></pre>
+<h3>5교시 · 결합과 그룹별 집계</h3>
+<p>4교시 정제본에 라벨 이름을 붙이고 품종별 꽃잎 길이의 건수·평균·최솟값·최댓값을 집계합니다.</p>
+<pre><code class="language-bash">python check_progress.py --through 5
+python 05_data_integration/aggregate.py
+python check_submission.py --through 5
+</code></pre>
+<h3>6교시 · 파생 특성과 누수 예방</h3>
+<p>5교시 결합본으로 꽃잎 넓이의 대용값과 길이 대 폭의 비율을 추가합니다.</p>
+<pre><code class="language-bash">python check_progress.py --through 6
+python 06_feature_engineering/make_features.py
+python check_submission.py --through 6
+</code></pre>
+<h3>7교시 · 품질 판정과 근거</h3>
+<p>4교시 정제·격리·후보 표와 6교시 가공본을 대조해 품질관리 계획서의 규칙별 결과를 기록합니다.</p>
+<pre><code class="language-bash">python check_progress.py --through 7
+python 07_data_validation/quality_check.py
+python check_submission.py --through 7
+</code></pre>
+<h3>8교시 · 통합 실행과 재현성</h3>
+<p>앞에서 완성한 함수를 같은 원천에 다시 적용합니다. 6교시 가공본과 비교한 뒤 통합 실행을 한 번 더 수행합니다.</p>
+<pre><code class="language-bash">python check_progress.py --through 8
+python 08_preprocessing_pipeline/run_preprocessing.py --compare-previous
+python 08_preprocessing_pipeline/verify_outputs.py --require-comparison
+python 08_preprocessing_pipeline/run_preprocessing.py --compare-previous
+python 08_preprocessing_pipeline/verify_outputs.py --require-comparison
+python dry_bean.py handoff
+python dry_bean.py verify
+python check_submission.py --through 8
+</code></pre>
+<h2>제출 전 확인</h2>
+<p>기본 실습을 모두 마친 후 <code>python -m unittest discover -s tests -v</code>를 실행합니다. 전처리 완료와 사용 승인은 구분합니다. 정상적인 기본 판정은 <code>review_required</code>이고 승인값은 <code>false</code>입니다. 실패가 표시되면 원인을 먼저 해결합니다. <code>--evidence-only</code>는 실패 기록만 조사하는 선택 옵션입니다.</p>
+<p>그래프는 PNG로 저장합니다. 표시 창을 열려면 Git Bash에서 <code>export SHOW_PLOTS=1</code>을 실행합니다. 기본값은 <code>unset SHOW_PLOTS</code>로 복구합니다. <code>.env</code>에도 설정된 경우 해당 줄을 주석 처리하세요.</p>
+<h2>문서 작성</h2>
+<p><code>reports/Dry_Bean_검토기록.md</code>는 1·3·8교시에 이어 씁니다. 아래 기존 9종 문서는 각각의 교시에서 지정한 데이터를 기준으로 작성합니다.</p>
+<p>Word 6종·Excel 3종은 <code>reports/</code>에서 확인합니다. 프로그램 결과를 수기로 바꾸지 말고 실제 그래프와 수치를 양식에 옮기고 검토 근거를 적으세요. 12월 18일 수집 문서는 기존 파일을 재사용해 출처를 추적하세요.</p>
+<h2>직접 확보한 데이터</h2>
+<p><code>자율데이터_사용안내.md</code> 참고. 1교시의 <code>--input</code> 탐색 옵션은 기본 프로젝트를 바꾸지 않습니다. 전체 파이프라인을 자율 데이터로 바꾸려면 project.json과 Schema를 함께 변경합니다. Iris와 다른 데이터에는 Iris의 꽃잎 수식·라벨을 강제하지 않습니다. Wine 이상치/결측/Scaling은 공통 보조 시연으로 계속 사용합니다. 18일 API 응답이 있는 경우 5교시에서 선택 변환합니다.</p>
+<p><code>check_submission.py</code>와 전체 단위 테스트는 기본 Iris와 Dry Bean 과제를 대상으로 합니다. 자율 데이터에서는 <code>check_progress.py</code>와 8교시의 <code>verify_outputs.py --require-comparison</code>을 사용하고 선택한 규칙에 따라 결과를 판정합니다.</p>
+<div class="jump"><a href="#l3h1">1교시</a><a href="#l3h2">2교시</a><a href="#l3h3">3교시</a><a href="#l3h4">4교시</a><a href="#l3h5">5교시</a><a href="#l3h6">6교시</a><a href="#l3h7">7교시</a><a href="#l3h8">8교시</a><a href="#l3end">12/23 인계</a></div></article>
+<article id="l3h1"><div class="note">03_advanced　/　01_data_profiling</div><h1>1교시 · 원천 탐색과 자료사전</h1>
+<p>강의자료 6~13쪽　·　03_advanced</p>
+<p>원천에서 관측 한 건이 무엇인지 정하고 데이터의 크기와 분포를 기록합니다.</p>
+<h2>1. 작성할 코드</h2>
+<p>아래 파일의 TODO를 찾으세요. 같은 번호의 BEGIN과 END 사이에서 <code>raise NotImplementedError(...)</code> 한 줄을 직접 작성한 코드로 교체합니다. 앞뒤의 들여쓰기를 확인하세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>파일</th>
+<th>수행할 작업</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261221-A-01-01</td>
+<td><code>profile_data.py</code></td>
+<td>df의 shape에서 행과 열의 개수를 순서대로 읽으세요. 행 수를 rows, 열 수를 columns에 담아 아래 반환 사전에 연결하세요.</td>
+</tr>
+<tr>
+<td>20261221-A-01-02</td>
+<td><code>profile_data.py</code></td>
+<td>df의 모든 셀에서 결측 여부를 판별해 전체 개수를 구하세요. 합계를 파이썬 정수 missing에 담으세요. 한 행에 두 칸이 비면 2건입니다.</td>
+</tr>
+<tr>
+<td>20261221-A-01-03</td>
+<td><code>profile_data.py</code></td>
+<td>df의 모든 열이 같은 행을 묶고 각 묶음의 첫 행도 포함해 세세요. 같은 값이 두 번 이상 나온 묶음에 속한 전체 행 수를 정수 candidates에 담으세요.</td>
+</tr>
+<tr>
+<td>20261221-A-01-04</td>
+<td><code>profile_data.py</code></td>
+<td>df의 수치형과 문자열 열을 모두 포함해 기초 통계를 구하세요. 원래 열 이름을 행 인덱스로, 통계 항목을 열로 배치한 표를 stats에 담으세요.</td>
+</tr>
+<tr>
+<td>20261221-A-01-05</td>
+<td><code>profile_data.py</code></td>
+<td>df의 각 열에서 결측을 빼고 서로 다른 값이 몇 개인지 세세요. 원래 열 이름에 맞춰 stats의 unique 열에 결과를 기록하세요.</td>
+</tr>
+<tr>
+<td>20261221-A-01-06</td>
+<td><code>visualize_profile.py</code></td>
+<td>앞에서 유한한 숫자만 골라 둔 s로 히스토그램을 그리세요. 위쪽 축 ax1에 12개 구간의 빈도를 표시하세요. 아래쪽 상자 그림은 유지하세요.</td>
+</tr>
+<tr>
+<td>20261221-A-01-07</td>
+<td><code>dictionary_auto.py</code></td>
+<td>반복문에서 현재 열 c의 이름, 현재 자료형, 결측 수를 이 순서로 구하세요. 앞의 두 항목은 문자열, 결측 수는 정수로 만들어 auto 시트에 한 행씩 추가하세요.</td>
+</tr>
+<tr>
+<td>20261221-A-01-08</td>
+<td><code>bean_profile.py</code></td>
+<td>원본 frame에는 측정값 16열과 Class가 있습니다. 행 수 rows, 전체 결측 셀 수 missing, Class별 건수 사전 counts를 구하세요. 세 값을 rows, missing, counts 순서로 반환합니다. 행 수는 행 축에서, 결측은 두 축 전체에서 세고 품종 이름을 사전의 키로 쓰세요.</td>
+</tr>
+</tbody></table></div>
+<h2>2. 실행과 결과 확인</h2>
+<p><code>03_advanced</code> 폴더에서 실행합니다. 첫 명령은 1교시까지 남은 미구현 위치와 문법 오류를 확인합니다.</p>
+<pre><code class="language-bash">python check_progress.py --through 1
+python 01_data_profiling/profile_data.py --auto-dictionary
+</code></pre>
+<p><strong>대표 명령에 포함된 필수 작업</strong>　<code>--auto-dictionary</code> 옵션과 20261221-A-01-07을 함께 사용합니다. <code>outputs/data_dictionary_auto.xlsx</code>의 자동 추출 시트를 열어 <code>reports/data_dictionary.xlsx</code>의 A~C 열과 대조하세요. 자동 사본은 직접 작성한 사전을 덮어쓰지 않습니다.</p>
+<p><strong>선택 실습</strong>　<code>python 01_data_profiling/profile_data.py --dataset wine --column magnesium</code> 또는 <code>--dataset excel</code>, <code>--dataset dry_bean --column Area</code> · 일반 파일은 <code>--input &quot;C:/경로/파일.csv&quot; --column 값열</code> (JSON 배열 Key는 <code>--records-key</code> 지정). 별도 exploration 폴더에 저장합니다.</p>
+<p><strong>기본 실습의 확인 기준</strong>　Iris 150행 5열, 결측 셀 0개, 동일값 후보 2행, 초과분 1행입니다.</p>
+<p>해당 교시의 <code>outputs/</code>에서 다음 파일을 확인합니다.</p>
+<p><code>data_profile.json</code>, <code>profile_report.csv</code>, <code>figures/distribution.png</code> (Histogram/Box Plot), <code>figures/class_distribution.png</code>, <code>data_dictionary_auto.xlsx</code></p>
+<p>기본 실습에서 해당 교시까지의 Iris와 Dry Bean 결과를 점검합니다.</p>
+<p><strong>Dry Bean</strong>　17열에서 측정값 16개와 정답 <code>Class</code>를 나눕니다. <code>outputs/dry_bean/profile.json</code>의 출처·해시·품종 수를 확인하세요. 결측은 0개이고 7품종의 합은 13,611행입니다. 12/18 실습 기록을 연결하려면 아래 <code>inspect</code>에 <code>--day18 &quot;실제 난이도 폴더&quot;</code>를 붙입니다.</p>
+<p><code>reports/Dry_Bean_검토기록.md</code>의 1교시 항목을 작성하세요.</p>
+<pre><code class="language-bash">python dry_bean.py inspect
+python check_submission.py --through 1
+</code></pre>
+<p><strong>생각해 볼 질문</strong>　같은 값을 가진 두 행을 왜 모두 남기나요?</p>
+<h3>12/18 원본 선택</h3>
+<p>1교시 코드를 채운 후 아래 두 방법 중 <strong>하나</strong>를 사용합니다. 다른 교시의 실행 명령은 같습니다.</p>
+<ul>
+<li><strong>12/18에서 직접 수집한 기록을 이어갈 때</strong>는 1교시 명령의 <code>python dry_bean.py inspect</code> 한 줄을 다음 명령으로 바꾸세요. 인수는 12/18에 실제로 실행한 <strong>난이도 폴더</strong>로 수정합니다. 12/21과 난이도가 달라도 됩니다.</li>
+</ul>
+<pre><code class="language-bash">python dry_bean.py inspect --day18 &quot;C:/workspace/20261218_Data_Collection_v4/mentee/03_advanced&quot;
+</code></pre>
+<ul>
+<li><strong>12/18 작업본이 없을 때</strong>는 1교시 명령을 그대로 실행하세요. <code>semester_02_datasets</code>에 들어 있는 동일한 v4 원본을 사용합니다. 개인 실행 이력은 포함되지 않습니다.</li>
+</ul>
+<p>직접 지정한 경로에서는 <code>data/raw/files/Dry_Bean_Dataset.xlsx</code>와 <code>01_data_exploration/outputs/</code> 아래의 최신 <code>inspection.json</code>을 대조합니다. 검사 기록이 없으면 12/18의 1교시를 먼저 실행하세요. 불일치하면 멈춥니다. 다른 파일로 자동 전환하지 않습니다. <code>profile.json</code>의 <code>origin</code>은 각각 <code>day18_working_copy</code>, <code>bundled_12_18_v4</code>입니다.</p>
+<p>같은 위치를 계속 쓰려면 이 난이도 폴더에서 <code>cp -n .env.example .env</code>를 실행한 뒤 <code>.env</code>에서 필요한 줄의 맨 앞 <code>#</code>을 지우고 실제 절대 경로를 넣으세요. <code>DAY18_LEVEL</code>은 12/18 개인 난이도 폴더, <code>DATASETS_ROOT</code>는 공통 데이터 폴더 자체, <code>SHOW_PLOTS=1</code>은 그래프 창 표시용입니다. 셸 변수가 파일보다 우선하며 <code>--day18</code>이 최우선입니다. 기존 설정을 해제하려면 해당 줄을 주석 처리하고 Git Bash에서 <code>unset DAY18_LEVEL DATASETS_ROOT SHOW_PLOTS</code>를 실행합니다. 개인 <code>.env</code>는 제출하지 않습니다.</p>
+<h2>3. 필수 문서 작성</h2>
+<p><strong>Excel 직접 작성</strong>　 <code>reports/data_dictionary.xlsx</code>의 자동 제공 열 A:C를 실제 결과와 대조하고, 의미·정의 자료형·단위·필수 여부·제약·역할·근거를 작성합니다. 6교시까지 이 파일을 이어서 수정합니다.</p>
+<p><strong>Word 직접 작성</strong>　 <code>reports/data_profiling_report.docx</code>에 실제 행/열/결측/중복 후보 및 통계량을 기록합니다. Word 삽입 &gt; 그림으로 <code>01_data_profiling/outputs/figures/distribution.png</code>를 삽입하고 해석합니다. 독립 측정 정확성은 미검증으로 남깁니다.</p>
+<p><code>reports/</code>에 준비된 양식을 사용하세요. 12월 18일 문서는 필요하면 <code>reports/previous_collection/</code>에 따로 보존합니다.</p>
+<h2>4. 완료 기준</h2>
+<ul>
+<li><input disabled="" type="checkbox"> 해당 교시의 과제와 대표 명령 확인</li>
+<li><input disabled="" type="checkbox"> 자동 생성 파일의 실제 수치와 그래프 대조</li>
+<li><input disabled="" type="checkbox"> 문서에 판정 근거와 미확인 항목 기록</li>
+</ul>
+<div class="jump"><a href="#l3h1">1교시</a><a href="#l3h2">2교시</a><a href="#l3h3">3교시</a><a href="#l3h4">4교시</a><a href="#l3h5">5교시</a><a href="#l3h6">6교시</a><a href="#l3h7">7교시</a><a href="#l3h8">8교시</a><a href="#l3end">12/23 인계</a></div></article>
+<article id="l3h2"><div class="note">03_advanced　/　02_schema_quality</div><h1>2교시 · 스키마와 품질 규칙</h1>
+<p>강의자료 14~22쪽　·　03_advanced</p>
+<p>품질관리 계획서에 먼저 기준을 적고, 실제 표에서 열의 순서와 행별 조건을 검사합니다.</p>
+<h2>1. 작성할 코드</h2>
+<p>아래 파일의 TODO를 찾으세요. 같은 번호의 BEGIN과 END 사이에서 <code>raise NotImplementedError(...)</code> 한 줄을 직접 작성한 코드로 교체합니다. 앞뒤의 들여쓰기를 확인하세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>파일</th>
+<th>수행할 작업</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261221-A-02-01</td>
+<td><code>validate_schema.py</code></td>
+<td>raw의 열 이름·개수·순서를 schema의 required 목록과 대조하세요. 하나라도 다르거나 데이터가 비어 있으면 ValueError로 중단하세요. 정상이면 다음 줄로 진행하세요.</td>
+</tr>
+<tr>
+<td>20261221-A-02-02</td>
+<td><code>validate_schema.py</code></td>
+<td>schema의 allowed_target이 있으면 x의 지정된 label 열에서 허용값에 속한 행을 찾으세요. 결과를 행별 불리언 Series인 label_ok에 담으세요. 제한이 없으면 원래 인덱스에 맞춰 모두 True로 두세요.</td>
+</tr>
+<tr>
+<td>20261221-A-02-03</td>
+<td><code>validate_schema.py</code></td>
+<td>complete, valid_value, label_ok에서 각각 거짓인 행의 수를 구하세요. 세 정수 값을 순서대로 COM-001, VAL-001, VAL-002 키에 연결한 사전을 rules에 담으세요.</td>
+</tr>
+</tbody></table></div>
+<h2>2. 실행과 결과 확인</h2>
+<p><code>03_advanced</code> 폴더에서 실행합니다. 첫 명령은 2교시까지 남은 미구현 위치와 문법 오류를 확인합니다.</p>
+<pre><code class="language-bash">python check_progress.py --through 2
+python 02_schema_quality/validate_schema.py
+</code></pre>
+<p><strong>선택 실습</strong>　<code>python 02_schema_quality/cast_types.py</code>로 가상 변환 오류를 확인합니다.</p>
+<p><strong>기본 실습의 확인 기준</strong>　필수 열 5개가 같은 순서로 있고 150행이 유효합니다. 빈 표와 순서가 바뀐 표는 거부합니다.</p>
+<p>해당 교시의 <code>outputs/</code>에서 다음 파일을 확인합니다.</p>
+<p><code>schema_validation.json</code>, <code>invalid_rows.csv</code> · 선택 실행 시 <code>fixture_cast_comparison.csv</code></p>
+<p>기본 실습에서 해당 교시까지의 Iris와 Dry Bean 결과를 점검합니다.</p>
+<pre><code class="language-bash">python check_submission.py --through 2
+</code></pre>
+<p><strong>생각해 볼 질문</strong>　열이 모두 있는데도 빈 표를 거부하는 이유는 무엇인가요?</p>
+<p><strong>Dry Bean</strong>　<code>02_schema_quality/schema.drybean.json</code>에서 <code>required</code>의 순서, <code>numeric</code>의 16열과 <code>label</code>을 찾아보세요. <code>AspectRation</code>은 원문 표기입니다. 임의로 고치면 후속 매핑이 달라집니다.</p>
+<h2>3. 필수 문서 작성</h2>
+<p><strong>Word 직접 작성(코딩 전)</strong>　 <code>reports/data_quality_plan.docx</code>에 COM-001, VAL-001/002, UNI-001, CON-001, REC-001, ACC-001, OUT-001의 목표·검사 방법·격리·검토 기준을 작성합니다. <code>reports/preprocessing_design.docx</code>의 Load, Clean, Duplicate, Outlier, Mapping, Feature, Validate/Export 초안을 작성합니다. <code>schema.json</code>의 값과 문서 기준을 대조합니다. 출처 및 버전 검토는 담당자 업무입니다.</p>
+<p><code>reports/</code>에 준비된 양식을 사용하세요. 12월 18일 문서는 필요하면 <code>reports/previous_collection/</code>에 따로 보존합니다.</p>
+<h2>4. 완료 기준</h2>
+<ul>
+<li><input disabled="" type="checkbox"> 해당 교시의 과제와 대표 명령 확인</li>
+<li><input disabled="" type="checkbox"> 자동 생성 파일의 실제 수치와 그래프 대조</li>
+<li><input disabled="" type="checkbox"> 문서에 판정 근거와 미확인 항목 기록</li>
+</ul>
+<div class="jump"><a href="#l3h1">1교시</a><a href="#l3h2">2교시</a><a href="#l3h3">3교시</a><a href="#l3h4">4교시</a><a href="#l3h5">5교시</a><a href="#l3h6">6교시</a><a href="#l3h7">7교시</a><a href="#l3h8">8교시</a><a href="#l3end">12/23 인계</a></div></article>
+<article id="l3h3"><div class="note">03_advanced　/　03_missing_duplicate</div><h1>3교시 · 결측과 동일값 후보</h1>
+<p>강의자료 23~31쪽　·　03_advanced</p>
+<p>실제 원천의 결측과 동일값 후보를 검토하고, 오류를 넣은 별도 사본의 격리 사유를 비교합니다.</p>
+<h2>1. 작성할 코드</h2>
+<p>아래 파일의 TODO를 찾으세요. 같은 번호의 BEGIN과 END 사이에서 <code>raise NotImplementedError(...)</code> 한 줄을 직접 작성한 코드로 교체합니다. 앞뒤의 들여쓰기를 확인하세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>파일</th>
+<th>수행할 작업</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261221-A-03-01</td>
+<td><code>missing_report.py</code></td>
+<td>df에서 열마다 비어 있는 셀의 개수를 따로 세세요. 열 이름을 인덱스로 유지하는 Series를 count에 담으세요. 전체 합계로 줄이지 마세요.</td>
+</tr>
+<tr>
+<td>20261221-A-03-02</td>
+<td><code>detect_duplicates.py</code></td>
+<td>비교에는 columns로 전달받은 원천 열만 사용하고 sample_id는 제외하세요. 같은 값이 있는 묶음의 첫 행까지 모두 True인 행별 mask를 만드세요. 실제 행 선택은 다음 줄에서 합니다.</td>
+</tr>
+<tr>
+<td>20261221-A-03-03</td>
+<td><code>quarantine.py</code></td>
+<td>같은 행의 complete, valid_value, valid_target을 모두 만족할 때만 통과시키세요. 원래 인덱스를 유지한 행별 참·거짓 결과를 good에 담으세요.</td>
+</tr>
+<tr>
+<td>20261221-A-03-04</td>
+<td><code>quarantine.py</code></td>
+<td>현재 원천 인덱스 i의 complete, valid_value, valid_target 중 거짓인 조건을 찾으세요. COM-001, VAL-001, VAL-002 중 해당 ID를 그 순서대로 세미콜론으로 연결해 reasons에 문자열 하나를 추가하세요.</td>
+</tr>
+<tr>
+<td>20261221-A-03-05</td>
+<td><code>compare_imputation.py</code></td>
+<td>시험용 missing에서 관측 가능한 값의 평균을 구하고 비어 있는 칸만 채우세요. 결과를 mean_filled에 담고 original과 missing은 각각 그대로 보존하세요.</td>
+</tr>
+<tr>
+<td>20261221-A-03-06</td>
+<td><code>bean_duplicates.py</code></td>
+<td>식별자 추가 전 원본 frame의 17열 전체를 비교하세요. 같은 묶음의 첫 행도 표시한 불리언 Series를 mask에 담습니다. 각 묶음에서 첫 행만 남긴다고 가정할 때 나머지 행 수를 정수 extra로 계산하고 mask, extra 순서로 반환합니다. 원본을 삭제하거나 정렬하지 마세요.</td>
+</tr>
+</tbody></table></div>
+<h2>2. 실행과 결과 확인</h2>
+<p><code>03_advanced</code> 폴더에서 실행합니다. 첫 명령은 3교시까지 남은 미구현 위치와 문법 오류를 확인합니다.</p>
+<pre><code class="language-bash">python check_progress.py --through 3
+python 03_missing_duplicate/missing_report.py
+</code></pre>
+<p><strong>기본 실습의 확인 기준</strong>　원천은 격리 0행, 동일값 후보 ID는 102·143입니다. 시험 사본의 격리 2행을 원천 오류로 보고하지 마세요.</p>
+<p>해당 교시의 <code>outputs/</code>에서 다음 파일을 확인합니다.</p>
+<p><code>missing_report.csv</code>, <code>duplicate_candidates.csv</code>, <code>rejected_rows.csv</code>, <code>missing_duplicate_summary.json</code>, <code>fixtures/figures/missing_comparison.png</code>, <code>fixtures/figures/timeseries_missing.png</code>, <code>fixtures/fixture_rejected_rows.csv</code>, <code>fixtures/imputation_comparison.csv</code></p>
+<p>기본 실습에서 해당 교시까지의 Iris와 Dry Bean 결과를 점검합니다.</p>
+<p><strong>Dry Bean</strong>　<code>outputs/dry_bean/candidates.csv</code>와 <code>review.json</code>을 대조하세요. 원본 17열이 모두 같은 쌍은 68개입니다. 첫 행까지 표시하면 후보 136행, 한 행씩 남긴다고 가정하면 초과분 68행입니다. 원천에서 삭제한 행은 0개입니다.</p>
+<p><code>reports/Dry_Bean_검토기록.md</code>의 3교시 항목을 작성하세요.</p>
+<pre><code class="language-bash">python dry_bean.py review
+python check_submission.py --through 3
+</code></pre>
+<p><strong>생각해 볼 질문</strong>　격리 2행인데 규칙별 위반 건수의 합은 왜 3인가요?</p>
+<h2>3. 필수 문서 작성</h2>
+<p><strong>Word 갱신(전/후)</strong>　 2교시 <code>reports/preprocessing_design.docx</code>의 Clean/Duplicate 항목 및 3~4교시 갱신 칸에 결측·중복 정책, 비교 subset, 후보와 초과 행의 차이, 격리 결과 및 근거를 기록합니다. 실제 결과와 <code>fixtures/</code>의 오류 주입 결과를 분리합니다. <code>fixtures/figures/missing_comparison.png</code>는 교육용 사본이라는 설명과 함께 첨부합니다.</p>
+<p><code>reports/</code>에 준비된 양식을 사용하세요. 12월 18일 문서는 필요하면 <code>reports/previous_collection/</code>에 따로 보존합니다.</p>
+<h2>4. 완료 기준</h2>
+<ul>
+<li><input disabled="" type="checkbox"> 해당 교시의 과제와 대표 명령 확인</li>
+<li><input disabled="" type="checkbox"> 자동 생성 파일의 실제 수치와 그래프 대조</li>
+<li><input disabled="" type="checkbox"> 문서에 판정 근거와 미확인 항목 기록</li>
+</ul>
+<div class="jump"><a href="#l3h1">1교시</a><a href="#l3h2">2교시</a><a href="#l3h3">3교시</a><a href="#l3h4">4교시</a><a href="#l3h5">5교시</a><a href="#l3h6">6교시</a><a href="#l3h7">7교시</a><a href="#l3h8">8교시</a><a href="#l3end">12/23 인계</a></div></article>
+<article id="l3h4"><div class="note">03_advanced　/　04_outlier_cleaning</div><h1>4교시 · 이상치 후보와 정제</h1>
+<p>강의자료 32~39쪽　·　03_advanced</p>
+<p>Wine의 마그네슘 분포에서 이상치 처리 방법을 비교하고, 별도로 Iris를 정제합니다.</p>
+<h2>1. 작성할 코드</h2>
+<p>아래 파일의 TODO를 찾으세요. 같은 번호의 BEGIN과 END 사이에서 <code>raise NotImplementedError(...)</code> 한 줄을 직접 작성한 코드로 교체합니다. 앞뒤의 들여쓰기를 확인하세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>파일</th>
+<th>수행할 작업</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261221-A-04-01</td>
+<td><code>detect_outliers.py</code></td>
+<td>수치열 s에서 누적 비율 25%와 75%에 해당하는 값을 순서대로 구하세요. 작은 쪽을 q1, 큰 쪽을 q3에 담아 아래 경계 계산에 사용하세요.</td>
+</tr>
+<tr>
+<td>20261221-A-04-02</td>
+<td><code>detect_outliers.py</code></td>
+<td>위에서 구한 두 사분위수로 중앙 50% 구간의 폭을 구하세요. 상위 사분위수에서 하위 사분위수를 뺀 값을 iqr에 담으세요.</td>
+</tr>
+<tr>
+<td>20261221-A-04-03</td>
+<td><code>detect_outliers.py</code></td>
+<td>s에서 lower 미만이거나 upper 초과인 값만 후보로 표시하세요. 행별 불리언 결과를 mask에 담으세요. 경계와 같은 값은 후보에서 제외하세요.</td>
+</tr>
+<tr>
+<td>20261221-A-04-04</td>
+<td><code>detect_outliers.py</code></td>
+<td>s의 각 값이 평균에서 얼마나 떨어져 있는지를 앞에서 검사한 모집단 표준편차 std 단위로 나타내세요. 부호를 유지한 결과를 z에 담으세요. 절댓값은 다음 줄의 후보 판정에서만 사용합니다.</td>
+</tr>
+<tr>
+<td>20261221-A-04-05</td>
+<td><code>detect_outliers.py</code></td>
+<td>df에서 target을 제외한 수치 열을 순회하며 열마다 iqr_candidates를 호출하세요. 각 열의 이름·하한·상한·후보 수를 column, lower, upper, candidates 키로 묶어 records에 한 건씩 추가하세요.</td>
+</tr>
+<tr>
+<td>20261221-A-04-06</td>
+<td><code>compare_cleaning.py</code></td>
+<td>s의 하한 미만 값은 lower로, 상한 초과 값은 upper로 바꾸세요. 범위 안의 값과 인덱스는 유지하고 별도 결과를 clipped에 담으세요. s를 덮어쓰지 마세요.</td>
+</tr>
+</tbody></table></div>
+<h2>2. 실행과 결과 확인</h2>
+<p><code>03_advanced</code> 폴더에서 실행합니다. 첫 명령은 4교시까지 남은 미구현 위치와 문법 오류를 확인합니다.</p>
+<pre><code class="language-bash">python check_progress.py --through 4
+python 04_outlier_cleaning/detect_outliers.py
+</code></pre>
+<p><strong>기본 실습의 확인 기준</strong>　Wine 경계는 59.5와 135.5, 후보는 4행입니다. 5교시에 넘길 Iris 정제본은 ID를 포함한 150행 6열입니다.</p>
+<p>해당 교시의 <code>outputs/</code>에서 다음 파일을 확인합니다.</p>
+<p><code>cleaned.csv</code>, <code>rejected_rows.csv</code>, <code>duplicate_candidates.csv</code>, <code>cleaning_summary.json</code>, <code>wine/outlier_candidates.csv</code>, <code>wine/outlier_summary.json</code>, <code>wine/figures/iqr_boxplot.png</code>, <code>wine/figures/zscore.png</code>, <code>wine/figures/cleaning_comparison.png</code>, <code>wine/policy_comparison.csv</code>, <code>wine/all_columns_iqr.csv</code></p>
+<p>기본 실습에서 해당 교시까지의 Iris와 Dry Bean 결과를 점검합니다.</p>
+<pre><code class="language-bash">python check_submission.py --through 4
+</code></pre>
+<p><strong>생각해 볼 질문</strong>　왜 150행에서 4행을 빼지 않나요?</p>
+<p><strong>Dry Bean</strong>　Iris의 정제 규칙과 Wine의 IQR 경계값을 다른 단위의 콩 면적에 그대로 적용하면 어떤 문제가 생길까요? Dry Bean은 8교시에 별도 스키마로 검사합니다.</p>
+<h2>3. 필수 문서 작성</h2>
+<p><strong>Word 갱신</strong>　 <code>reports/preprocessing_design.docx</code> Outlier 및 3~4교시 항목에 Wine의 Q1/Q3, k, 경계, 후보값과 건수(기본 k=1.5에서 4행), 자동 삭제 금지 및 정책 비교 근거를 기록합니다. 주 프로젝트 정제 건수는 <code>cleaning_summary.json</code>에서 확인합니다. 기준 변경 시 <code>data_quality_plan.docx</code>의 버전/사유도 갱신합니다. <code>wine/figures/iqr_boxplot.png</code>와 정책 비교 PNG 경로·해석을 기록합니다.</p>
+<p><code>reports/</code>에 준비된 양식을 사용하세요. 12월 18일 문서는 필요하면 <code>reports/previous_collection/</code>에 따로 보존합니다.</p>
+<h2>4. 완료 기준</h2>
+<ul>
+<li><input disabled="" type="checkbox"> 해당 교시의 과제와 대표 명령 확인</li>
+<li><input disabled="" type="checkbox"> 자동 생성 파일의 실제 수치와 그래프 대조</li>
+<li><input disabled="" type="checkbox"> 문서에 판정 근거와 미확인 항목 기록</li>
+</ul>
+<div class="jump"><a href="#l3h1">1교시</a><a href="#l3h2">2교시</a><a href="#l3h3">3교시</a><a href="#l3h4">4교시</a><a href="#l3h5">5교시</a><a href="#l3h6">6교시</a><a href="#l3h7">7교시</a><a href="#l3h8">8교시</a><a href="#l3end">12/23 인계</a></div></article>
+<article id="l3h5"><div class="note">03_advanced　/　05_data_integration</div><h1>5교시 · 결합과 그룹별 집계</h1>
+<p>강의자료 40~48쪽　·　03_advanced</p>
+<p>4교시 정제본에 라벨 이름을 붙이고 품종별 꽃잎 길이의 건수·평균·최솟값·최댓값을 집계합니다.</p>
+<h2>1. 작성할 코드</h2>
+<p>아래 파일의 TODO를 찾으세요. 같은 번호의 BEGIN과 END 사이에서 <code>raise NotImplementedError(...)</code> 한 줄을 직접 작성한 코드로 교체합니다. 앞뒤의 들여쓰기를 확인하세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>파일</th>
+<th>수행할 작업</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261221-A-05-01</td>
+<td><code>merge_labels.py</code></td>
+<td>clean을 왼쪽, lookup을 오른쪽에 놓고 label 열로 왼쪽 결합하세요. 오른쪽 키가 중복되면 거부하는 다대일 검사를 켜고, 일치 여부를 담은 _merge 열까지 포함해 merged에 저장하세요.</td>
+</tr>
+<tr>
+<td>20261221-A-05-02</td>
+<td><code>merge_labels.py</code></td>
+<td>merged의 _merge 열에서 두 표에 모두 존재한다는 뜻인 both가 아닌 행을 세세요. 미매칭 건수를 정수 unmatched에 담으세요. 이 단계에서는 _merge 열을 지우지 마세요.</td>
+</tr>
+<tr>
+<td>20261221-A-05-03</td>
+<td><code>merge_labels.py</code></td>
+<td>결합 전 clean과 결합 후 merged의 행 수를 비교하고 unmatched도 확인하세요. 행 수가 달라졌거나 미매칭이 한 건이라도 있으면 ValueError로 중단하세요.</td>
+</tr>
+<tr>
+<td>20261221-A-05-04</td>
+<td><code>aggregate.py</code></td>
+<td>df를 group으로 묶고 field의 행 수·평균·최솟값·최댓값을 구하세요. 그룹 열을 일반 열로 유지하고 count, mean, minimum, maximum 순서로 구성한 표를 summary에 담으세요.</td>
+</tr>
+<tr>
+<td>20261221-A-05-05</td>
+<td><code>flatten_geo.py</code></td>
+<td>g 안의 features 목록을 꺼내 각 객체가 한 행이 되도록 중첩 필드를 펼치세요. 중첩 키를 점으로 연결한 표를 flat에 담고 좌표 목록은 여러 행으로 분해하지 마세요.</td>
+</tr>
+</tbody></table></div>
+<h2>2. 실행과 결과 확인</h2>
+<p><code>03_advanced</code> 폴더에서 실행합니다. 첫 명령은 5교시까지 남은 미구현 위치와 문법 오류를 확인합니다.</p>
+<pre><code class="language-bash">python check_progress.py --through 5
+python 05_data_integration/aggregate.py
+</code></pre>
+<p>대표 명령이 지도 객체 58행을 펼치고 두 원천의 동일성도 확인합니다. 같은 관측을 담은 Iris CSV와 Excel을 이어 붙이면 관측 수가 두 배가 되므로 한쪽만 주 원천으로 사용합니다.</p>
+<p><strong>선택 실습</strong>　실제 18일 저장 날씨 응답이 있을 때 <code>python 05_data_integration/weather_to_table.py &quot;data/raw/previous_collection/weather_raw.json&quot;</code>. 실제 파일명과 경로로 바꿉니다. 미확보면 건너뜁니다.</p>
+<p><strong>기본 실습의 확인 기준</strong>　결합 결과 150행 7열, 미매칭 0건입니다. class_summary.csv는 species, count, mean, minimum, maximum 순서로 품종 3행을 담습니다.</p>
+<p>해당 교시의 <code>outputs/</code>에서 다음 파일을 확인합니다.</p>
+<p><code>merged.csv</code>, <code>merge_report.json</code>, <code>class_summary.csv</code>, <code>figures/class_summary.png</code>, <code>cities.csv</code>, <code>excel_comparison.json</code></p>
+<p>기본 실습에서 해당 교시까지의 Iris와 Dry Bean 결과를 점검합니다.</p>
+<pre><code class="language-bash">python check_submission.py --through 5
+</code></pre>
+<p><strong>생각해 볼 질문</strong>　행 수가 같으면 결합은 정상인가요?</p>
+<p><strong>Dry Bean</strong>　<code>sample_id</code>는 원본 순서로 생성합니다. Iris의 1번과 Dry Bean의 1번은 서로 다른 관측입니다. 두 표를 이 번호로 결합하지 마세요.</p>
+<h2>3. 필수 문서 작성</h2>
+<p><strong>Excel 직접 작성(결합 전/후)</strong>　 <code>reports/data_mapping.xlsx</code>에서 원천→목적 필드, Key, N:1, 라벨 대응, 미매칭 정책, 검증 기준을 작성합니다. <code>reports/preprocessing_design.docx</code> Mapping 및 5~6교시 갱신 칸에 실제 행 수/미매칭 수와 <code>merge_report.json</code> 경로를 기록합니다. <code>figures/class_summary.png</code>를 검토 자료로 사용합니다. Lookup 없는 자율 데이터는 해당 없음과 이유를 적습니다.</p>
+<p><code>reports/</code>에 준비된 양식을 사용하세요. 12월 18일 문서는 필요하면 <code>reports/previous_collection/</code>에 따로 보존합니다.</p>
+<h2>4. 완료 기준</h2>
+<ul>
+<li><input disabled="" type="checkbox"> 해당 교시의 과제와 대표 명령 확인</li>
+<li><input disabled="" type="checkbox"> 자동 생성 파일의 실제 수치와 그래프 대조</li>
+<li><input disabled="" type="checkbox"> 문서에 판정 근거와 미확인 항목 기록</li>
+</ul>
+<div class="jump"><a href="#l3h1">1교시</a><a href="#l3h2">2교시</a><a href="#l3h3">3교시</a><a href="#l3h4">4교시</a><a href="#l3h5">5교시</a><a href="#l3h6">6교시</a><a href="#l3h7">7교시</a><a href="#l3h8">8교시</a><a href="#l3end">12/23 인계</a></div></article>
+<article id="l3h6"><div class="note">03_advanced　/　06_feature_engineering</div><h1>6교시 · 파생 특성과 누수 예방</h1>
+<p>강의자료 49~56쪽　·　03_advanced</p>
+<p>5교시 결합본으로 꽃잎 넓이의 대용값과 길이 대 폭의 비율을 추가합니다.</p>
+<h2>1. 작성할 코드</h2>
+<p>아래 파일의 TODO를 찾으세요. 같은 번호의 BEGIN과 END 사이에서 <code>raise NotImplementedError(...)</code> 한 줄을 직접 작성한 코드로 교체합니다. 앞뒤의 들여쓰기를 확인하세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>파일</th>
+<th>수행할 작업</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261221-A-06-01</td>
+<td><code>make_features.py</code></td>
+<td>스키마가 고른 입력 열 a와 b의 같은 행끼리 곱하세요. 원래 인덱스를 유지한 결과를 v에 담으세요. 열 이름을 직접 고정하지 마세요.</td>
+</tr>
+<tr>
+<td>20261221-A-06-02</td>
+<td><code>make_features.py</code></td>
+<td>분모 b의 어느 행에라도 0이 있으면 나누기 전에 ValueError로 중단하세요. 모두 통과하면 같은 행에서 a를 b로 나눈 값을 v에 담으세요. 분모를 임의로 바꾸지 마세요.</td>
+</tr>
+<tr>
+<td>20261221-A-06-03</td>
+<td><code>make_features.py</code></td>
+<td>각 연산으로 얻은 v의 전체 값을 새 열에 대입하기 전에 검사하세요. 결측이나 양·음의 무한대가 하나라도 있으면 ValueError로 중단하세요.</td>
+</tr>
+<tr>
+<td>20261221-A-06-04</td>
+<td><code>compare_scaling.py</code></td>
+<td>Wine의 s에서 평균을 빼고 모집단 표준편차로 나눠 z에 담으세요. 원래 s와 아래 Min-Max 계산은 유지하세요. 결과는 분포 비교에만 사용합니다.</td>
+</tr>
+</tbody></table></div>
+<h2>2. 실행과 결과 확인</h2>
+<p><code>03_advanced</code> 폴더에서 실행합니다. 첫 명령은 6교시까지 남은 미구현 위치와 문법 오류를 확인합니다.</p>
+<pre><code class="language-bash">python check_progress.py --through 6
+python 06_feature_engineering/make_features.py
+</code></pre>
+<p>Wine의 표준화와 Min-Max 비교 그림, 단위 변환·라벨 인코딩 예시는 시연용입니다. 실제 학습에서는 훈련 집합으로 변환 기준을 결정합니다.</p>
+<p><strong>기본 실습의 확인 기준</strong>　가공본 150행 9열입니다. 첫 행의 두 특성은 약 0.28과 7입니다. sample_id는 식별자이고 target과 species는 라벨 정보입니다.</p>
+<p>해당 교시의 <code>outputs/</code>에서 다음 파일을 확인합니다.</p>
+<p><code>features.csv</code>, <code>figures/feature_distribution.png</code>, <code>demonstration/figures/scaling_comparison.png</code>, <code>demonstration/unit_conversion_demo.csv</code>, <code>demonstration/label_encoding_demo.csv</code></p>
+<p>기본 실습에서 해당 교시까지의 Iris와 Dry Bean 결과를 점검합니다.</p>
+<pre><code class="language-bash">python check_submission.py --through 6
+</code></pre>
+<p><strong>생각해 볼 질문</strong>　9개 열을 모두 모델 입력에 사용해도 될까요?</p>
+<p><strong>Dry Bean</strong>　Dry Bean은 순서가 정해진 측정값 16개를 사용합니다. <code>sample_id</code>는 추적용, <code>Class</code>는 정답입니다. 12/28에 분할한 뒤 훈련 세트에서만 표준화 통계를 구합니다.</p>
+<h2>3. 필수 문서 작성</h2>
+<p><strong>Excel 직접 작성(생성 전/후)</strong>　 <code>reports/feature_definition.xlsx</code>에 Feature 입력 필드·계산식·단위·조건·검증·사용 구분을 작성합니다. <code>reports/data_dictionary.xlsx</code>의 파생 필드와 ID/라벨 구분을 갱신하고 <code>reports/preprocessing_design.docx</code> Feature 항목도 갱신합니다. 실제 <code>features.csv</code> 및 PNG를 근거로 작성하며 학습용 전체 fit 금지. Feature가 없는 자율 데이터는 그 이유를 명시합니다.</p>
+<p><code>reports/</code>에 준비된 양식을 사용하세요. 12월 18일 문서는 필요하면 <code>reports/previous_collection/</code>에 따로 보존합니다.</p>
+<h2>4. 완료 기준</h2>
+<ul>
+<li><input disabled="" type="checkbox"> 해당 교시의 과제와 대표 명령 확인</li>
+<li><input disabled="" type="checkbox"> 자동 생성 파일의 실제 수치와 그래프 대조</li>
+<li><input disabled="" type="checkbox"> 문서에 판정 근거와 미확인 항목 기록</li>
+</ul>
+<div class="jump"><a href="#l3h1">1교시</a><a href="#l3h2">2교시</a><a href="#l3h3">3교시</a><a href="#l3h4">4교시</a><a href="#l3h5">5교시</a><a href="#l3h6">6교시</a><a href="#l3h7">7교시</a><a href="#l3h8">8교시</a><a href="#l3end">12/23 인계</a></div></article>
+<article id="l3h7"><div class="note">03_advanced　/　07_data_validation</div><h1>7교시 · 품질 판정과 근거</h1>
+<p>강의자료 57~65쪽　·　03_advanced</p>
+<p>4교시 정제·격리·후보 표와 6교시 가공본을 대조해 품질관리 계획서의 규칙별 결과를 기록합니다.</p>
+<h2>1. 작성할 코드</h2>
+<p>아래 파일의 TODO를 찾으세요. 같은 번호의 BEGIN과 END 사이에서 <code>raise NotImplementedError(...)</code> 한 줄을 직접 작성한 코드로 교체합니다. 앞뒤의 들여쓰기를 확인하세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>파일</th>
+<th>수행할 작업</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261221-A-07-01</td>
+<td><code>quality_gate.py</code></td>
+<td>checks 안에서 status가 정확히 &quot;failed&quot;인 항목을 찾으세요. 하나라도 있으면 즉시 &quot;failed&quot;를 반환하세요. 없을 때만 아래 검토 조건으로 진행하세요.</td>
+</tr>
+<tr>
+<td>20261221-A-07-02</td>
+<td><code>quality_check.py</code></td>
+<td>row_checks가 반환한 valid_value에서 참인 행만 세세요. 정수 valid_rows에 담아 다음 줄의 VAL-001에 전달하세요. 다른 규칙의 마스크와 섞지 마세요.</td>
+</tr>
+<tr>
+<td>20261221-A-07-03</td>
+<td><code>quality_check.py</code></td>
+<td>processed의 sample_id가 전체 표에서 한 번씩만 나타나는지 검사하세요. 중복이 없을 때만 참이 되는 불리언 하나를 unique에 담으세요.</td>
+</tr>
+<tr>
+<td>20261221-A-07-04</td>
+<td><code>quality_check.py</code></td>
+<td>raw 행 수가 clean과 rejected의 행 수 합인지, clean 행 수가 가공 행 수 n과 같은지 확인하세요. 두 등식이 맞고 n이 0보다 클 때만 counts_ok를 참으로 두세요.</td>
+</tr>
+<tr>
+<td>20261221-A-07-05</td>
+<td><code>quality_check.py</code></td>
+<td>정제 ID cids와 격리 ID rids가 겹치지 않고 합치면 1부터 원천 행 수까지가 되는지 확인하세요. clean과 rejected 각각의 ID가 유일하고 cids가 가공 ID pids와도 같을 때만 ids_ok를 참으로 두세요.</td>
+</tr>
+<tr>
+<td>20261221-A-07-06</td>
+<td><code>quality_check.py</code></td>
+<td>expected와 processed에서 f의 name으로 고른 실제 열을 행별로 대조하세요. n이 양수이고 양쪽 모두 유한하며 상대 허용오차 1e-9, 절대 허용오차 1e-10 이내일 때만 correct를 참으로 두세요.</td>
+</tr>
+</tbody></table></div>
+<h2>2. 실행과 결과 확인</h2>
+<p><code>03_advanced</code> 폴더에서 실행합니다. 첫 명령은 7교시까지 남은 미구현 위치와 문법 오류를 확인합니다.</p>
+<pre><code class="language-bash">python check_progress.py --through 7
+python 07_data_validation/quality_check.py
+</code></pre>
+<p><strong>기본 실습의 확인 기준</strong>　기본 판정은 review_required이고 approved는 false입니다. 독립적인 정확성·적시성 확인 2건은 not_checked로 유지합니다.</p>
+<p>해당 교시의 <code>outputs/</code>에서 다음 파일을 확인합니다.</p>
+<p><code>quality_report.json</code>, <code>validation_results.csv</code></p>
+<p>기본 실습에서 해당 교시까지의 Iris와 Dry Bean 결과를 점검합니다.</p>
+<pre><code class="language-bash">python check_submission.py --through 7
+</code></pre>
+<p><strong>생각해 볼 질문</strong>　검토 사유와 실패가 겹치면 무엇을 우선하나요?</p>
+<p><strong>Dry Bean</strong>　<code>review_required</code>는 같은 값이 실제로 같은 콩인지 추가 근거가 필요하다는 뜻입니다. 후보가 정제본에도 있으므로 후보 수를 정제 행 수에 다시 더하지 않습니다.</p>
+<h2>3. 필수 문서 작성</h2>
+<p><strong>Word 직접 작성</strong>　 <code>reports/quality_assessment_report.docx</code>에 2교시 계획서의 Rule ID별 목표, <code>quality_report.json</code> 및 <code>validation_results.csv</code>의 실제 결과·판정·후속 조치를 기록합니다. 4교시 실제 Wine 그래프 또는 6교시 Feature PNG를 근거로 삽입하고 대상이 무엇인지 명시합니다. <code>not_checked</code>를 pass로 바꾸지 않습니다.</p>
+<p><code>reports/</code>에 준비된 양식을 사용하세요. 12월 18일 문서는 필요하면 <code>reports/previous_collection/</code>에 따로 보존합니다.</p>
+<h2>4. 완료 기준</h2>
+<ul>
+<li><input disabled="" type="checkbox"> 해당 교시의 과제와 대표 명령 확인</li>
+<li><input disabled="" type="checkbox"> 자동 생성 파일의 실제 수치와 그래프 대조</li>
+<li><input disabled="" type="checkbox"> 문서에 판정 근거와 미확인 항목 기록</li>
+</ul>
+<div class="jump"><a href="#l3h1">1교시</a><a href="#l3h2">2교시</a><a href="#l3h3">3교시</a><a href="#l3h4">4교시</a><a href="#l3h5">5교시</a><a href="#l3h6">6교시</a><a href="#l3h7">7교시</a><a href="#l3h8">8교시</a><a href="#l3end">12/23 인계</a></div></article>
+<article id="l3h8"><div class="note">03_advanced　/　08_preprocessing_pipeline</div><h1>8교시 · 통합 실행과 재현성</h1>
+<p>강의자료 66~74쪽　·　03_advanced</p>
+<p>앞에서 완성한 함수를 같은 원천에 다시 적용합니다. 6교시 가공본과 비교한 뒤 통합 실행을 한 번 더 수행합니다.</p>
+<h2>1. 작성할 코드</h2>
+<p>아래 파일의 TODO를 찾으세요. 같은 번호의 BEGIN과 END 사이에서 <code>raise NotImplementedError(...)</code> 한 줄을 직접 작성한 코드로 교체합니다. 앞뒤의 들여쓰기를 확인하세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>파일</th>
+<th>수행할 작업</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261221-A-08-01</td>
+<td><code>run_preprocessing.py</code></td>
+<td>현재 입력과 규칙이 담긴 ctx, 이번 실행의 저장 폴더 out으로 4교시 clean_project를 호출하세요. 정제본 clean, 격리본 rejected, 동일값 후보 candidates 순서로 세 결과를 받으세요.</td>
+</tr>
+<tr>
+<td>20261221-A-08-02</td>
+<td><code>run_preprocessing.py</code></td>
+<td>5교시 merge_labels에 정제본 clean과 현재 규칙 ctx.schema를 전달하세요. 반환되는 결합 표를 merged에, 결합 건수와 상태를 담은 사전을 merge_report에 받으세요.</td>
+</tr>
+<tr>
+<td>20261221-A-08-03</td>
+<td><code>run_preprocessing.py</code></td>
+<td>6교시에서 읽은 previous와 통합 실행의 processed를 행·열 순서와 값까지 비교하세요. 자료형 차이는 허용하며 상대 허용오차 1e-9, 절대 허용오차 1e-10을 적용하세요. 다르면 AssertionError로 중단하세요.</td>
+</tr>
+<tr>
+<td>20261221-A-08-04</td>
+<td><code>run_preprocessing.py</code></td>
+<td>out 아래 하위 폴더까지 모든 일반 파일을 수집하세요. 루트의 preprocessing_manifest.json 자체는 제외하세요. out 기준 상대 경로를 슬래시 형식의 키로, sha256 함수로 구한 해시를 값으로 묶어 manifest의 files에 저장하세요.</td>
+</tr>
+<tr>
+<td>20261221-A-08-05</td>
+<td><code>bean_transfer.py</code></td>
+<td>processed는 sample_id, 16개 측정값, Class 순서의 표입니다. schema의 numeric 목록을 읽어 열 이름과 순서를 정하세요. 모든 행에서 해당 열만 같은 순서로 선택한 독립적인 DataFrame을 반환합니다. 원본과 전달 CSV는 그대로 두세요.</td>
+</tr>
+</tbody></table></div>
+<h2>2. 실행과 결과 확인</h2>
+<p><code>03_advanced</code> 폴더에서 실행합니다. 첫 명령은 8교시까지 남은 미구현 위치와 문법 오류를 확인합니다.</p>
+<pre><code class="language-bash">python check_progress.py --through 8
+python 08_preprocessing_pipeline/run_preprocessing.py --compare-previous
+python 08_preprocessing_pipeline/verify_outputs.py --require-comparison
+python 08_preprocessing_pipeline/run_preprocessing.py --compare-previous
+python 08_preprocessing_pipeline/verify_outputs.py --require-comparison
+</code></pre>
+<p>위 네 명령을 차례로 실행합니다. 두 기록에서 <code>files</code>의 <code>processed.csv</code> 해시를 대조하세요. 실패하면 터미널에 표시된 실행 폴더의 <code>preprocessing_manifest.json</code>에서 <code>stage</code>와 <code>error</code>를 읽습니다. 실패 증빙만 조사할 때는 <code>python 08_preprocessing_pipeline/verify_outputs.py --evidence-only</code>를 사용합니다. 이 명령은 수업 완료 확인에 사용할 수 없습니다.</p>
+<p><strong>기본 실습의 확인 기준</strong>　두 실행은 서로 다른 폴더에 저장됩니다. 각 실행의 stage는 completed, previous_stage_comparison은 pass, status는 review_required, approved는 false입니다.</p>
+<p>실행별 <code>outputs/preprocess_…/</code>에서 다음 파일을 확인합니다.</p>
+<p><code>processed.csv</code>, <code>cleaned.csv</code>, <code>rejected_rows.csv</code>, <code>duplicate_candidates.csv</code>, <code>quality_report.json</code>, <code>validation_results.csv</code>, <code>preprocessing_manifest.json</code>, <code>figures/preprocessing_comparison.png</code> (실행 성공·검토용 결과 기준)</p>
+<p>기본 실습에서 해당 교시까지의 Iris와 Dry Bean 결과를 점검합니다.</p>
+<p><strong>Dry Bean</strong>　<code>outputs/dry_bean/latest.json</code>의 <code>folder</code>가 가리키는 폴더에서 <code>drybean/processed.csv</code> 13,611행 × 18열과 <code>handoff.json</code>의 해시를 대조합니다. 12/23에는 이 폴더 전체를 검토용으로 넘기세요. <code>Dry_Bean_인계.md</code>에 복사 위치와 오프라인 명령이 있습니다.</p>
+<p><code>reports/Dry_Bean_검토기록.md</code>의 8교시 항목을 작성하세요.</p>
+<pre><code class="language-bash">python dry_bean.py handoff
+python dry_bean.py verify
+python check_submission.py --through 8
+</code></pre>
+<p><strong>생각해 볼 질문</strong>　두 번 실행한 기록 파일도 바이트 단위로 같아야 하나요?</p>
+<h2>3. 필수 문서 작성</h2>
+<p><strong>Word 직접 작성</strong>　 <code>reports/preprocessing_report.docx</code>에 실제 통합 실행의 전후 shape, 격리 건수, 규칙, 해시 및 재실행 비교, 문제와 후속 조치를 기록하고 <code>preprocess_&lt;실행ID&gt;/figures/preprocessing_comparison.png</code>를 삽입합니다. <code>reports/dataset_specification.docx</code>에 최종 파일·버전·필드·Feature/ID/라벨 구분, 사용 제한과 승인 상태를 작성합니다. 모든 문서 및 실제 실행 파일을 함께 제출합니다.</p>
+<p><code>reports/</code>에 준비된 양식을 사용하세요. 12월 18일 문서는 필요하면 <code>reports/previous_collection/</code>에 따로 보존합니다.</p>
+<h2>4. 완료 기준</h2>
+<ul>
+<li><input disabled="" type="checkbox"> 해당 교시의 과제와 대표 명령 확인</li>
+<li><input disabled="" type="checkbox"> 자동 생성 파일의 실제 수치와 그래프 대조</li>
+<li><input disabled="" type="checkbox"> 문서에 판정 근거와 미확인 항목 기록</li>
+<li><input disabled="" type="checkbox"> 두 실행의 가공본 해시 대조 및 9종 문서와 검토 기록 확인</li>
+<li><input disabled="" type="checkbox"> 기본 프로젝트에서 <code>python -m unittest discover -s tests -v</code>로 전체 테스트 실행</li>
+</ul>
+<div class="jump"><a href="#l3h1">1교시</a><a href="#l3h2">2교시</a><a href="#l3h3">3교시</a><a href="#l3h4">4교시</a><a href="#l3h5">5교시</a><a href="#l3h6">6교시</a><a href="#l3h7">7교시</a><a href="#l3h8">8교시</a><a href="#l3end">12/23 인계</a></div></article>
+<article id="l3end"><h1>Dry Bean · 12/21에서 12/23으로 넘길 검토 자료</h1>
+<p>12/21의 결과는 <code>review_required</code>, <code>approved=false</code>입니다. 오프라인 매핑 검토에만 사용하세요. DB 적재, 학습, 배포 승인 여부는 별도 판단입니다.</p>
+<h2>다음 담당자에게 전달하기</h2>
+<ol>
+<li>12/21 난이도 폴더의 Git Bash에서 <code>python dry_bean.py verify</code>를 실행합니다. <code>outputs/dry_bean/latest.json</code>의 <code>folder</code>에 기록된 <code>handoff_…</code> 폴더 전체를 전달하세요. 이전 실행본과 섞지 마세요.</li>
+<li><code>drybean/processed.csv</code>와 같은 폴더의 <code>preprocessing_manifest.json</code>, <code>quality_report.json</code>, 중복 후보, 개별 산출물을 그대로 유지합니다. 원천 사본, 매핑표, 다음 수업용 설정과 <code>handoff.json</code>도 함께 보냅니다.</li>
+<li>받는 사람은 원본 SHA-256과 품질 상태를 대조하세요. <code>handoff.json</code>의 <code>profile.origin</code>은 <code>day18_working_copy</code> 또는 <code>bundled_12_18_v4</code>입니다. 두 번째는 공통 원본이며, 12/18의 개인 실행 이력이 없습니다.</li>
+</ol>
+<h2>12/23에 오프라인으로 매핑하기</h2>
+<p>12/23 실습 폴더 사본에서 작업합니다. 12/21과 같은 난이도를 선택하고 기본 과제를 완성한 코드로 확인합니다. 기본 <code>project.json</code>과 <code>previous_results/day02</code>는 보존하세요. 같은 이름의 파일이 있으면 새 실습 사본에서 시작합니다.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>전달 폴더 안의 파일</th>
+<th>수신 위치</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>drybean/</code> 폴더 전체</td>
+<td><code>Day04/previous_results/drybean/</code> 바로 아래에 <code>processed.csv</code>가 위치</td>
+</tr>
+<tr>
+<td><code>project.drybean.json</code></td>
+<td>12/23 난이도 폴더 바로 아래</td>
+</tr>
+<tr>
+<td><code>data/mapping.drybean.json</code></td>
+<td>같은 난이도의 <code>data/mapping.drybean.json</code></td>
+</tr>
+<tr>
+<td><code>data/raw/own/Dry_Bean_Dataset.xlsx</code></td>
+<td>같은 난이도의 <code>data/raw/own/Dry_Bean_Dataset.xlsx</code></td>
+</tr>
+</tbody></table></div>
+<p>12/23 난이도 폴더의 Git Bash에서 실행합니다.</p>
+<pre><code class="language-bash">python 03_relational_loading/load_data.py --offline --config project.drybean.json
+python 08_etl_pipeline/main.py --offline --config project.drybean.json
+</code></pre>
+<p><code>input_audit.json</code>의 <code>counts.structured_records</code>가 13,611인지 확인합니다. 식별자 <code>sample_id</code>는 정수, 16개 측정값은 실수, <code>Class</code>는 문자열입니다. DB 적재·임베딩은 실행되지 않습니다. 성공한 오프라인 검사로 실제 DB 적재 성공을 주장할 수 없습니다.</p>
+<h2>12/28 학습 데이터의 경계</h2>
+<p>동일한 값 68쌍에 속한 136행은 검토 대상입니다. 콩의 고유 식별 정보가 없으므로 같은 개체를 두 번 측정했다고 단정할 수 없습니다. 12/21·12/23에는 13,611행을 보존합니다. 후속 검토에서 동일값이 분할 경계를 넘지 않도록 쌍마다 한 건만 남기는 정책을 정했다면, 별도 학습 사본은 13,543행입니다. 숫자 16개만 입력으로 사용하고 <code>Class</code>는 <code>target</code>으로 한 번만 둡니다. <code>sample_id</code>와 원본 행 번호는 입력에서 빼고, 표준화 통계는 훈련 데이터로만 구합니다. 12/21에는 학습 CSV를 생성하지 않습니다.</p>
+<h2>원천과 변경 기록</h2>
+<p>Koklu, M. &amp; Ozkan, I. A. (2020). Dry Bean Dataset. <a href="https://archive.ics.uci.edu/dataset/602/dry+bean+dataset">UCI Machine Learning Repository</a> · <a href="https://doi.org/10.24432/C50S4B">DOI</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. 측정값과 원문 열 이름 <code>AspectRation</code>을 유지하고 원본 순서대로 1부터 <code>sample_id</code>를 붙여 CSV로 변환했습니다. 출처와 변경 기록을 보존하세요. 원본 해시는 <code>a9efa69741c6c5d95167c962a13da23a456f7e940402a5add12639790e01f714</code>입니다.</p>
+<h1>Dry Bean 검토 기록 · 03_advanced</h1>
+<p>1·3·8교시에 나누어 작성합니다. 맨 오른쪽 칸에 본인의 결과와 판단 근거를 적으세요. 자동 생성 파일은 수정하지 않습니다.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>교시</th>
+<th>확인 항목</th>
+<th>결과와 판단 근거</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>profile.json · 출처와 행의 의미</td>
+<td>작성란</td>
+</tr>
+<tr>
+<td>1</td>
+<td>원본 SHA-256</td>
+<td>작성란</td>
+</tr>
+<tr>
+<td>1</td>
+<td>시트, 행·열과 결측</td>
+<td>작성란</td>
+</tr>
+<tr>
+<td>1</td>
+<td>품종별 건수와 합계</td>
+<td>작성란</td>
+</tr>
+<tr>
+<td>3</td>
+<td>review.json · 비교 기준과 판정</td>
+<td>작성란</td>
+</tr>
+<tr>
+<td>3</td>
+<td>동일한 값이 나왔을 때의 조치</td>
+<td>작성란</td>
+</tr>
+<tr>
+<td>8</td>
+<td>handoff.json · processed.csv SHA-256</td>
+<td>작성란</td>
+</tr>
+<tr>
+<td>8</td>
+<td>전달할 표와 사용 범위</td>
+<td>작성란</td>
+</tr>
+<tr>
+<td>8</td>
+<td>학습용 사본을 만든다면</td>
+<td>작성란</td>
+</tr>
+</tbody></table></div>
+<p>출처와 이용 조건은 <code>Dry_Bean_인계.md</code>에서 확인합니다. 검증 명령이 통과해도 이 기록의 의미와 근거는 별도로 검토합니다.</p>
+<div class="jump"><a href="#l3h1">1교시</a><a href="#l3h2">2교시</a><a href="#l3h3">3교시</a><a href="#l3h4">4교시</a><a href="#l3h5">5교시</a><a href="#l3h6">6교시</a><a href="#l3h7">7교시</a><a href="#l3h8">8교시</a><a href="#l3end">12/23 인계</a></div></article>
+<article id="reports"><h1>실무 문서 작성 안내</h1>
+<p>기본 문서 9종은 Word(.docx)·Excel(.xlsx), 프로그램 산출물은 CSV·JSON·PNG입니다. 각 난이도의 reports/에 강의자료와 동일한 양식이 준비돼 있습니다. 자동 결과는 손으로 고치지 않습니다.</p>
+<h2>Dry Bean 검토 기록 1부</h2>
+<p><code>reports/Dry_Bean_검토기록.md</code>의 1교시 출처·분포, 3교시 비교 기준·후보, 8교시 전달 해시와 승인 상태를 순서대로 기록합니다. 이 기록은 Iris의 Word·Excel 9종과 따로 보관합니다.</p>
+<h2>1교시</h2>
+<p><strong>Excel 직접 작성</strong> <code>reports/data_dictionary.xlsx</code>의 자동 제공 열 A:C를 실제 결과와 대조하고, 의미·정의 자료형·단위·필수 여부·제약·역할·근거를 작성합니다. 6교시까지 이 파일을 이어서 수정합니다.</p>
+<p><strong>Word 직접 작성</strong> <code>reports/data_profiling_report.docx</code>에 실제 행/열/결측/중복 후보 및 통계량을 기록합니다. Word 삽입 &gt; 그림으로 <code>01_data_profiling/outputs/figures/distribution.png</code>를 삽입하고 해석합니다. 독립 측정 정확성은 미검증으로 남깁니다.</p>
+<h2>2교시</h2>
+<p><strong>Word 직접 작성(코딩 전)</strong> <code>reports/data_quality_plan.docx</code>에 COM-001, VAL-001/002, UNI-001, CON-001, REC-001, ACC-001, OUT-001의 목표·검사 방법·격리·검토 기준을 작성합니다. <code>reports/preprocessing_design.docx</code>의 Load, Clean, Duplicate, Outlier, Mapping, Feature, Validate/Export 초안을 작성합니다. <code>schema.json</code>의 값과 문서 기준을 대조합니다. 출처 및 버전 검토는 담당자 업무입니다.</p>
+<h2>3교시</h2>
+<p><strong>Word 갱신(전/후)</strong> 2교시 <code>reports/preprocessing_design.docx</code>의 Clean/Duplicate 항목 및 3~4교시 갱신 칸에 결측·중복 정책, 비교 subset, 후보와 초과 행의 차이, 격리 결과 및 근거를 기록합니다. 실제 결과와 <code>fixtures/</code>의 오류 주입 결과를 분리합니다. <code>fixtures/figures/missing_comparison.png</code>는 교육용 사본이라는 설명과 함께 첨부합니다.</p>
+<h2>4교시</h2>
+<p><strong>Word 갱신</strong> <code>reports/preprocessing_design.docx</code> Outlier 및 3~4교시 항목에 Wine의 Q1/Q3, k, 경계, 후보 4행, 자동 삭제 금지 및 정책 비교 근거를 기록합니다. 주 프로젝트 정제 건수는 <code>cleaning_summary.json</code>에서 확인합니다. 기준 변경 시 <code>data_quality_plan.docx</code>의 버전/사유도 갱신합니다. <code>wine/figures/iqr_boxplot.png</code>와 정책 비교 PNG 경로·해석을 기록합니다.</p>
+<h2>5교시</h2>
+<p><strong>Excel 직접 작성(결합 전/후)</strong> <code>reports/data_mapping.xlsx</code>에서 원천→목적 필드, Key, N:1, 라벨 대응, 미매칭 정책, 검증 기준을 작성합니다. <code>reports/preprocessing_design.docx</code> Mapping 및 5~6교시 갱신 칸에 실제 행 수/미매칭 수와 <code>merge_report.json</code> 경로를 기록합니다. <code>figures/class_summary.png</code>를 검토 자료로 사용합니다. Lookup 없는 자율 데이터는 해당 없음과 이유를 적습니다.</p>
+<h2>6교시</h2>
+<p><strong>Excel 직접 작성(생성 전/후)</strong> <code>reports/feature_definition.xlsx</code>에 Feature 입력 필드·계산식·단위·조건·검증·사용 구분을 작성합니다. <code>reports/data_dictionary.xlsx</code>의 파생 필드와 ID/라벨 구분을 갱신하고 <code>reports/preprocessing_design.docx</code> Feature 항목도 갱신합니다. 실제 <code>features.csv</code> 및 PNG를 근거로 작성하며 학습용 전체 fit 금지. Feature가 없는 자율 데이터는 그 이유를 명시합니다.</p>
+<h2>7교시</h2>
+<p><strong>Word 직접 작성</strong> <code>reports/quality_assessment_report.docx</code>에 2교시 계획서의 Rule ID별 목표, <code>quality_report.json</code> 및 <code>validation_results.csv</code>의 실제 결과·판정·후속 조치를 기록합니다. 4교시 실제 Wine 그래프 또는 6교시 Feature PNG를 근거로 삽입하고 대상이 무엇인지 명시합니다. <code>not_checked</code>를 pass로 바꾸지 않습니다.</p>
+<h2>8교시</h2>
+<p><strong>Word 직접 작성</strong> <code>reports/preprocessing_report.docx</code>에 실제 통합 실행의 전후 shape, 격리 건수, 규칙, 해시 및 재실행 비교, 문제와 후속 조치를 기록하고 <code>preprocess_&lt;실행ID&gt;/figures/preprocessing_comparison.png</code>를 삽입합니다. <code>reports/dataset_specification.docx</code>에 최종 파일·버전·필드·Feature/ID/라벨 구분, 사용 제한과 승인 상태를 작성합니다. 모든 문서 및 실제 실행 파일을 함께 제출합니다.</p>
+</article>
+<article id="verify"><h2>오류가 나면 어디부터 볼까요?</h2><ul><li>모듈을 찾지 못하면 선택한 가상환경에서 <code>python -m pip install -r ../requirements.txt</code>를 실행하세요.</li><li>미구현 오류는 해당 번호의 BEGIN과 END 사이만 수정하세요. 앞 교시를 다시 실행했다면 뒤 교시의 파일도 새로 만듭니다.</li><li>12/18 경로 오류는 개인 원천과 검사 기록을 먼저 확인합니다. 원본을 Excel에서 다시 저장하면 해시가 바뀔 수 있습니다.</li><li>인계 검증 실패 시 원본을 보존하고 변경한 단계부터 다시 실행합니다. 실패한 폴더를 전달하지 마세요.</li></ul><a href="#start">맨 위로</a></article>
+</main></body></html>

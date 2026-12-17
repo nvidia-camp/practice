@@ -1,0 +1,6 @@
+{
+  "source": null,
+  "schema": "02_schema_quality/schema.json",
+  "source_url": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_iris.html",
+  "source_note": "18일 공통 데이터셋 12/18 v4의 원천 파일 재사용. metadata/dataset_catalog.csv 및 licenses 참조. 독립 측정 정확성/업무 승인 미검증."
+}

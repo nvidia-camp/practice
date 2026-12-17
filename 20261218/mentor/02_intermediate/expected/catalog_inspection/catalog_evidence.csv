@@ -1,0 +1,16 @@
+﻿dataset_id,format,source_url,bytes,sha256,status
+iris,csv,https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_iris.html,2734,f13ffa8fdd56fd8e6c8d16d4081a3fbd3114bcd0aae4256c43205169cd9d1449,original_distribution
+xlsx,xlsx,https://archive.ics.uci.edu/dataset/53/iris,6982,ac1ac32fe3069369f15fd19dde68d03e1465e5932666de29395b263c12154568,derived
+geo,geojson,https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_populated_places_simple.geojson,15998,f4389a808694a42ef24554fa5484e10910ae9d9b051f8d8c5b9692895ec4220d,derived
+xml,xml,https://raw.githubusercontent.com/opencv/opencv/master/data/lbpcascades/lbpcascade_frontalface.xml,50351,529f217132809f287aaed5cd35dc00d9bc9b2afebe46dd1fe90ecb67f1daad0d,derived
+html,html,https://nginx.org/en/download.html,615,fb47468a2cd3953c7131431991afcc6a2703f14640520102eea0a685a7e8d6de,original_distribution
+cat,png,https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.chelsea,240512,596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb,original_distribution
+signal,dat,licenses/TEACHING.md,25600,ec3f4766f9bf98511cf419234de4e5bccadee054a9ebb38df6cbfa56e0d1709d,teaching_generated
+phantom,gz,licenses/TEACHING.md,2969,2a6a08dcff6e073fe184dedb20b79f9dc03e3f2775760dccf5d56a9eaa6d7df4,teaching_generated
+dicom,dcm,licenses/TEACHING.md,131944,3dd53657e2246a8db037f93777ce644fe42e7545d112207455934063527830be,teaching_generated
+video,mp4,licenses/TEACHING.md,507210,241ebc25f97438fb32b1960aef57f85b463eaa1850c3f3eb13d1cde90b5f01e5,teaching_generated
+pdf,pdf,https://ctan.org/pkg/biber,273882,c2c7761b8337424babbbdee777be8dd190ba110b2ccbe2b70f4cc5ac3d1d4b34,original_distribution
+usgs_reference,json,https://usgs.github.io/shakecast/v3_operator_appendb.html,346,1ac7580cb0e1c8f132342c05456b46b7aa70ac2f75db1f28143b0e2bd7e433a3,derived_reference
+wine,csv,https://archive.ics.uci.edu/dataset/109/wine,12261,cd80158fad3d1e203d61dae42242620b02dd5f918e637b5f08381e39e7cf5204,derived
+motion,csv,licenses/TEACHING.md,6058,2ddcc3abef0ab6685a0f5f1d5cc9bb48c8d36edcdabe9b03c9e3f8212759f777,teaching_generated
+dry_bean,xlsx,https://archive.ics.uci.edu/dataset/602/dry+bean+dataset,3043341,a9efa69741c6c5d95167c962a13da23a456f7e940402a5add12639790e01f714,original_distribution

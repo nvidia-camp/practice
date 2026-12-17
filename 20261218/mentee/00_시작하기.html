@@ -1,0 +1,1131 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Day 01 · 통계와 데이터 수집 · 수강생용</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f0f4f7;color:#173246;font:16px/1.75 "Malgun Gothic","Noto Sans CJK KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.02em}
+main,header div,nav div{width:min(1100px,94%);margin:auto}
+header{padding:30px 0;background:#112f48;color:white}
+header small{color:#b9e7e1;font-weight:700;letter-spacing:.035em}
+h1{font-size:clamp(24px,3vw,36px);margin:6px 0;line-height:1.42}
+header p{margin:4px 0;color:#edf5ff}
+nav{position:sticky;top:0;background:white;border-bottom:1px solid #c9d9e3;z-index:2}
+nav div{display:flex;gap:20px;overflow:auto;white-space:nowrap;padding:12px 0}
+nav a{color:#143f65;text-decoration:none;font-weight:bold;font-size:15px}
+nav a:focus,nav a:hover,a:hover{text-decoration:underline}
+a{color:#0a5f90;text-underline-offset:3px}
+article{background:#fff;border:1px solid #d1dfe7;border-radius:12px;margin:22px 0;padding:clamp(18px,3.4vw,42px)}
+[id]{scroll-margin-top:78px}
+article h1{font-size:26px;color:#143d63}article h2{font-size:22px;margin:28px 0 8px;padding-top:16px;border-top:1px solid #dbe5ec}
+article h3{font-size:18px;color:#006c63;margin:23px 0 9px}
+h2:first-child{margin:0;padding:0;border:none}
+p{margin:8px 0 12px}code{font-family:Consolas,monospace;background:#eaf2f7;color:#164978;font-size:14px;padding:2px 5px;border-radius:4px;word-break:break-word}
+pre{padding:15px 20px;background:#122e43;border-radius:9px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
+pre code{background:none;color:#f4f9ff;padding:0;font-size:15px}
+table{border-collapse:collapse;width:100%;margin:12px 0 20px;font-size:15px;box-shadow:0 0 0 1px #dbe6eb}
+td,th{padding:9px 13px;text-align:left;border-bottom:1px solid #dae5ec}
+th{color:#1c4561;background:#e8f1f6}tr:nth-child(even){background:#f7fafc}
+td:first-child{white-space:nowrap}ul,ol{padding-left:25px}
+strong{color:#005e5d}li+li{margin-top:6px}
+.table{overflow-x:auto}.hint{background:#e4f5f0;padding:13px 17px;border-left:4px solid #247567}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px}.toc a{text-decoration:none;font-size:15px;font-weight:700;color:#13536c;border:1px solid #c1d4dd;padding:5px 13px;border-radius:6px}.toc a:hover{background:#e7f1f6}
+@media(max-width:700px){body{font-size:15px}nav div{gap:14px}article h1{font-size:22px}article h2{font-size:20px}td,th{padding:8px}table{min-width:530px}td:first-child{white-space:normal}article{margin:14px 0}}
+@media print{nav,.toc{display:none}body,header{background:white;color:#122e43;font-size:10pt}header small,header p{color:inherit}article{border:none;break-before:page;padding:0}article:first-child{break-before:auto}pre,table{break-inside:avoid}h2,h3{break-after:avoid}pre code{color:#122e43}pre{background:#eef3f6}}
+td{overflow-wrap:anywhere}td:nth-child(2){min-width:10.6em}td code{white-space:normal;overflow-wrap:anywhere} table{width:100%}.table{overflow-x:auto}pre{display:flow-root}.copycmd{float:right;cursor:pointer;border:1px solid #9cc9e4;background:#163d54;color:#fff;font:600 13px/1.5 "Malgun Gothic",sans-serif;padding:5px 10px;border-radius:5px;margin:0 0 7px 14px}.copycmd:hover,.copycmd:focus{background:#f2fbff;color:#123449}td:last-child a{white-space:nowrap}@media print{.copycmd{display:none}}
+</style></head>
+<body id="start"><header><div><small>DAY 01　·　2026.12.18 금요일　 /　수강생용</small><h1>데이터 분석과 통계, 원천 수집과 검증</h1><p>1교시에는 검색 응답 시간을 분석합니다. 2~5교시에는 파일·공개 API·웹 원천을 수집하고 실행 결과를 검증합니다.</p></div></header>
+<nav><div><a href="#start">시작하기</a><a href="#setup">환경 준비</a><a href="#level0">Basic</a><a href="#level1">Intermediate</a><a href="#level2">Advanced</a></div></nav><main>
+<article><h2>어느 난이도로 시작할까요?</h2>
+<p>세 난이도 중 하나를 골라 1~5교시를 같은 폴더에서 진행합니다. 처음이라면 Basic을 권합니다. 과제 번호 <code>20261218-B-03-01</code>은 12월 18일 Basic의 3교시 첫 문항입니다.</p>
+<div class="table"><table><thead><tr><th>난이도 폴더</th><th>필수</th><th>선택</th><th>주요 활동</th><th>바로가기</th></tr></thead><tbody><tr><td><a href="#level0">01_basic</a></td><td>15개</td><td>0개</td><td>요약 통계와 초과율, 파일 탐색, API·HTML 수집과 통합</td><td><a href="#lev0-1">1교시 시작</a></td></tr><tr><td><a href="#level1">02_intermediate</a></td><td>15개</td><td>5개</td><td>결측 처리, 원천 카탈로그, 도시 조회, 페이지 중복 검사</td><td><a href="#lev1-1">1교시 시작</a></td></tr><tr><td><a href="#level2">03_advanced</a></td><td>18개</td><td>7개</td><td>이항검정, 재시도와 해시 검증, 문서 요약과 파일 수집</td><td><a href="#lev2-1">1교시 시작</a></td></tr></tbody></table></div>
+<p class="hint">파일에서 과제 번호를 찾고 BEGIN과 END 사이의 미작성 구간을 채웁니다. 경계 주석은 남겨 두세요.</p>
+<h3>1교시 준비 · Python 3.10 이상</h3>
+<p>압축을 모두 풀고 VS Code에서 <code>mentee</code> 폴더를 엽니다. <code>semester_02_datasets</code>는 이 폴더와 같은 상위 디렉터리에 둡니다. Python 환경을 선택하고 Git Bash를 엽니다. 아래 예시는 Basic으로, 다른 난이도는 마지막 줄에 선택한 폴더 이름을 씁니다.</p>
+<pre><code>python --version
+python -c "import sys; print(sys.executable)"
+cd 01_basic</code></pre>
+<p>1교시는 Python 표준 라이브러리만 사용합니다. R과 SPSS는 강의 화면에서 개념을 확인하므로 설치할 필요가 없습니다.</p>
+<h3 id="setup">2~5교시 준비 · 데이터 수집 환경</h3>
+<p><code>mentee</code>에서 새 Git Bash를 열고 아래 명령을 실행합니다. 이미 난이도 폴더에 있다면 먼저 <code>cd ..</code>로 한 단계 올라갑니다. 설치 후에는 선택한 난이도 폴더로 돌아갑니다.</p>
+<pre><code>python -m pip install -r requirements.txt
+python ../semester_02_datasets/tools/verify_datasets.py</code></pre>
+<p>공통 파일 15개를 확인한 뒤 <a href="../semester_02_datasets/licenses/TEACHING.md">원천별 이용 조건</a>과 <a href="../semester_02_datasets/LOCAL_DEMOS.md">선택 시연 안내</a>를 읽습니다. 아래 첫 줄의 폴더 이름은 1교시와 같게 지정하세요.</p>
+<pre><code>cd 01_basic
+python check.py --list
+python check_env.py</code></pre>
+<p><strong>2교시 · Dry Bean 원본 확인</strong>　탐색 결과 <code>inspection.json</code>의 <code>dry_bean</code>에서 13,611행, 측정값 16개, 7개 품종을 확인하세요. 12/21까지 작업 사본을 보존합니다. <a href="../semester_02_datasets/Dry_Bean_연계안내.md">일자별 전달 방법</a></p>
+<p><strong>3교시 · API 수집</strong>　필수인 날씨와 지진은 <code>.env</code> 없이 실행할 수 있습니다. 외부 접속이 어려우면 3교시의 오프라인 경로를 선택하세요. <a href="README.md">설치와 선택 API 발급 안내</a></p>
+</article><article id="level0"><div class="toc"><a href="#lev0-1">1교시</a><a href="#lev0-2">2교시</a><a href="#lev0-3">3교시</a><a href="#lev0-4">4교시</a><a href="#lev0-5">5교시</a><a href="#docs0">제출 문서</a></div><h1>Day 01 · Basic · 수강생용</h1>
+<p>2026년 12월 18일 금요일　|　필수 15개 · 선택 0개</p>
+<p>과제 번호를 검색하고 BEGIN과 END 사이의 <code>raise NotImplementedError(...)</code> 한 줄을 지우세요. 같은 들여쓰기로 필요한 코드를 작성합니다. 두 경계 주석은 남기고 저장하세요.</p>
+<h2>진행 순서</h2>
+<p>모든 명령은 현재 난이도 <code>01_basic</code> 폴더에서 실행합니다. 공통 데이터의 위치를 유지하세요. 같은 단계의 앞 교시 결과만 사용하며 다른 난이도 폴더는 필요하지 않습니다.</p>
+<pre><code class="language-bash">python check.py --list
+</code></pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th>교시</th>
+<th>내용</th>
+<th>필수</th>
+<th>선택</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>1</td><td><a href="#lev0-1">데이터 분석과 통계</a></td><td>20261218-B-01-01 · 20261218-B-01-02 · 20261218-B-01-03</td><td>없음</td></tr>
+<tr>
+<td>2</td>
+<td><a href="#lev0-2">원천 탐색과 수집 계획</a></td>
+<td>20261218-B-02-01 · 20261218-B-02-02 · 20261218-B-02-03</td>
+<td>없음</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="#lev0-3">공개 API 요청과 응답 검증</a></td>
+<td>20261218-B-03-01 · 20261218-B-03-02 · 20261218-B-03-03 · 20261218-B-03-04</td>
+<td>없음</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="#lev0-4">HTML 원천과 링크 추출</a></td>
+<td>20261218-B-04-01 · 20261218-B-04-02</td>
+<td>없음</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="#lev0-5">수집 통합과 결과 검증</a></td>
+<td>20261218-B-05-01 · 20261218-B-05-02 · 20261218-B-05-03</td>
+<td>없음</td>
+</tr>
+</tbody>
+</table></div>
+<p>필수 번호를 먼저 마치고 <code>python check.py 교시번호</code>로 검사합니다. 번호 없이 실행하면 필수만, <code>--all</code>을 붙이면 선택까지 모두 검사합니다. 검사에는 외부 접속이 필요 없습니다. 검사 후 실제 실습 명령을 실행하여 본인의 결과를 남기세요.</p>
+<h2 id="lev0-1">1교시 · 데이터 분석과 통계</h2>
+<p>강의 6~24쪽 · 90분 중 Python 실습과 보고 15분</p>
+<h3>긴 지연이 평균과 중앙값에 미치는 영향</h3>
+<p>검색 요청의 응답 시간 9건을 밀리초(ms)로 측정했습니다. 운영팀은 300 ms를 <strong>초과</strong>한 요청의 비율을 묻습니다. 평균·중앙값·표본 표준편차를 구하고, 기준보다 늦은 건수와 비율을 확인합니다.</p>
+<p class="hint"><strong>측정값(ms)</strong>　180, 190, 190, 200, 200, 210, 210, 220, 900</p>
+<p>작업 파일　<code>01_statistics/01_statistics.py</code>　<a href="01_basic/01_statistics/README.md">상세 안내</a></p>
+<p>파일에서 아래 번호를 검색하세요. 각 TODO의 입력과 반환 조건을 읽고 BEGIN과 END 사이에 코드를 작성합니다. 저장 후 다음 명령을 실행하세요.</p>
+<div class="table"><table><thead><tr><th>구분</th><th>과제 번호</th><th>작성 목표</th></tr></thead><tbody><tr><td>필수</td><td>20261218-B-01-01</td><td>평균·중앙값·표본 표준편차 계산하기</td></tr><tr><td>필수</td><td>20261218-B-01-02</td><td>기준을 넘긴 건수와 백분율 구하기</td></tr><tr><td>필수</td><td>20261218-B-01-03</td><td>측정값과 기준을 독립적으로 변경하기</td></tr></tbody></table></div>
+<p>비교할 때는 원본에서 한 가지 조건만 바꿉니다. 첫 번째 비교는 900 ms를 230 ms로 고치고, 두 번째 비교는 원래의 900 ms를 유지한 채 기준만 210 ms로 바꿉니다. 정확히 210 ms인 요청은 초과 건수에서 제외하세요.</p>
+<p>느린 한 건을 바꾸면 평균과 중앙값 중 어느 쪽이 더 크게 변할까요? 표본 표준편차의 분모는 유효 건수에서 1을 뺀 값입니다.</p>
+<h3>실행과 기록</h3>
+<p><code>01_basic</code> 폴더에서 검사를 통과한 뒤 스크립트를 실행합니다.</p>
+<pre><code class="language-bash">python check.py 1 &amp;&amp; python 01_statistics/01_statistics.py</code></pre>
+<p><code>01_statistics/outputs/statistics.json</code>에서 원본(<code>baseline</code>), 측정값 변경(<code>changed_value</code>), 기준 변경(<code>changed_limit</code>) 결과를 비교합니다. <a href="01_basic/reports/statistics_report.md">통계 보고서</a>에 유효 건수와 단위, 관측 결과, 추가로 필요한 로그를 기록하세요.</p><p>2교시로 넘어가기 전에 <a href="#setup">데이터 수집 환경</a>을 준비하세요.</p>
+<h2 id="lev0-2">2교시 · 원천 탐색과 수집 계획</h2>
+<p>강의 25~37쪽 · 실습 20분</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>번호</th>
+<th>난이도 폴더 기준 위치</th>
+<th>작성 목표</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>필수</td>
+<td>20261218-B-02-01</td>
+<td><code>02_data_exploration/02_data_source.py</code></td>
+<td>Iris 측정값을 표로 읽기</td>
+</tr>
+<tr>
+<td>필수</td>
+<td>20261218-B-02-02</td>
+<td><code>02_data_exploration/02_data_source.py</code></td>
+<td>GeoJSON에서 지리 객체 목록 반환하기</td>
+</tr>
+<tr>
+<td>필수</td>
+<td>20261218-B-02-03</td>
+<td><code>02_data_exploration/02_data_source.py</code></td>
+<td>이미지 크기와 중앙 픽셀 기록하기</td>
+</tr>
+</tbody>
+</table></div>
+<h3>필수 실행</h3>
+<p>위 필수 구간을 저장한 뒤 동작을 먼저 검사하세요.</p>
+<pre><code class="language-bash">python check.py 2
+</code></pre>
+<p>계획서와 출처 검토서를 연 뒤 수집 목적과 원천별 이용 조건을 기록합니다. Iris, 도시 지점 GeoJSON, 고양이 사진과 Dry Bean 통합 문서의 구조를 확인합니다.</p>
+<pre><code class="language-bash">python 02_data_exploration/02_data_source.py
+</code></pre>
+<p><code>02_data_exploration/outputs/inspect_*/inspection.json</code>에서 Iris 150행·5열, 지리 객체 58건, 사진 451×300과 3채널을 확인합니다. GeoJSON은 도시 좌표 예시입니다. 3교시 지진 관측 파일과 구별하세요. <code>reports/data_collection_plan.md</code>의 계획과 <code>common/config.py</code>의 설정이 일치해야 합니다. 공식 URL이 있는 추가 데이터 후보 1개를 조사하고 <code>reports/source_review.md</code>와 <code>reports/dataset_catalog.csv</code>에 기록하세요.</p>
+<h2 id="lev0-3">3교시 · 공개 API 요청과 응답 검증</h2><p><b>필수 실습은 키 없이 시작합니다.</b> 선택 서비스만 <a href="01_basic/03_api_collection/README.md">발급 방법과 설정 절차</a>를 확인하세요. <code>01_basic</code>에서 Git Bash를 열고 아래 첫 줄로 새 파일을 준비합니다. <code>.env</code>에 필요한 값만 입력하고 저장한 후 둘째 줄로 입력 상태를 확인하세요.</p><pre><code>python check_env.py --init
+python check_env.py</code></pre><p><code>.env</code>와 실제 키는 공유하거나 제출하지 마세요.</p>
+<p>강의 38~47쪽 · 실습 30분</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>번호</th>
+<th>난이도 폴더 기준 위치</th>
+<th>작성 목표</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>필수</td>
+<td>20261218-B-03-01</td>
+<td><code>03_api_collection/03_api_collection.py</code></td>
+<td>지진 관측 요청 보내기</td>
+</tr>
+<tr>
+<td>필수</td>
+<td>20261218-B-03-02</td>
+<td><code>03_api_collection/03_api_collection.py</code></td>
+<td>지진 이벤트 목록을 다음 반복문에 연결하기</td>
+</tr>
+<tr>
+<td>필수</td>
+<td>20261218-B-03-03</td>
+<td><code>03_api_collection/03_weather.py</code></td>
+<td>서울 날씨 예보 요청 보내기</td>
+</tr>
+<tr>
+<td>필수</td>
+<td>20261218-B-03-04</td>
+<td><code>03_api_collection/03_weather.py</code></td>
+<td>같은 시각의 기온과 강수량 배열 준비하기</td>
+</tr>
+</tbody>
+</table></div>
+<h3>필수 실행</h3>
+<p>위 필수 구간을 저장한 뒤 동작을 먼저 검사하세요.</p>
+<pre><code class="language-bash">python check.py 3
+</code></pre>
+<p>먼저 위의 모의 검사를 마친 뒤 아래에서 <strong>한 가지 모드만</strong> 고릅니다. 5교시 reuse는 소스별로 가장 최근의 개별 실행을 읽습니다. 실제 수집 후 offline을 실행하면 최신 포인터가 미실행 기록을 가리킵니다. 기존 원천 파일은 보존됩니다.</p>
+<p><strong>live</strong>　출처·사용 조건과 조직의 접근 허용 범위를 확인한 경우에만 각각 한 번 실행하세요.</p>
+<pre><code class="language-bash">python 03_api_collection/03_weather.py --mode live
+python 03_api_collection/03_api_collection.py --mode live
+</code></pre>
+<p><strong>snapshot</strong>　강사가 제공한 실제 캡처와 해당 메타데이터가 있을 때만 실행하세요. 기본 ZIP에는 API 캡처가 없습니다.</p>
+<pre><code class="language-bash">python 03_api_collection/03_weather.py --mode snapshot
+python 03_api_collection/03_api_collection.py --mode snapshot
+</code></pre>
+<p><strong>offline</strong>　외부 접속과 실제 캡처를 모두 쓸 수 없을 때 미실행 기록을 남깁니다.</p>
+<pre><code class="language-bash">python 03_api_collection/03_weather.py --mode offline
+python 03_api_collection/03_api_collection.py --mode offline
+</code></pre>
+<p>서울 하루 예보는 24개 시간행이 목표입니다. 지진 조회는 2014년 1월 1~2일 UTC 구간에서 규모 4 이상, 최대 10건입니다. HTTP 204의 건수는 0, 실패와 미실행의 건수는 미확인입니다.</p>
+<p><code>data/raw/api/</code>의 개별 실행 폴더에서 collection_record.json을 확인하세요. HTTP 200 응답은 raw 아래 weather_raw.json 또는 api_raw.json으로 저장됩니다. <code>03_api_collection/outputs/individual/</code>에 최신 기록을 가리키는 파일이 생깁니다.</p>
+<p>Basic의 3교시 개별 요청은 CSV를 자동 생성하지 않습니다. 정상 응답을 확보했다면 <code>python 03_api_collection/preview_csv.py weather</code> 또는 <code>python 03_api_collection/preview_csv.py usgs</code>로 미리보기를 따로 만들 수 있습니다.</p>
+<h3>선택 실습과 제공 예제</h3>
+<p>아래 선택 명령은 해당 출처에 대한 이용 조건을 확인한 뒤에만 실행합니다.</p>
+<ul>
+<li><code>python 03_api_collection/03_geocoding.py --mode live</code> : 도시명으로 좌표 조회. 제공된 예제.</li>
+<li>SEC 기업 공시 · <code>SEC_CONTACT_EMAIL</code>에 수신 가능한 이메일을 적고 <code>python 03_api_collection/03_sec.py --mode live</code>를 실행합니다. 정정 공시의 중복 기간을 확인합니다.</li>
+<li>NAVER 지역 검색 · 앱의 <code>NAVER_CLIENT_ID</code>와 <code>NAVER_CLIENT_SECRET</code>을 함께 입력합니다. <code>python 03_api_collection/optional/03_naver_local.py</code>로 조회만 하며 결과를 저장하거나 학습에 쓰지 않습니다.</li>
+</ul>
+<h2 id="lev0-4">4교시 · HTML 원천과 링크 추출</h2>
+<p>강의 48~57쪽 · 실습 30분</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>번호</th>
+<th>난이도 폴더 기준 위치</th>
+<th>작성 목표</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>필수</td>
+<td>20261218-B-04-01</td>
+<td><code>04_web_collection/04_web_scraping.py</code></td>
+<td>본문에서 첫 번째 제목 요소 찾기</td>
+</tr>
+<tr>
+<td>필수</td>
+<td>20261218-B-04-02</td>
+<td><code>04_web_collection/04_web_scraping.py</code></td>
+<td>주소가 있는 링크를 문서 순서대로 추출하기</td>
+</tr>
+</tbody>
+</table></div>
+<h3>필수 실행</h3>
+<p>위 필수 구간을 저장한 뒤 동작을 먼저 검사하세요.</p>
+<pre><code class="language-bash">python check.py 4
+</code></pre>
+<pre><code class="language-bash">python 04_web_collection/04_web_scraping.py
+</code></pre>
+<p>제공된 nginx 기본 HTML은 실제 배포 파일입니다. USGS 웹 응답은 아니며 로컬 HTML Parsing 실습에 사용합니다. <code>04_web_collection/outputs/web_*/raw/web_raw.html</code>과 <code>extracted.json</code>을 비교합니다. 브라우저로 접근이 허용된 경우 강사가 검토한 실제 USGS 페이지를 브라우저에서 HTML 파일로 저장한 후, 실제 저장 시각을 입력하여 등록합니다.</p>
+<pre><code class="language-bash">python 04_web_collection/register_html.py "C:/workspace/usgs_api_docs.html" --acquired-at "실제 ISO8601 시각(+09:00)" --approved
+python 04_web_collection/04_web_scraping.py --html usgs
+</code></pre>
+<p>등록 전에 reports/source_review.md의 승인/권리 조건을 작성합니다. 자동 방문은 허용 여부가 확인된 경우에만 합니다.</p>
+<p>제공 파일의 첫 제목은 Welcome to nginx!이고 링크는 2개입니다. 등록한 개인 파일은 <code>python 04_web_collection/04_web_scraping.py --html own --html-id 실제ID</code>로 처리합니다.</p>
+<p>이미 등록한 HTML은 <code>python 04_web_collection/04_web_scraping.py --html own --html-id 실제ID</code>로 확인합니다.</p>
+<h2 id="lev0-5">5교시 · 수집 통합과 결과 검증</h2>
+<p>강의 58~66쪽 · 실습 35분</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>번호</th>
+<th>난이도 폴더 기준 위치</th>
+<th>작성 목표</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>필수</td>
+<td>20261218-B-05-01</td>
+<td><code>05_collection_pipeline/collector.py</code></td>
+<td>소스별 요청과 해석 함수를 공통 수집기에 연결하기</td>
+</tr>
+<tr>
+<td>필수</td>
+<td>20261218-B-05-02</td>
+<td><code>05_collection_pipeline/run_collection.py</code></td>
+<td>날씨와 지진의 처리 기록을 차례로 누적하기</td>
+</tr>
+<tr>
+<td>필수</td>
+<td>20261218-B-05-03</td>
+<td><code>05_collection_pipeline/run_collection.py</code></td>
+<td>수집 기록을 실행별 Manifest로 저장하기</td>
+</tr>
+</tbody>
+</table></div>
+<h3>필수 실행</h3>
+<p>5교시 검사는 재사용하는 3·4교시 필수 구간도 함께 점검합니다.</p>
+<pre><code class="language-bash">python check.py 5
+</code></pre>
+<pre><code class="language-bash">python 05_collection_pipeline/run_collection.py --mode reuse
+python 05_collection_pipeline/verify_outputs.py
+</code></pre>
+<p><code>reuse</code>는 앞서 실행한 개별 API 원천을 SHA-256 검증 후 재사용하므로 불필요한 재요청이 없습니다. <code>--mode live</code>는 새 요청, <code>--mode snapshot</code>은 강사가 실제로 확보한 Snapshot, <code>--mode offline</code>은 외부 요청 없이 HTML/Iris를 검사합니다. 승인된 USGS HTML은 <code>--html usgs</code>로 선택합니다.
+<code>05_collection_pipeline/outputs/collection_*/collection_manifest.json</code>, <code>run_summary.json</code>, <code>catalog_evidence.csv</code>에서 실제 상태와 경로를 확인합니다. 부분 성공은 partial로 남깁니다. <code>verify_outputs.py</code> PASS는 파일 구조/무결성 통과이지 외부 API 수집 성공을 의미하지 않습니다.</p>
+<p><code>python check.py 5</code>는 새 요청 경로도 모의로 검사합니다. 실제 reuse에서는 3교시 기록을 사용합니다. 앞 두 소스가 not_run이고 웹과 Iris만 success이면 전체 상태는 partial입니다. 실제 데이터와 실패 원인을 <code>reports/collection_report.md</code>와 카탈로그에 기록하세요. 마지막에 <code>python check.py</code>로 다섯 교시를 점검하세요.</p>
+<p>직접 확보한 원천과 HTML을 선택하려면 <code>python 05_collection_pipeline/run_collection.py --mode reuse --dataset-id 실제파일ID --html own --html-id 실제HTML_ID</code>를 사용합니다. ID는 등록한 값으로 바꾸세요.</p>
+<h2 id="docs0">제출 문서 5종</h2>
+<ol>
+<li><code>reports/statistics_report.md</code>에 응답 시간의 통계량과 조건별 차이, 해석의 한계를 기록합니다.</li>
+<li><code>reports/data_collection_plan.md</code>에서 수집 대상과 품질 기준을 정합니다.</li>
+<li><code>reports/source_review.md</code>에 이용 조건과 출처를 기록합니다.</li>
+<li><code>reports/dataset_catalog.csv</code>에 실제 경로·해시·상태를 갱신합니다.</li>
+<li><code>reports/collection_report.md</code>에 실행 ID, 실제 건수, 실패와 조치를 기록합니다.</li>
+</ol>
+<p>데이터 품질 계획서와 수집 설계서는 선택·후속 문서입니다.</p>
+<h2>검사 방법</h2>
+<p>명령은 난이도 폴더에서 실행합니다. <code>tests</code> 폴더에서 열었다면 먼저 <code>cd ..</code>로 이동합니다.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>명령</th>
+<th>범위</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>python check.py --list</code></td>
+<td>작성 위치와 미완성 번호를 확인합니다. 동작은 별도 검사합니다.</td>
+</tr>
+<tr>
+<td><code>python check.py 1</code></td><td>1교시 통계 과제 3개를 검사합니다. Python 표준 라이브러리만 사용합니다.</td></tr>
+<tr><td><code>python check.py 2</code></td>
+<td>2교시 필수 구간을 검사합니다. 교시 번호는 1부터 5까지입니다. 5교시는 3·4교시 필수도 함께 확인합니다.</td>
+</tr>
+<tr>
+<td><code>python check.py</code></td>
+<td>다섯 교시의 필수 구간과 회귀 테스트를 실행합니다.</td>
+</tr>
+<tr>
+<td><code>python check.py --all</code></td>
+<td>선택을 포함한 모든 구간과 테스트를 확인합니다.</td>
+</tr>
+<tr>
+<td><code>python -m unittest discover -s tests -v</code></td>
+<td>개별 테스트 이름을 표시합니다. 미작성 필수는 실패하고 미완성 선택 검사 일부는 보류합니다.</td>
+</tr>
+</tbody>
+</table></div>
+<p>검사에는 제공된 공통 데이터와 모의 응답을 사용합니다. 실제 외부 요청은 보내지 않습니다. 모의 응답을 수집 실적으로 보고하지 마세요. 오류가 나면 번호, 파일, 입력, 반환값 순서로 확인하세요.</p>
+<h2>선택 데이터 시각화</h2>
+<p>배포 예제는 <code>python 02_data_exploration/view_data.py signal</code>로 확인합니다. 마지막 인자를 <code>phantom</code>, <code>sc</code>, <code>video</code>, <code>excel</code>, <code>pdf</code>로 바꿔 각 파일을 확인하세요. 별도 설치 예제는 <code>diabetes</code>, <code>eeg</code>, <code>mri</code>, <code>dicom</code>으로 실행하며 결과를 제출하지 않습니다. 선택 패키지는 <code>python -m pip install -r ../requirements_optional.txt</code>로 설치합니다.</p>
+<h2>직접 확보 데이터 사용 (공통 데이터 대체 가능)</h2>
+<ol>
+<li>공식 출처·이용조건·수집 시각을 확인하여 <code>reports/source_review.md</code>와 수집 계획서에 기록합니다. 개인 식별 정보/비밀값은 포함하지 않습니다.</li>
+<li><code>python 02_data_exploration/register_data.py --help</code>로 등록 방법을 확인합니다. 실제 파일 경로, 고유 ID, 공식 URL, 이용조건, 실제 취득 시각(시간대 포함), <code>--approved</code>를 지정합니다. Windows의 공백이 있는 경로는 큰따옴표로 감쌉니다.
+등록 명령 형식(아래 대문자 값은 실제 정보로 바꿉니다):<pre><code class="language-bash">python 02_data_exploration/register_data.py "C:/workspace/MY_DATA.csv" --id my_csv --source-url "OFFICIAL_URL" --license "REVIEWED_TERMS" --acquired-at "ACTUAL_ISO8601_TIMESTAMP" --approved
+</code></pre>
+</li>
+<li>CSV는 기본 UTF-8(또는 BOM), 쉼표, 첫 행 헤더입니다. 필요하면 <code>--encoding cp949</code>, <code>--delimiter ";"</code>, <code>--no-header</code>를 지정합니다. JSON 배열이 중첩되면 <code>--records-key data.items</code>처럼 배열 경로를 지정합니다. 확장자와 형식이 다른 경우 <code>--format</code>을 명시합니다.</li>
+<li><code>python 02_data_exploration/02_data_source.py --own my_csv my_json my_image</code>처럼 <strong>실제로 등록한 ID</strong>를 지정합니다. 등록된 ID만 실행하면 강사 제공 파일을 읽지 않습니다. 한 개 ID만 선택해도 됩니다. 수강생은 먼저 핵심 TODO를 완성하고 직접 확보 데이터로 확장합니다.</li>
+<li>직접 저장한 HTML도 같은 등록 도구로 <code>--id my_html --format html</code>을 지정한 뒤 <code>python 04_web_collection/04_web_scraping.py --html own --html-id my_html</code> 실행. 자동 방문하지 않으며 공식 출처 URL을 기준으로 상대 링크를 해석합니다.</li>
+<li><code>python 05_collection_pipeline/run_collection.py --mode reuse --dataset-id my_csv --html own --html-id my_html</code>로 자신이 확보한 파일·HTML을 선택합니다. <code>--mode offline</code>이면 API는 미실행으로 기록됩니다. 실제 등록된 ID로 바꾸세요. API의 요청 조건은 <code>common/config.py</code>에서 변경하며 계획서와 일치시킵니다.</li>
+<li>원천은 <code>data/raw/own/&lt;ID&gt;/original.*</code>와 <code>source.json</code>에 보존합니다. 같은 ID 재등록은 금지됩니다. 카탈로그에는 출처·파일 위치·해시·형식·검증 상태를 기록합니다.</li>
+</ol>
+<p>CSV/JSON/이미지/XLSX/XML/HTML은 구조를 해석합니다. PDF·DICOM·신호·동영상·압축 파일은 이 등록 도구에서 원천/파일 정보만 검사(파일 단위 count)하며 자세한 디코딩·품질관리는 후속 수업 범위입니다. 기존 <code>view_data.py</code>는 배포본과 설치 패키지의 선택 예제를 구분합니다. <code>inspection_scope</code>, <code>count_unit</code>을 확인하고 파일 수와 행 수를 혼동하지 않습니다. 단일 JSON 객체는 records-key가 없으면 파일 1개로 기록됩니다. 공통 데이터셋은 읽기 전용 참조이며 원천이 실제로 없는 경우 등록된 파일로 대체합니다.</p>
+<a href="#start">시작 화면으로</a></article><article id="level1"><div class="toc"><a href="#lev1-1">1교시</a><a href="#lev1-2">2교시</a><a href="#lev1-3">3교시</a><a href="#lev1-4">4교시</a><a href="#lev1-5">5교시</a><a href="#docs1">제출 문서</a></div><h1>Day 01 · Intermediate · 수강생용</h1>
+<p>2026년 12월 18일 금요일　|　필수 15개 · 선택 5개</p>
+<p>과제 번호를 검색하고 BEGIN과 END 사이의 <code>raise NotImplementedError(...)</code> 한 줄을 지우세요. 같은 들여쓰기로 필요한 코드를 작성합니다. 두 경계 주석은 남기고 저장하세요.</p>
+<h2>진행 순서</h2>
+<p>모든 명령은 현재 난이도 <code>02_intermediate</code> 폴더에서 실행합니다. 공통 데이터의 위치를 유지하세요. 같은 단계의 앞 교시 결과만 사용하며 다른 난이도 폴더는 필요하지 않습니다.</p>
+<pre><code class="language-bash">python check.py --list
+</code></pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th>교시</th>
+<th>내용</th>
+<th>필수</th>
+<th>선택</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>1</td><td><a href="#lev1-1">데이터 분석과 통계</a></td><td>20261218-I-01-01 · 20261218-I-01-02 · 20261218-I-01-03</td><td>없음</td></tr>
+<tr>
+<td>2</td>
+<td><a href="#lev1-2">원천 탐색과 수집 계획</a></td>
+<td>20261218-I-02-01 · 20261218-I-02-02 · 20261218-I-02-03</td>
+<td>20261218-I-02-04 · 20261218-I-02-05</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="#lev1-3">공개 API 요청과 응답 검증</a></td>
+<td>20261218-I-03-01 · 20261218-I-03-02 · 20261218-I-03-03 · 20261218-I-03-04</td>
+<td>20261218-I-03-05 · 20261218-I-03-06 · 20261218-I-03-07</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="#lev1-4">HTML 원천과 링크 추출</a></td>
+<td>20261218-I-04-01 · 20261218-I-04-02</td>
+<td>없음</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="#lev1-5">수집 통합과 결과 검증</a></td>
+<td>20261218-I-05-01 · 20261218-I-05-02 · 20261218-I-05-03</td>
+<td>없음</td>
+</tr>
+</tbody>
+</table></div>
+<p>필수 번호를 먼저 마치고 <code>python check.py 교시번호</code>로 검사합니다. 번호 없이 실행하면 필수만, <code>--all</code>을 붙이면 선택까지 모두 검사합니다. 검사에는 외부 접속이 필요 없습니다. 검사 후 실제 실습 명령을 실행하여 본인의 결과를 남기세요.</p>
+<h2 id="lev1-1">1교시 · 데이터 분석과 통계</h2>
+<p>강의 6~24쪽 · 90분 중 Python 실습과 보고 15분</p>
+<h3>결측 처리와 유효 응답 수의 변화</h3>
+<p>검색 요청의 응답 시간 9건을 밀리초(ms)로 측정했습니다. 운영팀은 300 ms를 <strong>초과</strong>한 요청의 비율을 묻습니다. 평균·중앙값·표본 표준편차를 구하고, 기준보다 늦은 건수와 비율을 확인합니다.</p>
+<p class="hint"><strong>측정값(ms)</strong>　180, 190, 190, 200, 200, 210, 210, 220, 900</p>
+<p>작업 파일　<code>01_statistics/01_statistics.py</code>　<a href="02_intermediate/01_statistics/README.md">상세 안내</a></p>
+<p>파일에서 아래 번호를 검색하세요. 각 TODO의 입력과 반환 조건을 읽고 BEGIN과 END 사이에 코드를 작성합니다. 저장 후 다음 명령을 실행하세요.</p>
+<div class="table"><table><thead><tr><th>구분</th><th>과제 번호</th><th>작성 목표</th></tr></thead><tbody><tr><td>필수</td><td>20261218-I-01-01</td><td>미측정과 실제 0 ms를 구분하기</td></tr><tr><td>필수</td><td>20261218-I-01-02</td><td>유효 건수 기준으로 통계량과 초과율 계산하기</td></tr><tr><td>필수</td><td>20261218-I-01-03</td><td>측정값과 기준을 독립적으로 변경하기</td></tr></tbody></table></div>
+<p>비교할 때는 원본에서 한 가지 조건만 바꿉니다. 첫 번째 비교는 900 ms를 230 ms로 고치고, 두 번째 비교는 원래의 900 ms를 유지한 채 기준만 210 ms로 바꿉니다. 정확히 210 ms인 요청은 초과 건수에서 제외하세요.</p>
+<p>한 건이 더 접수됐지만 응답 시간이 비어 있는 상황을 비교합니다. 결측과 실제 0 ms를 구분하고 결측 제외와 0 대체가 각각 평균과 분모에 미치는 영향을 기록하세요.</p>
+<h3>실행과 기록</h3>
+<p><code>02_intermediate</code> 폴더에서 검사를 통과한 뒤 스크립트를 실행합니다.</p>
+<pre><code class="language-bash">python check.py 1 &amp;&amp; python 01_statistics/01_statistics.py</code></pre>
+<p><code>01_statistics/outputs/statistics.json</code>에서 원본(<code>baseline</code>), 측정값 변경(<code>changed_value</code>), 기준 변경(<code>changed_limit</code>) 결과를 비교합니다. <a href="02_intermediate/reports/statistics_report.md">통계 보고서</a>에 유효 건수와 단위, 관측 결과, 추가로 필요한 로그를 기록하세요.</p><p>2교시로 넘어가기 전에 <a href="#setup">데이터 수집 환경</a>을 준비하세요.</p>
+<h2 id="lev1-2">2교시 · 원천 탐색과 수집 계획</h2>
+<p>강의 25~37쪽 · 실습 20분</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>번호</th>
+<th>난이도 폴더 기준 위치</th>
+<th>작성 목표</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>필수</td>
+<td>20261218-I-02-01</td>
+<td><code>02_data_exploration/02_data_source.py</code></td>
+<td>Iris 측정값을 표로 읽기</td>
+</tr>
+<tr>
+<td>필수</td>
+<td>20261218-I-02-02</td>
+<td><code>02_data_exploration/02_data_source.py</code></td>
+<td>GeoJSON에서 지리 객체 목록 반환하기</td>
+</tr>
+<tr>
+<td>필수</td>
+<td>20261218-I-02-03</td>
+<td><code>02_data_exploration/02_data_source.py</code></td>
+<td>이미지 크기와 중앙 픽셀 기록하기</td>
+</tr>
+<tr>
+<td>선택</td>
+<td>20261218-I-02-04</td>
+<td><code>02_data_exploration/inspect_extra.py</code></td>
+<td>Excel 시트 목록과 XML 루트 확인하기</td>
+</tr>
+<tr>
+<td>선택</td>
+<td>20261218-I-02-05</td>
+<td><code>02_data_exploration/inspect_extra.py</code></td>
+<td>원천별 크기와 해시를 카탈로그에 기록하기</td>
+</tr>
+</tbody>
+</table></div>
+<h3>필수 실행</h3>
+<p>위 필수 구간을 저장한 뒤 동작을 먼저 검사하세요.</p>
+<pre><code class="language-bash">python check.py 2
+</code></pre>
+<p>계획서와 출처 검토서를 연 뒤 수집 목적과 원천별 이용 조건을 기록합니다. Iris, 도시 지점 GeoJSON, 고양이 사진과 Dry Bean 통합 문서의 구조를 확인합니다.</p>
+<pre><code class="language-bash">python 02_data_exploration/02_data_source.py
+</code></pre>
+<p><code>02_data_exploration/outputs/inspect_*/inspection.json</code>에서 Iris 150행·5열, 지리 객체 58건, 사진 451×300과 3채널을 확인합니다. GeoJSON은 도시 좌표 예시입니다. 3교시 지진 관측 파일과 구별하세요. <code>reports/data_collection_plan.md</code>의 계획과 <code>common/config.py</code>의 설정이 일치해야 합니다. 공식 URL이 있는 추가 데이터 후보 1개를 조사하고 <code>reports/source_review.md</code>와 <code>reports/dataset_catalog.csv</code>에 기록하세요.</p>
+<h3>선택 실습과 제공 예제</h3>
+<pre><code class="language-bash">python check.py 2 --extra
+</code></pre>
+<p>기본 실행과 별도입니다. Excel·XML·신호를 확인하려는 경우에만 실행합니다.</p>
+<pre><code class="language-bash">python 02_data_exploration/inspect_extra.py
+</code></pre>
+<p><code>02_data_exploration/outputs/catalog_*/</code>의 extra_inspection.json과 catalog_evidence.csv를 비교합니다.</p>
+<h2 id="lev1-3">3교시 · 공개 API 요청과 응답 검증</h2><p><b>필수 실습은 키 없이 시작합니다.</b> 선택 서비스만 <a href="02_intermediate/03_api_collection/README.md">발급 방법과 설정 절차</a>를 확인하세요. <code>02_intermediate</code>에서 Git Bash를 열고 아래 첫 줄로 새 파일을 준비합니다. <code>.env</code>에 필요한 값만 입력하고 저장한 후 둘째 줄로 입력 상태를 확인하세요.</p><pre><code>python check_env.py --init
+python check_env.py</code></pre><p><code>.env</code>와 실제 키는 공유하거나 제출하지 마세요.</p>
+<p>강의 38~47쪽 · 실습 30분</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>번호</th>
+<th>난이도 폴더 기준 위치</th>
+<th>작성 목표</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>필수</td>
+<td>20261218-I-03-01</td>
+<td><code>03_api_collection/03_api_collection.py</code></td>
+<td>지진 관측 요청 보내기</td>
+</tr>
+<tr>
+<td>필수</td>
+<td>20261218-I-03-02</td>
+<td><code>03_api_collection/03_api_collection.py</code></td>
+<td>지진 이벤트 목록을 다음 반복문에 연결하기</td>
+</tr>
+<tr>
+<td>필수</td>
+<td>20261218-I-03-03</td>
+<td><code>03_api_collection/03_weather.py</code></td>
+<td>서울 날씨 예보 요청 보내기</td>
+</tr>
+<tr>
+<td>필수</td>
+<td>20261218-I-03-04</td>
+<td><code>03_api_collection/03_weather.py</code></td>
+<td>같은 시각의 기온과 강수량 배열 준비하기</td>
+</tr>
+<tr>
+<td>선택</td>
+<td>20261218-I-03-05</td>
+<td><code>03_api_collection/03_geocoding.py</code></td>
+<td>도시 검색 결과를 네 열로 정리하기</td>
+</tr>
+<tr>
+<td>선택</td>
+<td>20261218-I-03-06</td>
+<td><code>03_api_collection/03_pagination.py</code></td>
+<td>페이지별 조회 조건을 독립적으로 만들기</td>
+</tr>
+<tr>
+<td>선택</td>
+<td>20261218-I-03-07</td>
+<td><code>03_api_collection/03_pagination.py</code></td>
+<td>페이지 경계에서 중복된 미리보기 행 제거하기</td>
+</tr>
+</tbody>
+</table></div>
+<h3>필수 실행</h3>
+<p>위 필수 구간을 저장한 뒤 동작을 먼저 검사하세요.</p>
+<pre><code class="language-bash">python check.py 3
+</code></pre>
+<p>먼저 위의 모의 검사를 마친 뒤 아래에서 <strong>한 가지 모드만</strong> 고릅니다. 5교시 reuse는 소스별로 가장 최근의 개별 실행을 읽습니다. 실제 수집 후 offline을 실행하면 최신 포인터가 미실행 기록을 가리킵니다. 기존 원천 파일은 보존됩니다.</p>
+<p><strong>live</strong>　출처·사용 조건과 조직의 접근 허용 범위를 확인한 경우에만 각각 한 번 실행하세요.</p>
+<pre><code class="language-bash">python 03_api_collection/03_weather.py --mode live
+python 03_api_collection/03_api_collection.py --mode live
+</code></pre>
+<p><strong>snapshot</strong>　강사가 제공한 실제 캡처와 해당 메타데이터가 있을 때만 실행하세요. 기본 ZIP에는 API 캡처가 없습니다.</p>
+<pre><code class="language-bash">python 03_api_collection/03_weather.py --mode snapshot
+python 03_api_collection/03_api_collection.py --mode snapshot
+</code></pre>
+<p><strong>offline</strong>　외부 접속과 실제 캡처를 모두 쓸 수 없을 때 미실행 기록을 남깁니다.</p>
+<pre><code class="language-bash">python 03_api_collection/03_weather.py --mode offline
+python 03_api_collection/03_api_collection.py --mode offline
+</code></pre>
+<p>서울 하루 예보는 24개 시간행이 목표입니다. 지진 조회는 2014년 1월 1~2일 UTC 구간에서 규모 4 이상, 최대 10건입니다. HTTP 204의 건수는 0, 실패와 미실행의 건수는 미확인입니다.</p>
+<p><code>data/raw/api/</code>의 개별 실행 폴더에서 collection_record.json을 확인하세요. HTTP 200 응답은 raw 아래 weather_raw.json 또는 api_raw.json으로 저장됩니다. <code>03_api_collection/outputs/individual/</code>에 최신 기록을 가리키는 파일이 생깁니다.</p>
+<p>개별 요청으로 정상 해석한 JSON은 미리보기 CSV도 생성합니다. 정상 응답을 확보했다면 <code>python 03_api_collection/preview_csv.py weather</code> 또는 <code>python 03_api_collection/preview_csv.py usgs</code>로 미리보기를 따로 만들 수 있습니다.</p>
+<h3>선택 실습과 제공 예제</h3>
+<pre><code class="language-bash">python check.py 3 --extra
+</code></pre>
+<p>아래 선택 명령은 해당 출처에 대한 이용 조건을 확인한 뒤에만 실행합니다.</p>
+<ul>
+<li><code>python 03_api_collection/03_geocoding.py --mode live</code> : 도시명으로 좌표 조회 (1회).</li>
+<li><code>python 03_api_collection/03_pagination.py --mode live</code> : 공개 조회에서 <code>SOCRATA_APP_TOKEN</code>은 선택입니다. NYC 311 최대 2페이지, 원천 페이지와 결합 CSV 분리. 외부 접근이 안 되면 <code>--mode offline</code>로 미실행 기록.</li>
+<li>SEC 기업 공시 · <code>SEC_CONTACT_EMAIL</code>에 수신 가능한 이메일을 적고 <code>python 03_api_collection/03_sec.py --mode live</code>를 실행합니다. 정정 공시의 중복 기간을 확인합니다.</li>
+<li>NAVER 지역 검색 · 앱의 <code>NAVER_CLIENT_ID</code>와 <code>NAVER_CLIENT_SECRET</code>을 함께 입력합니다. <code>python 03_api_collection/optional/03_naver_local.py</code>로 조회만 하며 결과를 저장하거나 학습에 쓰지 않습니다.</li>
+</ul>
+<h2 id="lev1-4">4교시 · HTML 원천과 링크 추출</h2>
+<p>강의 48~57쪽 · 실습 30분</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>번호</th>
+<th>난이도 폴더 기준 위치</th>
+<th>작성 목표</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>필수</td>
+<td>20261218-I-04-01</td>
+<td><code>04_web_collection/04_web_scraping.py</code></td>
+<td>본문에서 첫 번째 제목 요소 찾기</td>
+</tr>
+<tr>
+<td>필수</td>
+<td>20261218-I-04-02</td>
+<td><code>04_web_collection/04_web_scraping.py</code></td>
+<td>주소가 있는 링크를 문서 순서대로 추출하기</td>
+</tr>
+</tbody>
+</table></div>
+<h3>필수 실행</h3>
+<p>위 필수 구간을 저장한 뒤 동작을 먼저 검사하세요.</p>
+<pre><code class="language-bash">python check.py 4
+</code></pre>
+<pre><code class="language-bash">python 04_web_collection/04_web_scraping.py
+</code></pre>
+<p>제공된 nginx 기본 HTML은 실제 배포 파일입니다. USGS 웹 응답은 아니며 로컬 HTML Parsing 실습에 사용합니다. <code>04_web_collection/outputs/web_*/raw/web_raw.html</code>과 <code>extracted.json</code>을 비교합니다. 브라우저로 접근이 허용된 경우 강사가 검토한 실제 USGS 페이지를 브라우저에서 HTML 파일로 저장한 후, 실제 저장 시각을 입력하여 등록합니다.</p>
+<pre><code class="language-bash">python 04_web_collection/register_html.py "C:/workspace/usgs_api_docs.html" --acquired-at "실제 ISO8601 시각(+09:00)" --approved
+python 04_web_collection/04_web_scraping.py --html usgs
+</code></pre>
+<p>등록 전에 reports/source_review.md의 승인/권리 조건을 작성합니다. 자동 방문은 허용 여부가 확인된 경우에만 합니다.</p>
+<p>제공 파일의 첫 제목은 Welcome to nginx!이고 링크는 2개입니다. 등록한 개인 파일은 <code>python 04_web_collection/04_web_scraping.py --html own --html-id 실제ID</code>로 처리합니다.</p>
+<h3>선택 실습과 제공 예제</h3>
+<p><strong>제공 예제 세 곳</strong>　주소·문단 처리, 파일 요청, 방문 후보 주소 정규화는 완성된 예시입니다. 입력과 결과를 관찰하세요. 추가 작성은 필요 없습니다.</p>
+<p>이용 조건·접근 허용 범위와 조직 정책을 강사와 확인한 경우에만 다음 명령을 실행하세요. 파일 수집과 웹 방문 없이도 기본 실습을 끝낼 수 있습니다.</p>
+<ul>
+<li><code>python 04_web_collection/download_file.py --approved</code> : 출처 검토 후 UCI ZIP 원본 수집. 기존 제공 Iris CSV와 구분.</li>
+<li><code>python 04_web_collection/fetch_allowed_html.py --approved --pages 1</code> : 강사가 USGS 약관/robots/허용 URL을 직접 검토한 경우에만. 심화는 <code>--pages 2</code>까지. 서버 정책이 불명확하거나 제한되면 중단.</li>
+</ul>
+<p>이미 등록한 HTML은 <code>python 04_web_collection/04_web_scraping.py --html own --html-id 실제ID</code>로 확인합니다.</p>
+<h2 id="lev1-5">5교시 · 수집 통합과 결과 검증</h2>
+<p>강의 58~66쪽 · 실습 35분</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>번호</th>
+<th>난이도 폴더 기준 위치</th>
+<th>작성 목표</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>필수</td>
+<td>20261218-I-05-01</td>
+<td><code>05_collection_pipeline/collector.py</code></td>
+<td>소스별 요청과 해석 함수를 공통 수집기에 연결하기</td>
+</tr>
+<tr>
+<td>필수</td>
+<td>20261218-I-05-02</td>
+<td><code>05_collection_pipeline/run_collection.py</code></td>
+<td>날씨와 지진의 처리 기록을 차례로 누적하기</td>
+</tr>
+<tr>
+<td>필수</td>
+<td>20261218-I-05-03</td>
+<td><code>05_collection_pipeline/run_collection.py</code></td>
+<td>수집 기록을 실행별 Manifest로 저장하기</td>
+</tr>
+</tbody>
+</table></div>
+<h3>필수 실행</h3>
+<p>5교시 검사는 재사용하는 3·4교시 필수 구간도 함께 점검합니다.</p>
+<pre><code class="language-bash">python check.py 5
+</code></pre>
+<pre><code class="language-bash">python 05_collection_pipeline/run_collection.py --mode reuse
+python 05_collection_pipeline/verify_outputs.py
+</code></pre>
+<p><code>reuse</code>는 앞서 실행한 개별 API 원천을 SHA-256 검증 후 재사용하므로 불필요한 재요청이 없습니다. <code>--mode live</code>는 새 요청, <code>--mode snapshot</code>은 강사가 실제로 확보한 Snapshot, <code>--mode offline</code>은 외부 요청 없이 HTML/Iris를 검사합니다. 승인된 USGS HTML은 <code>--html usgs</code>로 선택합니다.
+<code>05_collection_pipeline/outputs/collection_*/collection_manifest.json</code>, <code>run_summary.json</code>, <code>catalog_evidence.csv</code>에서 실제 상태와 경로를 확인합니다. 부분 성공은 partial로 남깁니다. <code>verify_outputs.py</code> PASS는 파일 구조/무결성 통과이지 외부 API 수집 성공을 의미하지 않습니다.</p>
+<p><code>python check.py 5</code>는 새 요청 경로도 모의로 검사합니다. 실제 reuse에서는 3교시 기록을 사용합니다. 앞 두 소스가 not_run이고 웹과 Iris만 success이면 전체 상태는 partial입니다. 실제 데이터와 실패 원인을 <code>reports/collection_report.md</code>와 카탈로그에 기록하세요. 마지막에 <code>python check.py</code>로 다섯 교시를 점검하세요.</p>
+<p>직접 확보한 원천과 HTML을 선택하려면 <code>python 05_collection_pipeline/run_collection.py --mode reuse --dataset-id 실제파일ID --html own --html-id 실제HTML_ID</code>를 사용합니다. ID는 등록한 값으로 바꾸세요.</p>
+<h2 id="docs1">제출 문서 5종</h2>
+<ol>
+<li><code>reports/statistics_report.md</code>에 응답 시간의 통계량과 조건별 차이, 해석의 한계를 기록합니다.</li>
+<li><code>reports/data_collection_plan.md</code>에서 수집 대상과 품질 기준을 정합니다.</li>
+<li><code>reports/source_review.md</code>에 이용 조건과 출처를 기록합니다.</li>
+<li><code>reports/dataset_catalog.csv</code>에 실제 경로·해시·상태를 갱신합니다.</li>
+<li><code>reports/collection_report.md</code>에 실행 ID, 실제 건수, 실패와 조치를 기록합니다.</li>
+</ol>
+<p>데이터 품질 계획서와 수집 설계서는 선택·후속 문서입니다.</p>
+<h2>검사 방법</h2>
+<p>명령은 난이도 폴더에서 실행합니다. <code>tests</code> 폴더에서 열었다면 먼저 <code>cd ..</code>로 이동합니다.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>명령</th>
+<th>범위</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>python check.py --list</code></td>
+<td>작성 위치와 미완성 번호를 확인합니다. 동작은 별도 검사합니다.</td>
+</tr>
+<tr>
+<td><code>python check.py 1</code></td><td>1교시 통계 과제 3개를 검사합니다. Python 표준 라이브러리만 사용합니다.</td></tr>
+<tr><td><code>python check.py 2</code></td>
+<td>2교시 필수 구간을 검사합니다. 교시 번호는 1부터 5까지입니다. 5교시는 3·4교시 필수도 함께 확인합니다.</td>
+</tr>
+<tr>
+<td><code>python check.py</code></td>
+<td>다섯 교시의 필수 구간과 회귀 테스트를 실행합니다.</td>
+</tr>
+<tr>
+<td><code>python check.py --all</code></td>
+<td>선택을 포함한 모든 구간과 테스트를 확인합니다.</td>
+</tr>
+<tr>
+<td><code>python -m unittest discover -s tests -v</code></td>
+<td>개별 테스트 이름을 표시합니다. 미작성 필수는 실패하고 미완성 선택 검사 일부는 보류합니다.</td>
+</tr>
+</tbody>
+</table></div>
+<p>검사에는 제공된 공통 데이터와 모의 응답을 사용합니다. 실제 외부 요청은 보내지 않습니다. 모의 응답을 수집 실적으로 보고하지 마세요. 오류가 나면 번호, 파일, 입력, 반환값 순서로 확인하세요.</p>
+<p><code>python check.py --extra</code>는 선택 실습만 검사합니다. <code>python check.py 2 --extra</code>처럼 교시 번호를 붙이면 해당 교시의 선택만 검사합니다.</p>
+<h2>선택 데이터 시각화</h2>
+<p>배포 예제는 <code>python 02_data_exploration/view_data.py signal</code>로 확인합니다. 마지막 인자를 <code>phantom</code>, <code>sc</code>, <code>video</code>, <code>excel</code>, <code>pdf</code>로 바꿔 각 파일을 확인하세요. 별도 설치 예제는 <code>diabetes</code>, <code>eeg</code>, <code>mri</code>, <code>dicom</code>으로 실행하며 결과를 제출하지 않습니다. 선택 패키지는 <code>python -m pip install -r ../requirements_optional.txt</code>로 설치합니다.</p>
+<h2>직접 확보 데이터 사용 (공통 데이터 대체 가능)</h2>
+<ol>
+<li>공식 출처·이용조건·수집 시각을 확인하여 <code>reports/source_review.md</code>와 수집 계획서에 기록합니다. 개인 식별 정보/비밀값은 포함하지 않습니다.</li>
+<li><code>python 02_data_exploration/register_data.py --help</code>로 등록 방법을 확인합니다. 실제 파일 경로, 고유 ID, 공식 URL, 이용조건, 실제 취득 시각(시간대 포함), <code>--approved</code>를 지정합니다. Windows의 공백이 있는 경로는 큰따옴표로 감쌉니다.
+등록 명령 형식(아래 대문자 값은 실제 정보로 바꿉니다):<pre><code class="language-bash">python 02_data_exploration/register_data.py "C:/workspace/MY_DATA.csv" --id my_csv --source-url "OFFICIAL_URL" --license "REVIEWED_TERMS" --acquired-at "ACTUAL_ISO8601_TIMESTAMP" --approved
+</code></pre>
+</li>
+<li>CSV는 기본 UTF-8(또는 BOM), 쉼표, 첫 행 헤더입니다. 필요하면 <code>--encoding cp949</code>, <code>--delimiter ";"</code>, <code>--no-header</code>를 지정합니다. JSON 배열이 중첩되면 <code>--records-key data.items</code>처럼 배열 경로를 지정합니다. 확장자와 형식이 다른 경우 <code>--format</code>을 명시합니다.</li>
+<li><code>python 02_data_exploration/02_data_source.py --own my_csv my_json my_image</code>처럼 <strong>실제로 등록한 ID</strong>를 지정합니다. 등록된 ID만 실행하면 강사 제공 파일을 읽지 않습니다. 한 개 ID만 선택해도 됩니다. 수강생은 먼저 핵심 TODO를 완성하고 직접 확보 데이터로 확장합니다.</li>
+<li>직접 저장한 HTML도 같은 등록 도구로 <code>--id my_html --format html</code>을 지정한 뒤 <code>python 04_web_collection/04_web_scraping.py --html own --html-id my_html</code> 실행. 자동 방문하지 않으며 공식 출처 URL을 기준으로 상대 링크를 해석합니다.</li>
+<li><code>python 05_collection_pipeline/run_collection.py --mode reuse --dataset-id my_csv --html own --html-id my_html</code>로 자신이 확보한 파일·HTML을 선택합니다. <code>--mode offline</code>이면 API는 미실행으로 기록됩니다. 실제 등록된 ID로 바꾸세요. API의 요청 조건은 <code>common/config.py</code>에서 변경하며 계획서와 일치시킵니다.</li>
+<li>원천은 <code>data/raw/own/&lt;ID&gt;/original.*</code>와 <code>source.json</code>에 보존합니다. 같은 ID 재등록은 금지됩니다. 카탈로그에는 출처·파일 위치·해시·형식·검증 상태를 기록합니다.</li>
+</ol>
+<p>CSV/JSON/이미지/XLSX/XML/HTML은 구조를 해석합니다. PDF·DICOM·신호·동영상·압축 파일은 이 등록 도구에서 원천/파일 정보만 검사(파일 단위 count)하며 자세한 디코딩·품질관리는 후속 수업 범위입니다. 기존 <code>view_data.py</code>는 배포본과 설치 패키지의 선택 예제를 구분합니다. <code>inspection_scope</code>, <code>count_unit</code>을 확인하고 파일 수와 행 수를 혼동하지 않습니다. 단일 JSON 객체는 records-key가 없으면 파일 1개로 기록됩니다. 공통 데이터셋은 읽기 전용 참조이며 원천이 실제로 없는 경우 등록된 파일로 대체합니다.</p>
+<a href="#start">시작 화면으로</a></article><article id="level2"><div class="toc"><a href="#lev2-1">1교시</a><a href="#lev2-2">2교시</a><a href="#lev2-3">3교시</a><a href="#lev2-4">4교시</a><a href="#lev2-5">5교시</a><a href="#docs2">제출 문서</a></div><h1>Day 01 · Advanced · 수강생용</h1>
+<p>2026년 12월 18일 금요일　|　필수 18개 · 선택 7개</p>
+<p>과제 번호를 검색하고 BEGIN과 END 사이의 <code>raise NotImplementedError(...)</code> 한 줄을 지우세요. 같은 들여쓰기로 필요한 코드를 작성합니다. 두 경계 주석은 남기고 저장하세요.</p>
+<h2>진행 순서</h2>
+<p>모든 명령은 현재 난이도 <code>03_advanced</code> 폴더에서 실행합니다. 공통 데이터의 위치를 유지하세요. 같은 단계의 앞 교시 결과만 사용하며 다른 난이도 폴더는 필요하지 않습니다.</p>
+<pre><code class="language-bash">python check.py --list
+</code></pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th>교시</th>
+<th>내용</th>
+<th>필수</th>
+<th>선택</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>1</td><td><a href="#lev2-1">데이터 분석과 통계</a></td><td>20261218-A-01-01 · 20261218-A-01-02 · 20261218-A-01-03</td><td>없음</td></tr>
+<tr>
+<td>2</td>
+<td><a href="#lev2-2">원천 탐색과 수집 계획</a></td>
+<td>20261218-A-02-01 · 20261218-A-02-02 · 20261218-A-02-03</td>
+<td>20261218-A-02-04 · 20261218-A-02-05</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="#lev2-3">공개 API 요청과 응답 검증</a></td>
+<td>20261218-A-03-01 · 20261218-A-03-02 · 20261218-A-03-03 · 20261218-A-03-04 · 20261218-A-03-05</td>
+<td>20261218-A-03-06 · 20261218-A-03-07 · 20261218-A-03-08</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="#lev2-4">HTML 원천과 링크 추출</a></td>
+<td>20261218-A-04-01 · 20261218-A-04-02 · 20261218-A-04-03</td>
+<td>20261218-A-04-04 · 20261218-A-04-05</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="#lev2-5">수집 통합과 결과 검증</a></td>
+<td>20261218-A-05-01 · 20261218-A-05-02 · 20261218-A-05-03 · 20261218-A-05-04</td>
+<td>없음</td>
+</tr>
+</tbody>
+</table></div>
+<p>필수 번호를 먼저 마치고 <code>python check.py 교시번호</code>로 검사합니다. 번호 없이 실행하면 필수만, <code>--all</code>을 붙이면 선택까지 모두 검사합니다. 검사에는 외부 접속이 필요 없습니다. 검사 후 실제 실습 명령을 실행하여 본인의 결과를 남기세요.</p>
+<p><strong>심화 공통 모듈</strong>　3교시는 <code>common/utils/http_policy.py</code>의 20261218-A-03-01부터 시작합니다. 5교시는 <code>common/utils/validation.py</code>의 20261218-A-05-04까지 완료하세요. 날씨와 지진은 <code>03_api_collection/03_weather.py</code>와 <code>03_api_collection/03_api_collection.py</code>, 웹은 <code>04_web_collection/04_web_scraping.py</code>에서 처리합니다.</p>
+<h2 id="lev2-1">1교시 · 데이터 분석과 통계</h2>
+<p>강의 6~24쪽 · 90분 중 Python 실습과 보고 15분</p>
+<h3>지연 건수와 이항검정의 해석</h3>
+<p>검색 요청의 응답 시간 9건을 밀리초(ms)로 측정했습니다. 운영팀은 300 ms를 <strong>초과</strong>한 요청의 비율을 묻습니다. 평균·중앙값·표본 표준편차를 구하고, 기준보다 늦은 건수와 비율을 확인합니다.</p>
+<p class="hint"><strong>측정값(ms)</strong>　180, 190, 190, 200, 200, 210, 210, 220, 900</p>
+<p>작업 파일　<code>01_statistics/01_statistics.py</code>　<a href="03_advanced/01_statistics/README.md">상세 안내</a></p>
+<p>파일에서 아래 번호를 검색하세요. 각 TODO의 입력과 반환 조건을 읽고 BEGIN과 END 사이에 코드를 작성합니다. 저장 후 다음 명령을 실행하세요.</p>
+<div class="table"><table><thead><tr><th>구분</th><th>과제 번호</th><th>작성 목표</th></tr></thead><tbody><tr><td>필수</td><td>20261218-A-01-01</td><td>유효 건수 기준으로 통계량과 초과율 계산하기</td></tr><tr><td>필수</td><td>20261218-A-01-02</td><td>측정값과 기준을 독립적으로 변경하기</td></tr><tr><td>필수</td><td>20261218-A-01-03</td><td>이항분포로 단측 검정의 p값 계산하기</td></tr></tbody></table></div>
+<p>비교할 때는 원본에서 한 가지 조건만 바꿉니다. 첫 번째 비교는 900 ms를 230 ms로 고치고, 두 번째 비교는 원래의 900 ms를 유지한 채 기준만 210 ms로 바꿉니다. 정확히 210 ms인 요청은 초과 건수에서 제외하세요.</p>
+<p>결측값을 처리한 뒤 초과 확률이 5%라고 가정합니다. 서로 독립인 요청 9건 중 1건 이상, 2건 이상, 3건 이상이 기준을 초과할 확률을 각각 구합니다. 단측 이항검정 결과를 유의수준 5%와 비교하세요.</p>
+<h3>실행과 기록</h3>
+<p><code>03_advanced</code> 폴더에서 검사를 통과한 뒤 스크립트를 실행합니다.</p>
+<pre><code class="language-bash">python check.py 1 &amp;&amp; python 01_statistics/01_statistics.py</code></pre>
+<p><code>01_statistics/outputs/statistics.json</code>에서 원본(<code>baseline</code>), 측정값 변경(<code>changed_value</code>), 기준 변경(<code>changed_limit</code>) 결과를 비교합니다. <a href="03_advanced/reports/statistics_report.md">통계 보고서</a>에 유효 건수와 단위, 관측 결과, 추가로 필요한 로그를 기록하세요.</p><p>2교시로 넘어가기 전에 <a href="#setup">데이터 수집 환경</a>을 준비하세요.</p>
+<h2 id="lev2-2">2교시 · 원천 탐색과 수집 계획</h2>
+<p>강의 25~37쪽 · 실습 20분</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>번호</th>
+<th>난이도 폴더 기준 위치</th>
+<th>작성 목표</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>필수</td>
+<td>20261218-A-02-01</td>
+<td><code>02_data_exploration/02_data_source.py</code></td>
+<td>Iris 측정값을 표로 읽기</td>
+</tr>
+<tr>
+<td>필수</td>
+<td>20261218-A-02-02</td>
+<td><code>02_data_exploration/02_data_source.py</code></td>
+<td>GeoJSON에서 지리 객체 목록 반환하기</td>
+</tr>
+<tr>
+<td>필수</td>
+<td>20261218-A-02-03</td>
+<td><code>02_data_exploration/02_data_source.py</code></td>
+<td>이미지 크기와 중앙 픽셀 기록하기</td>
+</tr>
+<tr>
+<td>선택</td>
+<td>20261218-A-02-04</td>
+<td><code>02_data_exploration/inspect_extra.py</code></td>
+<td>Excel 시트 목록과 XML 루트 확인하기</td>
+</tr>
+<tr>
+<td>선택</td>
+<td>20261218-A-02-05</td>
+<td><code>02_data_exploration/inspect_extra.py</code></td>
+<td>원천별 크기와 해시를 카탈로그에 기록하기</td>
+</tr>
+</tbody>
+</table></div>
+<h3>필수 실행</h3>
+<p>위 필수 구간을 저장한 뒤 동작을 먼저 검사하세요.</p>
+<pre><code class="language-bash">python check.py 2
+</code></pre>
+<p>계획서와 출처 검토서를 연 뒤 수집 목적과 원천별 이용 조건을 기록합니다. Iris, 도시 지점 GeoJSON, 고양이 사진과 Dry Bean 통합 문서의 구조를 확인합니다.</p>
+<pre><code class="language-bash">python 02_data_exploration/02_data_source.py
+</code></pre>
+<p><code>02_data_exploration/outputs/inspect_*/inspection.json</code>에서 Iris 150행·5열, 지리 객체 58건, 사진 451×300과 3채널을 확인합니다. GeoJSON은 도시 좌표 예시입니다. 3교시 지진 관측 파일과 구별하세요. <code>reports/data_collection_plan.md</code>의 계획과 <code>common/config.py</code>의 설정이 일치해야 합니다. 공식 URL이 있는 추가 데이터 후보 1개를 조사하고 <code>reports/source_review.md</code>와 <code>reports/dataset_catalog.csv</code>에 기록하세요.</p>
+<h3>선택 실습과 제공 예제</h3>
+<pre><code class="language-bash">python check.py 2 --extra
+</code></pre>
+<p>기본 실행과 별도입니다. Excel·XML·신호를 확인하려는 경우에만 실행합니다.</p>
+<pre><code class="language-bash">python 02_data_exploration/inspect_extra.py
+</code></pre>
+<p><code>02_data_exploration/outputs/catalog_*/</code>의 extra_inspection.json과 catalog_evidence.csv를 비교합니다.</p>
+<h2 id="lev2-3">3교시 · 공개 API 요청과 응답 검증</h2><p><b>필수 실습은 키 없이 시작합니다.</b> 선택 서비스만 <a href="03_advanced/03_api_collection/README.md">발급 방법과 설정 절차</a>를 확인하세요. <code>03_advanced</code>에서 Git Bash를 열고 아래 첫 줄로 새 파일을 준비합니다. <code>.env</code>에 필요한 값만 입력하고 저장한 후 둘째 줄로 입력 상태를 확인하세요.</p><pre><code>python check_env.py --init
+python check_env.py</code></pre><p><code>.env</code>와 실제 키는 공유하거나 제출하지 마세요.</p>
+<p>강의 38~47쪽 · 실습 30분</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>번호</th>
+<th>난이도 폴더 기준 위치</th>
+<th>작성 목표</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>필수</td>
+<td>20261218-A-03-01</td>
+<td><code>common/utils/http_policy.py</code></td>
+<td>일시적인 응답만 재시도 대상으로 구분하기</td>
+</tr>
+<tr>
+<td>필수</td>
+<td>20261218-A-03-02</td>
+<td><code>03_api_collection/03_api_collection.py</code></td>
+<td>지진 요청을 공통 재시도 함수에 맡기기</td>
+</tr>
+<tr>
+<td>필수</td>
+<td>20261218-A-03-03</td>
+<td><code>03_api_collection/03_api_collection.py</code></td>
+<td>지진 이벤트 목록을 다음 반복문에 연결하기</td>
+</tr>
+<tr>
+<td>필수</td>
+<td>20261218-A-03-04</td>
+<td><code>03_api_collection/03_weather.py</code></td>
+<td>날씨 요청을 공통 재시도 함수에 맡기기</td>
+</tr>
+<tr>
+<td>필수</td>
+<td>20261218-A-03-05</td>
+<td><code>03_api_collection/03_weather.py</code></td>
+<td>같은 시각의 기온과 강수량 배열 준비하기</td>
+</tr>
+<tr>
+<td>선택</td>
+<td>20261218-A-03-06</td>
+<td><code>03_api_collection/03_geocoding.py</code></td>
+<td>도시 검색 결과를 네 열로 정리하기</td>
+</tr>
+<tr>
+<td>선택</td>
+<td>20261218-A-03-07</td>
+<td><code>03_api_collection/03_pagination.py</code></td>
+<td>페이지별 조회 조건을 독립적으로 만들기</td>
+</tr>
+<tr>
+<td>선택</td>
+<td>20261218-A-03-08</td>
+<td><code>03_api_collection/03_pagination.py</code></td>
+<td>페이지 경계에서 중복된 미리보기 행 제거하기</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>공통 폴더</strong>　20261218-A-03-01을 먼저 작성하세요. 날씨와 지진이 같은 재시도 함수를 사용합니다.</p>
+<h3>필수 실행</h3>
+<p>위 필수 구간을 저장한 뒤 동작을 먼저 검사하세요.</p>
+<pre><code class="language-bash">python check.py 3
+</code></pre>
+<p>먼저 위의 모의 검사를 마친 뒤 아래에서 <strong>한 가지 모드만</strong> 고릅니다. 5교시 reuse는 소스별로 가장 최근의 개별 실행을 읽습니다. 실제 수집 후 offline을 실행하면 최신 포인터가 미실행 기록을 가리킵니다. 기존 원천 파일은 보존됩니다.</p>
+<p><strong>live</strong>　출처·사용 조건과 조직의 접근 허용 범위를 확인한 경우에만 각각 한 번 실행하세요.</p>
+<pre><code class="language-bash">python 03_api_collection/03_weather.py --mode live
+python 03_api_collection/03_api_collection.py --mode live
+</code></pre>
+<p><strong>snapshot</strong>　강사가 제공한 실제 캡처와 해당 메타데이터가 있을 때만 실행하세요. 기본 ZIP에는 API 캡처가 없습니다.</p>
+<pre><code class="language-bash">python 03_api_collection/03_weather.py --mode snapshot
+python 03_api_collection/03_api_collection.py --mode snapshot
+</code></pre>
+<p><strong>offline</strong>　외부 접속과 실제 캡처를 모두 쓸 수 없을 때 미실행 기록을 남깁니다.</p>
+<pre><code class="language-bash">python 03_api_collection/03_weather.py --mode offline
+python 03_api_collection/03_api_collection.py --mode offline
+</code></pre>
+<p>서울 하루 예보는 24개 시간행이 목표입니다. 지진 조회는 2014년 1월 1~2일 UTC 구간에서 규모 4 이상, 최대 10건입니다. HTTP 204의 건수는 0, 실패와 미실행의 건수는 미확인입니다.</p>
+<p><code>data/raw/api/</code>의 개별 실행 폴더에서 collection_record.json을 확인하세요. HTTP 200 응답은 raw 아래 weather_raw.json 또는 api_raw.json으로 저장됩니다. <code>03_api_collection/outputs/individual/</code>에 최신 기록을 가리키는 파일이 생깁니다.</p>
+<p>개별 요청으로 정상 해석한 JSON은 미리보기 CSV도 생성합니다. 정상 응답을 확보했다면 <code>python 03_api_collection/preview_csv.py weather</code> 또는 <code>python 03_api_collection/preview_csv.py usgs</code>로 미리보기를 따로 만들 수 있습니다.</p>
+<h3>선택 실습과 제공 예제</h3>
+<pre><code class="language-bash">python check.py 3 --extra
+</code></pre>
+<p>아래 선택 명령은 해당 출처에 대한 이용 조건을 확인한 뒤에만 실행합니다.</p>
+<ul>
+<li><code>python 03_api_collection/03_geocoding.py --mode live</code> : 도시명으로 좌표 조회 (1회).</li>
+<li><code>python 03_api_collection/03_pagination.py --mode live</code> : 공개 조회에서 <code>SOCRATA_APP_TOKEN</code>은 선택입니다. NYC 311 최대 2페이지, 원천 페이지와 결합 CSV 분리. 외부 접근이 안 되면 <code>--mode offline</code>로 미실행 기록.</li>
+<li>SEC 기업 공시 · <code>SEC_CONTACT_EMAIL</code>에 수신 가능한 이메일을 적고 <code>python 03_api_collection/03_sec.py --mode live</code>를 실행합니다. 정정 공시의 중복 기간을 확인합니다.</li>
+<li>NAVER 지역 검색 · 앱의 <code>NAVER_CLIENT_ID</code>와 <code>NAVER_CLIENT_SECRET</code>을 함께 입력합니다. <code>python 03_api_collection/optional/03_naver_local.py</code>로 조회만 하며 결과를 저장하거나 학습에 쓰지 않습니다.</li>
+</ul>
+<h2 id="lev2-4">4교시 · HTML 원천과 링크 추출</h2>
+<p>강의 48~57쪽 · 실습 30분</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>번호</th>
+<th>난이도 폴더 기준 위치</th>
+<th>작성 목표</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>필수</td>
+<td>20261218-A-04-01</td>
+<td><code>04_web_collection/04_web_scraping.py</code></td>
+<td>본문에서 첫 번째 제목 요소 찾기</td>
+</tr>
+<tr>
+<td>필수</td>
+<td>20261218-A-04-02</td>
+<td><code>04_web_collection/04_web_scraping.py</code></td>
+<td>주소가 있는 링크를 문서 순서대로 추출하기</td>
+</tr>
+<tr>
+<td>필수</td>
+<td>20261218-A-04-03</td>
+<td><code>04_web_collection/04_web_scraping.py</code></td>
+<td>상대 링크와 문서 요약 필드 추가하기</td>
+</tr>
+<tr>
+<td>선택</td>
+<td>20261218-A-04-04</td>
+<td><code>04_web_collection/download_file.py</code></td>
+<td>파일 응답을 받아 ZIP 검사에 넘기기</td>
+</tr>
+<tr>
+<td>선택</td>
+<td>20261218-A-04-05</td>
+<td><code>04_web_collection/fetch_allowed_html.py</code></td>
+<td>웹 수집 후보의 주소를 정규화하기</td>
+</tr>
+</tbody>
+</table></div>
+<h3>필수 실행</h3>
+<p>위 필수 구간을 저장한 뒤 동작을 먼저 검사하세요.</p>
+<pre><code class="language-bash">python check.py 4
+</code></pre>
+<pre><code class="language-bash">python 04_web_collection/04_web_scraping.py
+</code></pre>
+<p>제공된 nginx 기본 HTML은 실제 배포 파일입니다. USGS 웹 응답은 아니며 로컬 HTML Parsing 실습에 사용합니다. <code>04_web_collection/outputs/web_*/raw/web_raw.html</code>과 <code>extracted.json</code>을 비교합니다. 브라우저로 접근이 허용된 경우 강사가 검토한 실제 USGS 페이지를 브라우저에서 HTML 파일로 저장한 후, 실제 저장 시각을 입력하여 등록합니다.</p>
+<pre><code class="language-bash">python 04_web_collection/register_html.py "C:/workspace/usgs_api_docs.html" --acquired-at "실제 ISO8601 시각(+09:00)" --approved
+python 04_web_collection/04_web_scraping.py --html usgs
+</code></pre>
+<p>등록 전에 reports/source_review.md의 승인/권리 조건을 작성합니다. 자동 방문은 허용 여부가 확인된 경우에만 합니다.</p>
+<p>제공 파일의 첫 제목은 Welcome to nginx!이고 링크는 2개입니다. 등록한 개인 파일은 <code>python 04_web_collection/04_web_scraping.py --html own --html-id 실제ID</code>로 처리합니다.</p>
+<h3>선택 실습과 제공 예제</h3>
+<pre><code class="language-bash">python check.py 4 --extra
+</code></pre>
+<p>파일 요청과 후보 주소 처리는 선택 과제입니다. 먼저 모의 검사로 확인하세요.</p>
+<p>이용 조건·접근 허용 범위와 조직 정책을 강사와 확인한 경우에만 다음 명령을 실행하세요. 파일 수집과 웹 방문 없이도 기본 실습을 끝낼 수 있습니다.</p>
+<ul>
+<li><code>python 04_web_collection/download_file.py --approved</code> : 출처 검토 후 UCI ZIP 원본 수집. 기존 제공 Iris CSV와 구분.</li>
+<li><code>python 04_web_collection/fetch_allowed_html.py --approved --pages 1</code> : 강사가 USGS 약관/robots/허용 URL을 직접 검토한 경우에만. 심화는 <code>--pages 2</code>까지. 서버 정책이 불명확하거나 제한되면 중단.</li>
+</ul>
+<p>이미 등록한 HTML은 <code>python 04_web_collection/04_web_scraping.py --html own --html-id 실제ID</code>로 확인합니다.</p>
+<h2 id="lev2-5">5교시 · 수집 통합과 결과 검증</h2>
+<p>강의 58~66쪽 · 실습 35분</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>번호</th>
+<th>난이도 폴더 기준 위치</th>
+<th>작성 목표</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>필수</td>
+<td>20261218-A-05-01</td>
+<td><code>05_collection_pipeline/collector.py</code></td>
+<td>소스별 요청과 해석 함수를 공통 수집기에 연결하기</td>
+</tr>
+<tr>
+<td>필수</td>
+<td>20261218-A-05-02</td>
+<td><code>05_collection_pipeline/run_collection.py</code></td>
+<td>날씨와 지진의 처리 기록을 차례로 누적하기</td>
+</tr>
+<tr>
+<td>필수</td>
+<td>20261218-A-05-03</td>
+<td><code>05_collection_pipeline/run_collection.py</code></td>
+<td>수집 기록을 실행별 Manifest로 저장하기</td>
+</tr>
+<tr>
+<td>필수</td>
+<td>20261218-A-05-04</td>
+<td><code>common/utils/validation.py</code></td>
+<td>원천 파일 내용과 기록된 SHA-256 비교하기</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>공통 폴더</strong>　20261218-A-05-01~20261218-A-05-03에 이어 20261218-A-05-04도 작성합니다. 실행 후 integrity_checks.json에서 소스별 무결성을 확인합니다.</p>
+<h3>필수 실행</h3>
+<p>5교시 검사는 재사용하는 3·4교시 필수 구간도 함께 점검합니다.</p>
+<pre><code class="language-bash">python check.py 5
+</code></pre>
+<pre><code class="language-bash">python 05_collection_pipeline/run_collection.py --mode reuse
+python 05_collection_pipeline/verify_outputs.py
+</code></pre>
+<p><code>reuse</code>는 앞서 실행한 개별 API 원천을 SHA-256 검증 후 재사용하므로 불필요한 재요청이 없습니다. <code>--mode live</code>는 새 요청, <code>--mode snapshot</code>은 강사가 실제로 확보한 Snapshot, <code>--mode offline</code>은 외부 요청 없이 HTML/Iris를 검사합니다. 승인된 USGS HTML은 <code>--html usgs</code>로 선택합니다.
+<code>05_collection_pipeline/outputs/collection_*/collection_manifest.json</code>, <code>run_summary.json</code>, <code>catalog_evidence.csv</code>에서 실제 상태와 경로를 확인합니다. 부분 성공은 partial로 남깁니다. <code>verify_outputs.py</code> PASS는 파일 구조/무결성 통과이지 외부 API 수집 성공을 의미하지 않습니다.</p>
+<p><code>python check.py 5</code>는 새 요청 경로도 모의로 검사합니다. 실제 reuse에서는 3교시 기록을 사용합니다. 앞 두 소스가 not_run이고 웹과 Iris만 success이면 전체 상태는 partial입니다. 실제 데이터와 실패 원인을 <code>reports/collection_report.md</code>와 카탈로그에 기록하세요. 마지막에 <code>python check.py</code>로 다섯 교시를 점검하세요.</p>
+<p>직접 확보한 원천과 HTML을 선택하려면 <code>python 05_collection_pipeline/run_collection.py --mode reuse --dataset-id 실제파일ID --html own --html-id 실제HTML_ID</code>를 사용합니다. ID는 등록한 값으로 바꾸세요.</p>
+<h2 id="docs2">제출 문서 5종</h2>
+<ol>
+<li><code>reports/statistics_report.md</code>에 응답 시간의 통계량과 조건별 차이, 해석의 한계를 기록합니다.</li>
+<li><code>reports/data_collection_plan.md</code>에서 수집 대상과 품질 기준을 정합니다.</li>
+<li><code>reports/source_review.md</code>에 이용 조건과 출처를 기록합니다.</li>
+<li><code>reports/dataset_catalog.csv</code>에 실제 경로·해시·상태를 갱신합니다.</li>
+<li><code>reports/collection_report.md</code>에 실행 ID, 실제 건수, 실패와 조치를 기록합니다.</li>
+</ol>
+<p>데이터 품질 계획서와 수집 설계서는 선택·후속 문서입니다.</p>
+<h2>검사 방법</h2>
+<p>명령은 난이도 폴더에서 실행합니다. <code>tests</code> 폴더에서 열었다면 먼저 <code>cd ..</code>로 이동합니다.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>명령</th>
+<th>범위</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>python check.py --list</code></td>
+<td>작성 위치와 미완성 번호를 확인합니다. 동작은 별도 검사합니다.</td>
+</tr>
+<tr>
+<td><code>python check.py 1</code></td><td>1교시 통계 과제 3개를 검사합니다. Python 표준 라이브러리만 사용합니다.</td></tr>
+<tr><td><code>python check.py 2</code></td>
+<td>2교시 필수 구간을 검사합니다. 교시 번호는 1부터 5까지입니다. 5교시는 3·4교시 필수도 함께 확인합니다.</td>
+</tr>
+<tr>
+<td><code>python check.py</code></td>
+<td>다섯 교시의 필수 구간과 회귀 테스트를 실행합니다.</td>
+</tr>
+<tr>
+<td><code>python check.py --all</code></td>
+<td>선택을 포함한 모든 구간과 테스트를 확인합니다.</td>
+</tr>
+<tr>
+<td><code>python -m unittest discover -s tests -v</code></td>
+<td>개별 테스트 이름을 표시합니다. 미작성 필수는 실패하고 미완성 선택 검사 일부는 보류합니다.</td>
+</tr>
+</tbody>
+</table></div>
+<p>검사에는 제공된 공통 데이터와 모의 응답을 사용합니다. 실제 외부 요청은 보내지 않습니다. 모의 응답을 수집 실적으로 보고하지 마세요. 오류가 나면 번호, 파일, 입력, 반환값 순서로 확인하세요.</p>
+<p><code>python check.py --extra</code>는 선택 실습만 검사합니다. <code>python check.py 2 --extra</code>처럼 교시 번호를 붙이면 해당 교시의 선택만 검사합니다.</p>
+<h2>선택 데이터 시각화</h2>
+<p>배포 예제는 <code>python 02_data_exploration/view_data.py signal</code>로 확인합니다. 마지막 인자를 <code>phantom</code>, <code>sc</code>, <code>video</code>, <code>excel</code>, <code>pdf</code>로 바꿔 각 파일을 확인하세요. 별도 설치 예제는 <code>diabetes</code>, <code>eeg</code>, <code>mri</code>, <code>dicom</code>으로 실행하며 결과를 제출하지 않습니다. 선택 패키지는 <code>python -m pip install -r ../requirements_optional.txt</code>로 설치합니다.</p>
+<h2>직접 확보 데이터 사용 (공통 데이터 대체 가능)</h2>
+<ol>
+<li>공식 출처·이용조건·수집 시각을 확인하여 <code>reports/source_review.md</code>와 수집 계획서에 기록합니다. 개인 식별 정보/비밀값은 포함하지 않습니다.</li>
+<li><code>python 02_data_exploration/register_data.py --help</code>로 등록 방법을 확인합니다. 실제 파일 경로, 고유 ID, 공식 URL, 이용조건, 실제 취득 시각(시간대 포함), <code>--approved</code>를 지정합니다. Windows의 공백이 있는 경로는 큰따옴표로 감쌉니다.
+등록 명령 형식(아래 대문자 값은 실제 정보로 바꿉니다):<pre><code class="language-bash">python 02_data_exploration/register_data.py "C:/workspace/MY_DATA.csv" --id my_csv --source-url "OFFICIAL_URL" --license "REVIEWED_TERMS" --acquired-at "ACTUAL_ISO8601_TIMESTAMP" --approved
+</code></pre>
+</li>
+<li>CSV는 기본 UTF-8(또는 BOM), 쉼표, 첫 행 헤더입니다. 필요하면 <code>--encoding cp949</code>, <code>--delimiter ";"</code>, <code>--no-header</code>를 지정합니다. JSON 배열이 중첩되면 <code>--records-key data.items</code>처럼 배열 경로를 지정합니다. 확장자와 형식이 다른 경우 <code>--format</code>을 명시합니다.</li>
+<li><code>python 02_data_exploration/02_data_source.py --own my_csv my_json my_image</code>처럼 <strong>실제로 등록한 ID</strong>를 지정합니다. 등록된 ID만 실행하면 강사 제공 파일을 읽지 않습니다. 한 개 ID만 선택해도 됩니다. 수강생은 먼저 핵심 TODO를 완성하고 직접 확보 데이터로 확장합니다.</li>
+<li>직접 저장한 HTML도 같은 등록 도구로 <code>--id my_html --format html</code>을 지정한 뒤 <code>python 04_web_collection/04_web_scraping.py --html own --html-id my_html</code> 실행. 자동 방문하지 않으며 공식 출처 URL을 기준으로 상대 링크를 해석합니다.</li>
+<li><code>python 05_collection_pipeline/run_collection.py --mode reuse --dataset-id my_csv --html own --html-id my_html</code>로 자신이 확보한 파일·HTML을 선택합니다. <code>--mode offline</code>이면 API는 미실행으로 기록됩니다. 실제 등록된 ID로 바꾸세요. API의 요청 조건은 <code>common/config.py</code>에서 변경하며 계획서와 일치시킵니다.</li>
+<li>원천은 <code>data/raw/own/&lt;ID&gt;/original.*</code>와 <code>source.json</code>에 보존합니다. 같은 ID 재등록은 금지됩니다. 카탈로그에는 출처·파일 위치·해시·형식·검증 상태를 기록합니다.</li>
+</ol>
+<p>CSV/JSON/이미지/XLSX/XML/HTML은 구조를 해석합니다. PDF·DICOM·신호·동영상·압축 파일은 이 등록 도구에서 원천/파일 정보만 검사(파일 단위 count)하며 자세한 디코딩·품질관리는 후속 수업 범위입니다. 기존 <code>view_data.py</code>는 배포본과 설치 패키지의 선택 예제를 구분합니다. <code>inspection_scope</code>, <code>count_unit</code>을 확인하고 파일 수와 행 수를 혼동하지 않습니다. 단일 JSON 객체는 records-key가 없으면 파일 1개로 기록됩니다. 공통 데이터셋은 읽기 전용 참조이며 원천이 실제로 없는 경우 등록된 파일로 대체합니다.</p>
+<a href="#start">시작 화면으로</a></article></main>
+<script>
+for (const pre of document.querySelectorAll("pre")) {
+  const code=pre.querySelector("code");
+  if (!code || !/^(?:python |cd )/.test(code.textContent.trim())) continue;
+  const b=document.createElement("button");
+  b.type="button";
+  b.className="copycmd";
+  b.textContent="명령 복사";
+  b.setAttribute("aria-live","polite");
+  b.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(code.textContent.trim());
+      b.textContent="복사 완료";
+    } catch {
+      const range=document.createRange();
+      range.selectNodeContents(code);
+      const selection=window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      b.textContent="Ctrl+C로 복사";
+    }
+    window.setTimeout(()=>{b.textContent="명령 복사"},2500);
+  });
+  pre.prepend(b);
+}
+</script>
+</body></html>

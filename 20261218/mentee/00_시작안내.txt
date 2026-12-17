@@ -1,0 +1,60 @@
+12월 18일 · 데이터 분석과 수집 실습 v5 · 수강생용
+
+준비
+새 폴더에 전체 압축을 풉니다. mentee와 semester_02_datasets는 같은 상위 폴더에 둡니다.
+VS Code에서 mentee 폴더를 열고 Python 3.10 이상 환경을 선택한 뒤 Git Bash를 엽니다.
+가상환경을 처음 만들 때는 이 폴더의 README.md를 참고하세요.
+
+1교시  데이터 분석과 통계  |  강의 6~24쪽
+아래는 Basic 기준입니다. Intermediate는 02_intermediate, Advanced는 03_advanced로 이동합니다.
+선택한 난이도에서 끝까지 실습합니다.
+
+    python --version
+    cd 01_basic
+    python check.py --list
+
+01_statistics/01_statistics.py를 엽니다. 과제 번호를 검색하고 TODO 주석을 읽습니다. BEGIN과 END 주석은 그대로 두고 그 사이의 raise NotImplementedError(...)를 같은 들여쓰기의 코드로 교체합니다. 미작성 문항이 있으면 검사에서 번호를 안내합니다.
+
+    python check.py 1
+    python 01_statistics/01_statistics.py
+
+01_statistics/outputs/statistics.json의 계산값을 확인하고 reports/statistics_report.md를 작성합니다.
+1교시는 실제 API 호출이나 R·SPSS 설치 없이 Python 표준 라이브러리로 진행합니다.
+
+2교시  데이터 탐색  |  강의 25~37쪽
+선택한 난이도 폴더에서 다음 명령을 실행합니다. 공통 데이터 15/15가 표시되는지 확인하세요.
+
+    python -m pip install -r ../requirements.txt
+    python ../../semester_02_datasets/tools/verify_datasets.py
+
+각 교시는 해당 문항을 완성한 뒤 검사하고 실습 파일을 실행합니다.
+
+    python check.py 2
+    python 02_data_exploration/02_data_source.py
+
+Dry Bean 원본과 inspection.json을 12/21까지 보관합니다.
+
+3교시  API 데이터 수집  |  강의 38~47쪽
+03_api_collection/README.md에서 권한과 이용 조건을 확인하고 한 가지 실행 모드를 고릅니다.
+필수 과제는 .env가 없어도 진행할 수 있습니다. 실제 스냅숏이나 외부 접속이 없으면 아래처럼 실행합니다.
+
+    python check.py 3
+    python 03_api_collection/03_weather.py --mode offline
+    python 03_api_collection/03_api_collection.py --mode offline
+
+4교시  웹·파일 수집  |  강의 48~57쪽
+
+    python check.py 4
+    python 04_web_collection/04_web_scraping.py
+
+5교시  수집 파이프라인  |  강의 58~66쪽
+
+    python check.py 5
+    python 05_collection_pipeline/run_collection.py --mode reuse
+    python 05_collection_pipeline/verify_outputs.py
+    python check.py
+
+offline 기록을 재사용하면 API는 not_run, HTML과 Iris가 성공하면 전체 상태는 partial입니다.
+선택 문항까지 구현한 경우 python check.py --all로 확인합니다.
+reports에 통계 분석 보고서, 수집 계획서, 출처 검토서, 데이터셋 카탈로그, 수집 결과보고서를 정리합니다.
+.env, 인증값, 개인 식별 정보와 설치 패키지의 선택 시연 자료는 제출하지 않습니다.

@@ -1,0 +1,62 @@
+{
+  "version": "iris-v1.0",
+  "format": "iris",
+  "required": [
+    "sepal_length_cm",
+    "sepal_width_cm",
+    "petal_length_cm",
+    "petal_width_cm",
+    "target"
+  ],
+  "numeric": [
+    "sepal_length_cm",
+    "sepal_width_cm",
+    "petal_length_cm",
+    "petal_width_cm",
+    "target"
+  ],
+  "numeric_positive": [
+    "sepal_length_cm",
+    "sepal_width_cm",
+    "petal_length_cm",
+    "petal_width_cm"
+  ],
+  "label": "target",
+  "allowed_target": [
+    0,
+    1,
+    2
+  ],
+  "lookup_field": "species",
+  "lookup": [
+    {
+      "key": 0,
+      "name": "setosa"
+    },
+    {
+      "key": 1,
+      "name": "versicolor"
+    },
+    {
+      "key": 2,
+      "name": "virginica"
+    }
+  ],
+  "analysis_column": "petal_length_cm",
+  "duplicate_policy": "review",
+  "invalid_policy": "quarantine",
+  "features": [
+    {
+      "name": "petal_area_proxy",
+      "left": "petal_length_cm",
+      "right": "petal_width_cm",
+      "op": "mul"
+    },
+    {
+      "name": "petal_ratio",
+      "left": "petal_length_cm",
+      "right": "petal_width_cm",
+      "op": "div"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{'heading': 'Welcome to nginx!', 'links': [{'text': 'nginx.org', 'href': 'http://nginx.org/', 'absolute_url': 'http://nginx.org/'}, {'text': 'nginx.com', 'href': 'http://nginx.com/', 'absolute_url': 'http://nginx.com/'}], 'title': 'Welcome to nginx!', 'paragraphs': ['If you see this page, the nginx web server is successfully installed and\nworking. Further configuration is required.', 'For online documentation and support please refer to nginx.org . Commercial support is available at nginx.com .', 'Thank you for using nginx.']}
+Iris 원천 150 행; 중복 후보 1
+Run ID: collection_96ybpm1l 상태: partial
+weather not_run None OfflineNoRequest
+usgs not_run None OfflineNoRequest
+web success 1 
+iris success 150 
+결과보고서: 05_collection_pipeline\outputs\collection_96ybpm1l\collection_manifest.json 를 근거로 reports/collection_report.md 작성

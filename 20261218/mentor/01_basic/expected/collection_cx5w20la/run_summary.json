@@ -1,0 +1,12 @@
+{
+  "run_id": "collection_cx5w20la",
+  "mode": "reuse",
+  "status": "partial",
+  "states": [
+    "not_run",
+    "not_run",
+    "success",
+    "success"
+  ],
+  "finished_at": "2026-12-16T08:07:08.503233+00:00"
+}

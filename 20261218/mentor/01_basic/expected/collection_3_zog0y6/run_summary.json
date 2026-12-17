@@ -1,0 +1,12 @@
+{
+  "run_id": "collection_3_zog0y6",
+  "mode": "offline",
+  "status": "partial",
+  "states": [
+    "not_run",
+    "not_run",
+    "success",
+    "success"
+  ],
+  "finished_at": "2026-12-16T08:07:08.906298+00:00"
+}

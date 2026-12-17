@@ -1,0 +1,3 @@
+weather: not_run count=None / data\raw\api\weather_105xc7q3
+오류: OfflineNoRequest
+Open-Meteo / CC BY 4.0 / 예보, 실측 관측값 아님

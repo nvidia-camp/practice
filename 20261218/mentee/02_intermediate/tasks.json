@@ -1,0 +1,142 @@
+[
+  {
+    "id": "20261218-I-01-01",
+    "hour": 1,
+    "extra": false,
+    "file": "01_statistics/01_statistics.py",
+    "title": "미측정과 실제 0 ms를 구분하기"
+  },
+  {
+    "id": "20261218-I-01-02",
+    "hour": 1,
+    "extra": false,
+    "file": "01_statistics/01_statistics.py",
+    "title": "유효 건수 기준으로 통계량과 초과율 계산하기"
+  },
+  {
+    "id": "20261218-I-01-03",
+    "hour": 1,
+    "extra": false,
+    "file": "01_statistics/01_statistics.py",
+    "title": "측정값과 기준을 독립적으로 변경하기"
+  },
+  {
+    "id": "20261218-I-02-01",
+    "hour": 2,
+    "extra": false,
+    "file": "02_data_exploration/02_data_source.py",
+    "title": "Iris 측정값을 표로 읽기"
+  },
+  {
+    "id": "20261218-I-02-02",
+    "hour": 2,
+    "extra": false,
+    "file": "02_data_exploration/02_data_source.py",
+    "title": "GeoJSON에서 지리 객체 목록 반환하기"
+  },
+  {
+    "id": "20261218-I-02-03",
+    "hour": 2,
+    "extra": false,
+    "file": "02_data_exploration/02_data_source.py",
+    "title": "이미지 크기와 중앙 픽셀 기록하기"
+  },
+  {
+    "id": "20261218-I-02-04",
+    "hour": 2,
+    "extra": true,
+    "file": "02_data_exploration/inspect_extra.py",
+    "title": "Excel 시트 목록과 XML 루트 확인하기"
+  },
+  {
+    "id": "20261218-I-02-05",
+    "hour": 2,
+    "extra": true,
+    "file": "02_data_exploration/inspect_extra.py",
+    "title": "원천별 크기와 해시를 카탈로그에 기록하기"
+  },
+  {
+    "id": "20261218-I-03-01",
+    "hour": 3,
+    "extra": false,
+    "file": "03_api_collection/03_api_collection.py",
+    "title": "지진 관측 요청 보내기"
+  },
+  {
+    "id": "20261218-I-03-02",
+    "hour": 3,
+    "extra": false,
+    "file": "03_api_collection/03_api_collection.py",
+    "title": "지진 이벤트 목록을 다음 반복문에 연결하기"
+  },
+  {
+    "id": "20261218-I-03-03",
+    "hour": 3,
+    "extra": false,
+    "file": "03_api_collection/03_weather.py",
+    "title": "서울 날씨 예보 요청 보내기"
+  },
+  {
+    "id": "20261218-I-03-04",
+    "hour": 3,
+    "extra": false,
+    "file": "03_api_collection/03_weather.py",
+    "title": "같은 시각의 기온과 강수량 배열 준비하기"
+  },
+  {
+    "id": "20261218-I-03-05",
+    "hour": 3,
+    "extra": true,
+    "file": "03_api_collection/03_geocoding.py",
+    "title": "도시 검색 결과를 네 열로 정리하기"
+  },
+  {
+    "id": "20261218-I-03-06",
+    "hour": 3,
+    "extra": true,
+    "file": "03_api_collection/03_pagination.py",
+    "title": "페이지별 조회 조건을 독립적으로 만들기"
+  },
+  {
+    "id": "20261218-I-03-07",
+    "hour": 3,
+    "extra": true,
+    "file": "03_api_collection/03_pagination.py",
+    "title": "페이지 경계에서 중복된 미리보기 행 제거하기"
+  },
+  {
+    "id": "20261218-I-04-01",
+    "hour": 4,
+    "extra": false,
+    "file": "04_web_collection/04_web_scraping.py",
+    "title": "본문에서 첫 번째 제목 요소 찾기"
+  },
+  {
+    "id": "20261218-I-04-02",
+    "hour": 4,
+    "extra": false,
+    "file": "04_web_collection/04_web_scraping.py",
+    "title": "주소가 있는 링크를 문서 순서대로 추출하기"
+  },
+  {
+    "id": "20261218-I-05-01",
+    "hour": 5,
+    "extra": false,
+    "file": "05_collection_pipeline/collector.py",
+    "title": "소스별 요청과 해석 함수를 공통 수집기에 연결하기"
+  },
+  {
+    "id": "20261218-I-05-02",
+    "hour": 5,
+    "extra": false,
+    "file": "05_collection_pipeline/run_collection.py",
+    "title": "날씨와 지진의 처리 기록을 차례로 누적하기"
+  },
+  {
+    "id": "20261218-I-05-03",
+    "hour": 5,
+    "extra": false,
+    "file": "05_collection_pipeline/run_collection.py",
+    "title": "수집 기록을 실행별 Manifest로 저장하기"
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "source": "data/raw/own/Dry_Bean_Dataset.xlsx",
+  "schema": "02_schema_quality/schema.drybean.json",
+  "source_url": "https://archive.ics.uci.edu/dataset/602/dry+bean+dataset",
+  "source_note": "Dry Bean · KOKLU & OZKAN (2020), UCI, DOI 10.24432/C50S4B · CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/"
+}

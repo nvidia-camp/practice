@@ -1,0 +1,53 @@
+# 5교시 · 결합과 그룹별 집계
+
+강의자료 40~48쪽　·　01_basic
+
+4교시 정제본에 라벨 이름을 붙이고 품종별 꽃잎 길이의 건수·평균·최솟값·최댓값을 집계합니다.
+
+## 1. 작성할 코드
+
+아래 파일의 TODO를 찾으세요. 같은 번호의 BEGIN과 END 사이에서 `raise NotImplementedError(...)` 한 줄을 직접 작성한 코드로 교체합니다. 앞뒤의 들여쓰기를 확인하세요.
+
+| 번호 | 파일 | 수행할 작업 |
+|---|---|---|
+| 20261221-B-05-01 | `merge_labels.py` | clean을 왼쪽, lookup을 오른쪽에 놓고 label 열로 왼쪽 결합하세요. 오른쪽 키가 중복되면 거부하는 다대일 검사를 켜고, 일치 여부를 담은 _merge 열까지 포함해 merged에 저장하세요. |
+| 20261221-B-05-02 | `aggregate.py` | df를 group으로 묶고 field의 행 수·평균·최솟값·최댓값을 구하세요. 그룹 열을 일반 열로 유지하고 count, mean, minimum, maximum 순서로 구성한 표를 summary에 담으세요. |
+
+## 2. 실행과 결과 확인
+
+`01_basic` 폴더에서 실행합니다. 첫 명령은 5교시까지 남은 미구현 위치와 문법 오류를 확인합니다.
+
+```bash
+python check_progress.py --through 5
+python 05_data_integration/aggregate.py
+```
+
+**선택 실습**　실제 18일 저장 날씨 응답이 있을 때 `python 05_data_integration/weather_to_table.py "data/raw/previous_collection/weather_raw.json"`. 실제 파일명과 경로로 바꿉니다. 미확보면 건너뜁니다.
+
+**기본 실습의 확인 기준**　결합 결과 150행 7열, 미매칭 0건입니다. class_summary.csv는 species, count, mean, minimum, maximum 순서로 품종 3행을 담습니다.
+
+해당 교시의 `outputs/`에서 다음 파일을 확인합니다.
+
+`merged.csv`, `merge_report.json`, `class_summary.csv`, `figures/class_summary.png`
+
+기본 실습에서 해당 교시까지의 Iris와 Dry Bean 결과를 점검합니다.
+
+```bash
+python check_submission.py --through 5
+```
+
+**생각해 볼 질문**　행 수가 같으면 결합은 정상인가요?
+
+**Dry Bean**　`sample_id`는 원본 순서로 생성합니다. Iris의 1번과 Dry Bean의 1번은 서로 다른 관측입니다. 두 표를 이 번호로 결합하지 마세요.
+
+## 3. 필수 문서 작성
+
+**Excel 직접 작성(결합 전/후)**　 `reports/data_mapping.xlsx`에서 원천→목적 필드, Key, N:1, 라벨 대응, 미매칭 정책, 검증 기준을 작성합니다. `reports/preprocessing_design.docx` Mapping 및 5~6교시 갱신 칸에 실제 행 수/미매칭 수와 `merge_report.json` 경로를 기록합니다. `figures/class_summary.png`를 검토 자료로 사용합니다. Lookup 없는 자율 데이터는 해당 없음과 이유를 적습니다.
+
+`reports/`에 준비된 양식을 사용하세요. 12월 18일 문서는 필요하면 `reports/previous_collection/`에 따로 보존합니다.
+
+## 4. 완료 기준
+
+- [ ] 해당 교시의 과제와 대표 명령 확인
+- [ ] 자동 생성 파일의 실제 수치와 그래프 대조
+- [ ] 문서에 판정 근거와 미확인 항목 기록

@@ -1,0 +1,6 @@
+weather not_run None - OfflineNoRequest
+usgs not_run None - OfflineNoRequest
+web success 1 raw/web_raw.html 
+iris success 150 raw/iris.csv 
+구조/무결성: PASS []
+실제 API 수집 여부와 문서 품질은 위 상태 및 계획서로 별도 판정합니다.

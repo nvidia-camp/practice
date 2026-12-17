@@ -1,0 +1,26 @@
+[
+  {
+    "source": "weather",
+    "status": "not_run",
+    "integrity_ok": true,
+    "detail": "no raw body"
+  },
+  {
+    "source": "usgs",
+    "status": "not_run",
+    "integrity_ok": true,
+    "detail": "no raw body"
+  },
+  {
+    "source": "web",
+    "status": "success",
+    "integrity_ok": true,
+    "detail": "hash matched"
+  },
+  {
+    "source": "iris",
+    "status": "success",
+    "integrity_ok": true,
+    "detail": "hash matched"
+  }
+]

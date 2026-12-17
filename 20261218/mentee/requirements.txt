@@ -1,0 +1,8 @@
+# 기존 Python 3.10+ 가상환경에서 필요한 것만 설치합니다.
+requests>=2.31,<3
+beautifulsoup4>=4.12,<5
+pandas>=2.1,<4
+Pillow>=10,<14
+numpy>=1.26,<3
+openpyxl>=3.1,<4
+python-dotenv>=1.0,<2

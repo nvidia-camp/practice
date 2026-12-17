@@ -1,0 +1,64 @@
+{
+  "version": "wine-review-v1.0",
+  "format": "csv",
+  "required": [
+    "alcohol",
+    "malic_acid",
+    "ash",
+    "alcalinity_of_ash",
+    "magnesium",
+    "total_phenols",
+    "flavanoids",
+    "nonflavanoid_phenols",
+    "proanthocyanins",
+    "color_intensity",
+    "hue",
+    "od280/od315_of_diluted_wines",
+    "proline",
+    "target"
+  ],
+  "numeric": [
+    "alcohol",
+    "malic_acid",
+    "ash",
+    "alcalinity_of_ash",
+    "magnesium",
+    "total_phenols",
+    "flavanoids",
+    "nonflavanoid_phenols",
+    "proanthocyanins",
+    "color_intensity",
+    "hue",
+    "od280/od315_of_diluted_wines",
+    "proline",
+    "target"
+  ],
+  "numeric_positive": [
+    "magnesium"
+  ],
+  "label": "target",
+  "allowed_target": [
+    0,
+    1,
+    2
+  ],
+  "lookup_field": "class_name",
+  "lookup": [
+    {
+      "key": 0,
+      "name": "class_0"
+    },
+    {
+      "key": 1,
+      "name": "class_1"
+    },
+    {
+      "key": 2,
+      "name": "class_2"
+    }
+  ],
+  "analysis_column": "magnesium",
+  "duplicate_policy": "review",
+  "invalid_policy": "quarantine",
+  "features": []
+}

@@ -1,0 +1,1 @@
+{'excel_sheets': ['Iris'], 'xml_root': 'opencv_storage', 'signal_shape': [800, 4], 'first_signal_sample': [0.0, 0.17686762, 0.33995917, 0.4765716], 'signal_unit': 'synthetic_arbitrary'}

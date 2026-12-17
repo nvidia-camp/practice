@@ -1,0 +1,18 @@
+{
+  "stage": 1,
+  "status": "completed",
+  "fingerprint": "859791001c489acb97176acd932d10c02bcd96a4804ca8770592b3d6e953edf4",
+  "started_at": "2026-12-11T02:44:47.551646+00:00",
+  "dependencies": {},
+  "errors": [],
+  "result": {
+    "inspected": 8,
+    "required": 4,
+    "failed_optional": 0
+  },
+  "outputs": {
+    "file_profile.json": "88896079501bd0c2cf51f88eb99801dd0743289918962b955c6c7c992a381048",
+    "source_inventory.csv": "54bfcdba8aab78fa2b5170fec55c974fdc8f631f9d10b38eec008969a0b009ee"
+  },
+  "finished_at": "2026-12-11T02:44:47.835952+00:00"
+}

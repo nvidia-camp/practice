@@ -1,0 +1,20 @@
+{
+  "check.py --list": "pass",
+  "-S check.py 1": 7,
+  "-S 01_statistics/01_statistics.py": "pass",
+  "check.py 2": 4,
+  "check.py 3": 4,
+  "check.py 4": 2,
+  "check.py 5": 9,
+  "check.py": 41,
+  "check.py --extra": 5,
+  "check.py --all": 50,
+  "02_data_exploration/02_data_source.py": "pass",
+  "02_data_exploration/inspect_extra.py": "pass",
+  "03_api_collection/03_weather.py --mode offline": "pass",
+  "03_api_collection/03_api_collection.py --mode offline": "pass",
+  "04_web_collection/04_web_scraping.py": "pass",
+  "05_collection_pipeline/run_collection.py --mode reuse": "pass",
+  "05_collection_pipeline/verify_outputs.py": "pass",
+  "05_collection_pipeline/run_collection.py --mode offline": "pass"
+}

@@ -1,0 +1,51 @@
+작성 구간 20개 확인 · 동작 검사 시작
+test_204 (test_contracts.Contracts.test_204) ... ok
+test_429 (test_contracts.Contracts.test_429) ... ok
+test_bad_schema_preserved (test_contracts.Contracts.test_bad_schema_preserved) ... ok
+test_empty_list (test_contracts.Contracts.test_empty_list) ... ok
+test_mismatched_lengths (test_contracts.Contracts.test_mismatched_lengths) ... ok
+test_not_json (test_contracts.Contracts.test_not_json) ... ok
+test_offline_no_fetch (test_contracts.Contracts.test_offline_no_fetch) ... ok
+test_pipeline_real_offline_and_rerun (test_contracts.Contracts.test_pipeline_real_offline_and_rerun) ... ok
+test_snapshot_check (test_contracts.Contracts.test_snapshot_check) ... ok
+test_timeout (test_contracts.Contracts.test_timeout) ... ok
+test_usgs_valid (test_contracts.Contracts.test_usgs_valid) ... ok
+test_weather_valid_bytes (test_contracts.Contracts.test_weather_valid_bytes) ... ok
+test_empty_geo (test_extra.Extra.test_empty_geo) ... ok
+test_geo (test_extra.Extra.test_geo) ... ok
+test_offset (test_extra.Extra.test_offset) ... ok
+test_soda_schema (test_extra.Extra.test_soda_schema) ... ok
+test_duplicate_and_tamper_rejected (test_own_data.OwnData.test_duplicate_and_tamper_rejected) ... ok
+test_own_pipeline_without_provided_data (test_own_data.OwnData.test_own_pipeline_without_provided_data) ... ok
+test_period2_reuse_pointer (test_own_data.OwnData.test_period2_reuse_pointer) ... ok
+test_registered_formats_without_dataset_root (test_own_data.OwnData.test_registered_formats_without_dataset_root) ... ok
+test_20261218_I_02_04_20261218_I_02_05_catalog (test_steps.Extra2.test_20261218_I_02_04_20261218_I_02_05_catalog) ... ok
+test_20261218_I_03_05_city (test_steps.Extra3.test_20261218_I_03_05_city) ... ok
+test_20261218_I_03_06_20261218_I_03_07_boundary (test_steps.Extra3.test_20261218_I_03_06_20261218_I_03_07_boundary) ... ok
+test_required_sections (test_steps.Required.test_required_sections)
+미작성 필수 번호가 있으면 전체 통과로 판정하지 않습니다. ... ok
+test_20261218_I_01_01_missing (01_statistics.test_statistics.Step1.test_20261218_I_01_01_missing) ... ok
+test_20261218_I_01_02_center (01_statistics.test_statistics.Step1.test_20261218_I_01_02_center) ... ok
+test_20261218_I_01_02_strict (01_statistics.test_statistics.Step1.test_20261218_I_01_02_strict) ... ok
+test_20261218_I_01_03_json (01_statistics.test_statistics.Step1.test_20261218_I_01_03_json) ... ok
+test_20261218_I_01_03_lecture (01_statistics.test_statistics.Step1.test_20261218_I_01_03_lecture) ... ok
+test_20261218_I_01_03_scenarios (01_statistics.test_statistics.Step1.test_20261218_I_01_03_scenarios) ... ok
+test_20261218_I_02_01_csv (test_steps.Step2.test_20261218_I_02_01_csv) ... ok
+test_20261218_I_02_02_features (test_steps.Step2.test_20261218_I_02_02_features) ... ok
+test_20261218_I_02_03_rgb (test_steps.Step2.test_20261218_I_02_03_rgb) ... ok
+test_dry_bean_original_and_counts (test_steps.Step2.test_dry_bean_original_and_counts)
+2교시 제공 코드도 원천 보존과 중복 계산을 함께 검사합니다. ... ok
+test_20261218_I_03_02_events (test_steps.Step3.test_20261218_I_03_02_events) ... ok
+test_20261218_I_03_03_20261218_I_03_01_request (test_steps.Step3.test_20261218_I_03_03_20261218_I_03_01_request) ... ok
+test_20261218_I_03_04_arrays (test_steps.Step3.test_20261218_I_03_04_arrays) ... ok
+test_20261218_I_04_01_20261218_I_04_02_html (test_steps.Step4.test_20261218_I_04_01_20261218_I_04_02_html) ... ok
+test_provided_html_details (test_steps.Step4.test_provided_html_details) ... ok
+test_20261218_I_05_01_new_collection (test_steps.Step5.test_20261218_I_05_01_new_collection) ... ok
+test_20261218_I_05_02_20261218_I_05_03_manifest (test_steps.Step5.test_20261218_I_05_02_20261218_I_05_03_manifest) ... ok
+
+----------------------------------------------------------------------
+Ran 41 tests in 1.298s
+
+OK
+동작 검사 통과 41건
+실제 수집 결과는 본인 실행 기록에서 따로 확인하세요.

@@ -1,0 +1,27 @@
+{
+  "stage": 2,
+  "status": "completed",
+  "fingerprint": "859791001c489acb97176acd932d10c02bcd96a4804ca8770592b3d6e953edf4",
+  "started_at": "2026-12-11T02:44:47.836223+00:00",
+  "dependencies": {
+    "1": "99460b9c80ba2c26599bf8892570fa443c5b99043e52ea70776aa5c728732c49"
+  },
+  "errors": [],
+  "result": {
+    "pdf_pages": 58,
+    "table_rows": 41,
+    "empty_pages": 0,
+    "table_rule": "Biber hash only",
+    "review": "reading order/meaning not approved"
+  },
+  "outputs": {
+    "extracted_tables.csv": "dc0dd42d2e4c5b4e77c9c5d48be0d64a618089d1f4cbfd158ff145ad4a44cc56",
+    "figures/page_lengths.png": "26745f004fd36bac63495925d3f2077df2f2afeac0bfe0e6349693a6ab820d21",
+    "figures/pdf_blocks.png": "79e699bd2dd2cae33cb0716825f034a61dba0ae47902801eef35f07497902e29",
+    "header_footer_candidates.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "pdf_pages.jsonl": "8345b991cc564038f560372bdee3079f6094f1769e9885447efefeecaf1fd8c1",
+    "reading_order.json": "eb60d2a7c8e2ebf78d39d00bdaa1351c0348c5f1c1c02a7bc200efa56d7fde4b",
+    "text_blocks.json": "ee7801774042041686279fa704494dd1a5b975cde5da8568a850459447482202"
+  },
+  "finished_at": "2026-12-11T02:44:48.718113+00:00"
+}

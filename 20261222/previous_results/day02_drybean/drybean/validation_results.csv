@@ -1,0 +1,13 @@
+﻿rule_id,metric,expected,actual,status
+COM-001,required_missing_rows,0,0,pass
+VAL-001,valid_numeric_rows,13611,13611,pass
+VAL-002,valid_label_rows,13611,13611,pass
+UNI-001,sample_id_unique,True,True,pass
+UNI-001,same_value_candidates,검토 대상,136,review_required
+CON-001,label_mapping,해당 없음,not_applicable,pass
+REC-001,row_reconciliation,13611,13611,pass
+REC-001,source_sha256_unchanged,True,True,pass
+REC-001,source_id_coverage,True,True,pass
+CON-001,cleaned_values_preserved,True,True,pass
+ACC-001,external_accuracy,독립 원천/측정 근거 확인,not_verified,not_checked
+ACC-001,source_version_timeliness,업무 기준으로 갱신 시점 확인,not_verified,not_checked
