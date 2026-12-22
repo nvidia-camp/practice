@@ -16,6 +16,12 @@ STRIP_TOLERANCE_PT = 2        # 띠로 잘린 이미지 조각을 합칠 때 허
 BACKGROUND_MIN_AREA_RATIO = 0.8  # 합친 이미지가 페이지 면적의 이 비율 이상이면 배경
 EDGE_BAND_MAX_HEIGHT_RATIO = 0.15  # 페이지 위·아래 끝에 붙은 전체 폭 띠는 이 높이 비율 이하면 장식
 
+# 텍스트 정리: 이 영역의 텍스트 블록은 본문이 아니다 (pt, 페이지 595×841 기준)
+HEADER_MAX_Y = 45      # 블록 아래 끝이 이 값 이하면 머리말
+FOOTER_MARGIN = 46     # 블록 위 끝이 페이지 아래에서 이 거리 안이면 바닥글(쪽 번호)
+SIDE_TAB_MARGIN = 40   # 블록이 좌우 끝에서 이 거리 안에만 있으면 옆면 색인 탭
+CONTINUATION_MAX_GAP_PT = 10  # 글머리표 항목 바로 아래 들여쓴 블록이 이 간격 안이면 같은 항목으로 이어 붙임
+
 # 그림 저장 해상도
 FIGURE_DPI = 200
 

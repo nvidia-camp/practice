@@ -40,6 +40,14 @@ VS Code에서는 **Python: Select Interpreter**로 `parsing/.venv/Scripts/python
 
 `data/input/`의 PDF를 모두 처리해 `data/output/<문서명>/`에 결과를 만들어요. 기준값은 `src/config.py`에서 바꿔요.
 
+| 결과 | 내용 |
+|---|---|
+| `clean.json` | **주 결과물.** 정리된 페이지별 텍스트 |
+| `vector.json` | 원문 텍스트 (정리 전, 비교용) |
+| `page_profile.json` | 페이지 판정, 이미지 분류 |
+| `hybrid/figures.json`, `hybrid/figures/` | 본문 그림과 캡션 |
+| `ocr.json` | OCR 대상 페이지 (아직 미실행) |
+
 ## 데이터
 
 - 원본 PDF는 `data/input/`에 둬요. Git에는 올리지 않아요(`.gitignore`).
