@@ -10,6 +10,7 @@ from src.diagnose import diagnose
 from src.clean import clean_text
 from src.extract import extract_text
 from src.figures import isolate_figures
+from src.sections import add_sections
 
 
 def write_json(path: Path, data) -> None:
@@ -29,6 +30,9 @@ def parse_pdf(path: Path) -> dict:
 
     # 2-1단계 텍스트 정리 · 원문과 별도 파일
     cleaned = clean_text(path, profile)
+
+    # 2-2단계 장·절 정보 · 목차에서 읽어 clean.json의 페이지마다 붙인다
+    cleaned = add_sections(path, cleaned, profile)
     write_json(out_dir / "clean.json", cleaned)
 
     # 3단계 OCR: 엔진 결정 전이라 대상만 기록

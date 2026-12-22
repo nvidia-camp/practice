@@ -22,6 +22,13 @@ FOOTER_MARGIN = 46     # 블록 위 끝이 페이지 아래에서 이 거리 안
 SIDE_TAB_MARGIN = 40   # 블록이 좌우 끝에서 이 거리 안에만 있으면 옆면 색인 탭
 CONTINUATION_MAX_GAP_PT = 10  # 글머리표 항목 바로 아래 들여쓴 블록이 이 간격 안이면 같은 항목으로 이어 붙임
 
+# 장·절 정보: 목차 페이지와 목차 읽기 기준 (이 PDF 전용)
+TOC_PAGES = [2, 3]           # 목차가 있는 PDF 쪽
+TOC_PAGE_NO_MIN_X = 500      # 이 x 이상에 있는 숫자 줄을 쪽 번호로 본다
+TOC_ROW_TOLERANCE_PT = 4     # 제목 줄과 쪽 번호 줄의 높이 차이 허용값
+TOC_SAME_ROW_PT = 2          # 이 높이 차이 안의 줄은 같은 행으로 보고 왼쪽부터 읽는다
+BOOKMARK_SECTION_LEVEL = 3   # 이 깊이 이상의 책갈피만 장·절 검증에 쓴다
+
 # 그림 저장 해상도
 FIGURE_DPI = 200
 
