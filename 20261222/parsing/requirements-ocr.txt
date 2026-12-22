@@ -1,0 +1,9 @@
+# 3단계 OCR용 · 엔진을 정한 뒤 설치합니다 (docs/parsing_plan.md 6절)
+# 설치: .venv/Scripts/python.exe -m pip install -r requirements-ocr.txt
+
+# 전처리 (Gray 변환, Otsu 이진화 · 오늘 실습 4교시와 같은 방식)
+numpy==2.3.5
+opencv-python==4.13.0.92
+
+# OCR 엔진 래퍼 · Tesseract 본체와 kor 언어 데이터는 별도 설치 필요
+pytesseract==0.3.13

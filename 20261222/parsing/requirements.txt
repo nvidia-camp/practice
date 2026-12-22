@@ -1,0 +1,5 @@
+# parsing/ 전용 환경 · Python 3.13 (64-bit, Windows)
+# 설치: .venv/Scripts/python.exe -m pip install -r requirements.txt
+
+# 1~2단계: 진단, 텍스트층 추출, 페이지 렌더링(PNG 저장 포함)
+PyMuPDF==1.26.7

@@ -1,0 +1,9 @@
+# 가상환경
+.venv/
+
+# 원본 PDF는 public 저장소에 올리지 않음 (출처에서 다시 받기)
+data/input/*.pdf
+
+# 파싱 결과는 스크립트로 다시 만들 수 있음
+data/output/*
+!data/output/.gitkeep
