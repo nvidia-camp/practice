@@ -43,11 +43,6 @@ python 03_excel_html_parsing/parse_documents.py
 
 
 
-## 강사 설명과 시연
-
-첫 행을 두 번 꺼내면 어떤 표본이 사라지는지 물어보세요. 병합 양식은 구조 조사용입니다. data_only는 저장된 계산값을 읽으며 수식을 다시 계산하지 않습니다.
-
-실행 예시 경로는 `../08_preprocessing_pipeline/expected/preprocess_37r6jwah/stages/03_excel_html_parsing/`입니다. 현재 수업에서는 직접 생성한 outputs를 사용합니다.
 
 ## 추가 비교 실습
 

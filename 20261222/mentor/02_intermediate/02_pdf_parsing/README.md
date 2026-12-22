@@ -42,11 +42,7 @@ python 02_pdf_parsing/parse_pdf.py
 
 `python 02_pdf_parsing/reading_order_demo.py`로 두 열을 가진 가상 자료의 순서를 별도로 비교할 수 있습니다.
 
-## 강사 설명과 시연
 
-학생에게 표의 같은 행을 PDF와 CSV에서 직접 찾아보게 하세요. 41행이 맞아도 좌우 열이 뒤섞일 수 있습니다. 자르기 범위는 원본 좌표이고 렌더링 배율은 표시용입니다.
-
-실행 예시 경로는 `../08_preprocessing_pipeline/expected/preprocess_37r6jwah/stages/02_pdf_parsing/`입니다. 현재 수업에서는 직접 생성한 outputs를 사용합니다.
 
 ## 추가 비교 실습
 

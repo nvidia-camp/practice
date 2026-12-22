@@ -40,11 +40,6 @@ B8~D8의 공백이나 [작성]은 중단 사유입니다. 7행 제목과 A8을 �
 
 선택 시연은 `python 06_dataset_labeling/inspect_media.py --kind all`입니다. 합성 신호·팬텀·DICOM·MP4의 형식만 확인합니다. DICOM과 동영상은 선택 패키지 및 디코더 상태에 따라 결과가 다릅니다.
 
-## 강사 설명과 시연
-
-검수표 복사본에서 먼저 근거를 비우고 다음에는 2 / Dog로 바꿔 보세요. 입력 누락과 분류 불일치를 구분합니다. 기계가 읽은 후보 수는 사람의 검토나 학습 승인을 증명하지 않습니다.
-
-실행 예시 경로는 `../08_preprocessing_pipeline/expected/preprocess_f_f0d95l/stages/06_dataset_labeling/`입니다. 현재 수업에서는 직접 생성한 outputs를 사용합니다.
 
 ## 동물 사진 검수
 

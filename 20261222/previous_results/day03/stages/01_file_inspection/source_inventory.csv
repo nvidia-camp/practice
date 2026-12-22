@@ -1,9 +1,0 @@
-﻿id,file,kind,bytes,sha256,source_url,usage_review,required,status,error
-pdf,biber.pdf,pdf,273882,c2c7761b8337424babbbdee777be8dd190ba110b2ccbe2b70f4cc5ac3d1d4b34,https://ctan.org/pkg/biber,original_distribution,True,review_required,
-html,nginx_index.html,html,615,fb47468a2cd3953c7131431991afcc6a2703f14640520102eea0a685a7e8d6de,https://nginx.org/en/download.html,original_distribution,True,review_required,
-excel,iris_measurements.xlsx,excel,6982,ac1ac32fe3069369f15fd19dde68d03e1465e5932666de29395b263c12154568,https://archive.ics.uci.edu/dataset/53/iris,derived,True,review_required,
-image,chelsea.png,image,240512,596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb,https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.chelsea,original_distribution,True,review_required,
-eeg,eeg.dat,eeg,25600,28656316df0004acfba7a5d98ab35f7314933a918636ec80f09604ad128b4417,https://matplotlib.org/stable/gallery/specialty_plots/mri_with_eeg.html,provided_review,False,review_required,
-mri,s1045.ima.gz,mri,33229,32b424d64f62b7e71cb24d29fd53938ad5664d608055a67ab2b2af4369f8b89e,https://matplotlib.org/stable/gallery/specialty_plots/mri_with_eeg.html,provided_review,False,review_required,
-dicom,mri_teaching_sc.dcm,dicom,132054,77aee14391687b7127727f7d93ac5090a330b0e5def529b0ccdc5c2ca28a76a9,https://matplotlib.org/stable/gallery/specialty_plots/mri_with_eeg.html,derived_review,False,review_required,
-video,world.mp4,video,1570024,71944d7430c461f0cd6e7fd10cee7eb72786352a3678fc7bc0ae3d410f72aece,https://github.com/gradio-app/gradio,provided_review,False,review_required,

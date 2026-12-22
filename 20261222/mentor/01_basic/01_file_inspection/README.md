@@ -38,10 +38,3 @@ python 01_file_inspection/inspect_files.py
 
 공통 원천 해시가 다르면 원본을 복구하고 환경 점검부터 다시 진행하세요. 15개는 카탈로그 검증 대상 수이고 8개는 오늘 조사하는 원천 수입니다.
 
-
-
-## 강사 설명과 시연
-
-파일명이 같은 두 파일의 크기가 같으면 내용도 같을까요? 이름·바이트 수·해시를 같은 행에서 비교한 뒤, 해시가 같아도 이용 조건은 별도임을 짚어 주세요. 읽기 전용 Excel은 범위 정보가 없을 때만 셀을 순회해 크기를 계산합니다.
-
-실행 예시 경로는 `../08_preprocessing_pipeline/expected/preprocess_f_f0d95l/stages/01_file_inspection/`입니다. 현재 수업에서는 직접 생성한 outputs를 사용합니다.

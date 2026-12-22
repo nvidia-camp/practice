@@ -41,8 +41,3 @@ python 08_preprocessing_pipeline/verify_outputs.py
 
 공통 데이터로 `python tests/test_pipeline.py`를 실행하고 44개 검사 결과를 확인합니다. 문서 작성이 끝나면 `python check_submission.py`로 제출 형식을 점검합니다. 테스트가 임시 폴더에 만든 결과는 인계하지 않습니다.
 
-## 강사 설명과 시연
-
-7교시 결과의 검토 상태와 오류 목록을 따로 보여 주세요. 단계 증빙의 해시와 최종 파일의 해시는 별도로 확인합니다. 자료를 검토 후보로 내보냈더라도 학습·운영 사용은 승인되지 않았습니다.
-
-실행 예시 경로는 `../08_preprocessing_pipeline/expected/preprocess_f_f0d95l/`입니다. 현재 수업에서는 직접 생성한 outputs를 사용합니다.

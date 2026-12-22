@@ -44,9 +44,3 @@ python 07_metadata_chunking/create_chunks.py
 여백을 삭제한 문자열을 저장하면 위치가 맞지 않습니다. 크기 350, 중첩 50일 때 충분히 긴 원문의 시작은 0, 300, 600입니다. 중첩은 0 이상이고 크기보다 작아야 합니다.
 
 
-
-## 강사 설명과 시연
-
-같은 문자를 여러 번 포함해도 누락을 막을 수 있을까요? 전체 길이 합 대신 실제 원문 위치에 표시해 비공백 문자가 모두 포함됐는지 확인합니다. 글자 수를 토큰 수로 설명하지 마세요.
-
-실행 예시 경로는 `../08_preprocessing_pipeline/expected/preprocess_wg6661sp/stages/07_metadata_chunking/`입니다. 현재 수업에서는 직접 생성한 outputs를 사용합니다.

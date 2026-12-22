@@ -41,9 +41,3 @@ python 05_image_preprocessing/preprocess_image.py
 지원하지 않는 방식 오류가 나면 resize와 crop이 배열을 즉시 반환하는지 확인하세요. 색이 바뀌면 입력·저장 시 채널 순서를, 크기가 바뀌면 너비와 높이의 순서를 확인하세요.
 
 
-
-## 강사 설명과 시연
-
-세 방식 모두 결과 모양은 같습니다. 무엇이 잘렸고 무엇이 찌그러졌는지 물어보세요. PNG는 HWC uint8이고 모델 입력 미리보기는 CHW float32입니다. 파일을 정규화한 배열로 덮어쓰지 않습니다.
-
-실행 예시 경로는 `../08_preprocessing_pipeline/expected/preprocess_37r6jwah/stages/05_image_preprocessing/`입니다. 현재 수업에서는 직접 생성한 outputs를 사용합니다.

@@ -42,11 +42,6 @@ python 04_ocr_processing/preprocess_ocr.py
 
 
 
-## 강사 설명과 시연
-
-한 영역에서 오차가 0이어도 전체 PDF의 정확도를 의미하지 않습니다. 글자 하나를 바꿨을 때 문자 오류율과 단어 오류율의 분모를 각각 물어보세요. 엔진이 없는 환경에서는 모의 입력으로 인식 함수만 시험합니다.
-
-실행 예시 경로는 `../08_preprocessing_pipeline/expected/preprocess_wg6661sp/stages/04_ocr_processing/`입니다. 현재 수업에서는 직접 생성한 outputs를 사용합니다.
 
 ## 추가 비교 실습
 

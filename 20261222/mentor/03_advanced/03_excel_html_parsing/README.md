@@ -43,13 +43,6 @@ python 03_excel_html_parsing/parse_documents.py
 헤더 오류는 시트명, 제목 행 번호, 열 이름과 순서부터 확인하세요. 빈 제목은 허용되지만 빈 본문은 7교시 품질 검사에서 거부됩니다.
 
 
-
-## 강사 설명과 시연
-
-첫 행을 두 번 꺼내면 어떤 표본이 사라지는지 물어보세요. 병합 양식은 구조 조사용입니다. data_only는 저장된 계산값을 읽으며 수식을 다시 계산하지 않습니다.
-
-실행 예시 경로는 `../08_preprocessing_pipeline/expected/preprocess_wg6661sp/stages/03_excel_html_parsing/`입니다. 현재 수업에서는 직접 생성한 outputs를 사용합니다.
-
 ## 추가 비교 실습
 
 난이도 폴더에서 아래 명령을 실행합니다.
