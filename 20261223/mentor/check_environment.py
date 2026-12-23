@@ -4,8 +4,9 @@ import sys, argparse, hashlib, json, os, importlib.metadata as md
 ROOT=Path(__file__).resolve().parent.parent
 
 from dotenv import dotenv_values
+# psycopg는 PGPASSWORD를 읽습니다. 빈 값은 건너뛰므로 기존 pgpass.conf도 사용할 수 있습니다.
 for name,value in dotenv_values(Path.cwd()/'.env',encoding='utf-8-sig',interpolate=False).items():
-    if name in {'PGHOST','PGPORT','PGDATABASE','PGUSER','PGPASSFILE','E5_REVISION','HF_HOME','HF_HUB_CACHE'} and value:
+    if name in {'PGHOST','PGPORT','PGDATABASE','PGUSER','PGPASSWORD','PGPASSFILE','E5_REVISION','HF_HOME','HF_HUB_CACHE'} and value:
         os.environ.setdefault(name,value)
 
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
