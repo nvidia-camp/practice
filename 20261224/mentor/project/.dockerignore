@@ -1,0 +1,17 @@
+**
+!requirements.txt
+!deployment_support.py
+!serve.py
+!origin.json
+!app/
+!app/**
+!bootstrap/
+!bootstrap/**
+!scripts/
+!scripts/**
+**/__pycache__
+**/*.pyc
+**/.env*
+**/*.key
+**/*.pem
+**/*.dump

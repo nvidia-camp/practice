@@ -1,0 +1,12 @@
+services:
+  agent:
+    image: day05-agent:cpu
+    build:
+      args:
+        TORCH_INDEX: https://download.pytorch.org/whl/cpu
+    environment:
+      DEVICE: cpu
+  setup:
+    image: day05-agent:cpu
+    environment:
+      DEVICE: cpu

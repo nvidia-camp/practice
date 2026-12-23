@@ -1,0 +1,9 @@
+{
+  "02_workdir": "/workspace",
+  "03_local_device": "cuda:0",
+  "03_db_host": "db",
+  "04_container_port": "8000",
+  "06_cloud_device": "cpu",
+  "07_db_action": "restore",
+  "08_api": "/api/v1/agent/ask"
+}

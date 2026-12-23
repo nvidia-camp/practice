@@ -1,0 +1,69 @@
+# PostgreSQL 18 + pgvector / CPU 기본, GPU overlay 별도
+name: day05-report-agent
+services:
+  db:
+    image: pgvector/pgvector:pg18
+    environment:
+      POSTGRES_DB: report_agent_lab
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run lab.py init first (Windows - python lab.py init gpu s07 / EC2 - python3 lab.py init cpu s07, replace s07 with your ID)}
+    volumes:
+      # PostgreSQL 18의 데이터 디렉터리 변경을 반영한 상위 경로
+      - db_data:/var/lib/postgresql
+      - ./sql:/sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d report_agent_lab"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    # ports를 지정하지 않는다. db:5432는 내부 Network에서만 사용.
+  agent:
+    image: day05-agent:cpu
+    build:
+      context: .
+      args:
+        TORCH_INDEX: https://download.pytorch.org/whl/cpu
+    environment:
+      DEVICE: cpu
+      DATABASE_URL: postgresql+psycopg://agent_reader:${READER_PASSWORD:?run lab.py init first (Windows - python lab.py init gpu s07 / EC2 - python3 lab.py init cpu s07, replace s07 with your ID)}@${DB_HOST:?set DB_HOST}:5432/report_agent_lab
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      APP_ID: ${APP_ID:?missing hash}
+      LAB_TOKEN: ${LAB_TOKEN:?run lab.py init first (Windows - python lab.py init gpu s07 / EC2 - python3 lab.py init cpu s07, replace s07 with your ID)}
+      LAB_ALLOW_PAID: ${LAB_ALLOW_PAID:-false}
+      LAB_MAX_PAID_REQUESTS: ${LAB_MAX_PAID_REQUESTS:-1}
+      MAX_MODEL_CALLS: ${MAX_MODEL_CALLS:-14}
+      SERVICE_ID: ${SERVICE_ID:-mentee-00}
+      MODEL_CONTRACT: /app/runtime/model_contract.json
+      HF_HUB_OFFLINE: "1"
+      LANGSMITH_TRACING: "false"
+      LANGCHAIN_TRACING_V2: "false"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - model_cache:/home/lab/.cache/huggingface
+      - ./runtime:/app/runtime:ro
+    ports:
+      - "${HOST_PORT:-18080}:${APP_PORT:-8000}"
+    # 재시작은 명시적으로 수행. 요청 예산을 재시작으로 우회하지 않는다.
+  setup:
+    profiles: ["setup"]
+    image: day05-agent:cpu
+    # one-shot 초기화. 외부 포트 없음, LLM API key 없음.
+    environment:
+      DEVICE: cpu
+      DATABASE_URL: postgresql+psycopg://postgres:${POSTGRES_PASSWORD:?run lab.py init first (Windows - python lab.py init gpu s07 / EC2 - python3 lab.py init cpu s07, replace s07 with your ID)}@${DB_HOST:?set DB_HOST}:5432/report_agent_lab
+      READER_PASSWORD: ${READER_PASSWORD:?run lab.py init first (Windows - python lab.py init gpu s07 / EC2 - python3 lab.py init cpu s07, replace s07 with your ID)}
+      MODEL_CONTRACT: /app/runtime/model_contract.json
+    volumes:
+      - model_cache:/home/lab/.cache/huggingface
+      - ./runtime:/app/runtime
+    depends_on:
+      db:
+        condition: service_healthy
+    entrypoint: ["python"]
+    command: ["scripts/check_environment.py"]
+volumes:
+  db_data:
+  model_cache:

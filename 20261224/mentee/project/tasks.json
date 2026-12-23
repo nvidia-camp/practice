@@ -1,0 +1,9 @@
+{
+  "02_workdir": "TODO1",
+  "03_local_device": "TODO2",
+  "03_db_host": "TODO3",
+  "04_container_port": "TODO4",
+  "06_cloud_device": "TODO5",
+  "07_db_action": "TODO6",
+  "08_api": "TODO7"
+}

@@ -1,0 +1,1088 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Day 05 · 멘티용 · Mentee 실습 안내서</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:84px}body{margin:0;background:#f2f5f8;color:#172e48;font:16.5px/1.82 "Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}button,input,select{font:inherit;cursor:pointer}button{font-weight:700;border:0;background:none;color:inherit}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ed974f;outline-offset:2px}aside{position:fixed;inset:0 auto 0 0;width:282px;background:#112946;padding:27px 16px;overflow:auto;color:#fff}.brand{padding:0 10px 14px}.brand strong{color:#fff;display:block;font-size:22px;letter-spacing:-1px}.brand small{display:block;color:#7be3d3;letter-spacing:1.5px;font:bold 12px/2 Consolas,monospace}.brand p{margin:6px 0 9px;color:#c9d9ea;font-size:13px}progress{height:6px;width:100%;accent-color:#4cdec7;display:block}#nav button{color:#dbe6f4;display:flex;text-align:left;gap:11px;width:100%;padding:9px 10px;align-items:center;line-height:1.5;border-radius:7px;font-size:14px}#nav span{color:#8fd5cd;font:14px Consolas,monospace}#nav button:hover{background:#284566}#nav button[aria-current=true]{background:#d7fcf4;color:#103a40}#nav button[aria-current=true] span{color:#0a665e}.group{color:#a1b9d1;font-size:12px;letter-spacing:.8px;padding:16px 12px 5px;font-weight:700}main{margin-left:282px}.bar{background:white;position:sticky;top:0;z-index:2;border-bottom:1px solid #dae2ea}header,footer{max-width:1040px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 28px;font-size:14px}header span{font-weight:bold;color:#0b6665}header input{border:1px solid #abbfd0;width:min(42vw,270px);border-radius:6px;padding:5px 10px;cursor:text;background:#f8fafc}header button{font-size:13px}header select{display:none}.inner{max-width:1040px;margin:auto;padding:26px 28px 50px}article{background:white;border:1px solid #dfe7ee;border-radius:12px;padding:36px 44px;box-shadow:0 6px 20px #15294006}article[hidden]{display:none}.kicker{font-size:13px;letter-spacing:.5px;color:#006c66;font-weight:bold}h1,h2{letter-spacing:-.8px;line-height:1.45;text-wrap:balance}h1{margin:8px 0 12px;font-size:clamp(26px,3vw,36px)}h1+p{margin-top:0;font-size:18px;color:#425d75}h2{border-top:1px solid #d6e1ec;margin:32px 0 12px;padding-top:27px;font-size:22px;color:#123658}p{margin:13px 0}li{margin-bottom:7px}ol,ul{padding-left:25px}li::marker{color:#006c67;font-weight:bold}strong{color:#103e63}blockquote,.teacher{margin:20px 0;padding:12px 20px;border-left:4px solid #d57d18;background:#fff5e5;color:#53380d}.teacher{background:#e8f3fd;color:#153852;border-color:#3979b8}blockquote p,.teacher p{margin:5px 0}a{color:#056966}code{font: .94em Consolas,"Malgun Gothic",monospace;word-break:break-word;background:#edf2f8;color:#104269;padding:1px 4px;border-radius:4px}figure{margin:17px 0;background:#10263f;color:#eff8ff;border-radius:9px;overflow:hidden}figcaption{display:flex;justify-content:space-between;align-items:center;background:#1a3959;padding:8px 15px;font-size:13px;font-weight:bold;color:#d9ecff;gap:5px}figcaption button{background:#f1fafb;color:#143852;border-radius:5px;font-size:13px;padding:3px 10px;white-space:nowrap}figure.container figcaption{background:#085b55}figure.ec2 figcaption{background:#704116}figure.output{background:#edf6f5;border:1px solid #cadfde}figure.output figcaption{background:#dceae9;color:#1e554e}figure.output code{color:#183e47}pre{padding:13px 16px;margin:0;white-space:pre-wrap;tab-size:4;line-height:1.65}pre code{font-size:15px;line-height:1.65;background:transparent;color:inherit;padding:0;word-break:break-all}table{width:100%;border-collapse:collapse;font-size:15px}td,th{border:1px solid #d8e3ed;padding:9px 12px;text-align:left}th{background:#e8eff7}tr:nth-child(even){background:#f7fafc}li.tick{list-style:none;padding:8px 13px;margin-left:-25px;border-radius:6px;background:#edf8f5;color:#104946}.tick input{width:17px;height:17px;accent-color:#007766;vertical-align:middle;margin-right:10px}label{cursor:pointer}footer{padding:22px 2px}footer button{padding:9px 16px;background:#123757;color:white;border-radius:6px}button:disabled{opacity:.4;cursor:default}#results{position:absolute;background:white;right:4%;top:100%;max-height:60vh;overflow:auto;width:min(500px,94%);box-shadow:0 10px 30px #08203933}#results button{display:block;text-align:left;font-size:14px;padding:12px;width:100%;border-bottom:1px solid #e0e8ef}#results button:hover{background:#eaf5f5}#results small{display:block;font-weight:400;color:#405775}#results:empty{display:none}#note{text-align:center;color:#516778;font-size:12px}summary{cursor:pointer;font-weight:bold;color:#145078}.meter{font-size:12px;font-weight:500;color:#bbd8eb;margin-top:6px}
+@media(max-width:960px){aside{display:none}main{margin:0}header select{display:block;min-width:0;width:48%;border:1px solid #c9d6e1;border-radius:5px;padding:5px}header span{display:none}header{padding:10px 12px}header input{flex:1;min-width:0}header button{white-space:nowrap}.inner{padding:13px}article{padding:20px 18px}td,th{padding:6px;font-size:14px}body{font-size:16px}h2{font-size:20px}pre code{font-size:14px}#pager{display:none}}
+@media print{aside,.bar,footer,figcaption button,#note{display:none}main{margin:0}body{background:white;font-size:10pt}.inner,article{padding:0;border:0;box-shadow:none}article[hidden]{display:block}article{break-after:page}h2{break-after:avoid}figure,tr{break-inside:avoid}figure,figcaption,pre code,figure.ec2 figcaption,figure.container figcaption{color:black;background:#f1f4f7}pre code{font-size:9pt}}
+figure.gitbash figcaption{background:#234976;color:#fff}figure.gitbash pre code{white-space:pre;overflow-wrap:normal}figure.gitbash pre{overflow:auto}figure.gitbash figcaption button{flex-shrink:0}</style></head>
+<body><aside><div class="brand"><small>DAY 05　/　INFRASTRUCTURE</small><strong>나의 Agent 배포 실습</strong><p>2026.12.24　·　멘티용 · Mentee</p><progress id="progress" value="0" max="1"></progress><div class="meter" id="meter"></div></div><nav id="nav"></nav></aside><main>
+<div class="bar"><header><span>Local GPU　→　AWS CPU</span><select aria-label="교시 이동" id="jump"></select><input id="search" type="search" placeholder="용어·명령어 검색" aria-label="모든 교시 검색"><button onclick="window.print()">전체 인쇄</button></header><div id="results"></div></div>
+<div class="inner"><article hidden><div class="kicker">준비　 /　 00　 준비와 개인 소스 가져오기</div><h1>두 번 배포할 내 프로젝트 준비하기</h1>
+<p>11월 27일에 완성한 기술보고서 Agent를 오전에는 노트북 GPU, 오후에는 EC2 CPU에서 서비스합니다. 같은 질문을 두 서버에 보내고 어떤 보고서를 근거로 답했는지 비교합니다.</p>
+<blockquote>
+<p>지금 사용할 파일은 <code>project</code> 안의 <code>lab.py</code>입니다. 원래 프로젝트에서 명령을 실행하면 안 됩니다. 이 실습은 Windows에 설치된 PostgreSQL의 자료를 사용하거나 수정하지 않습니다.</p>
+</blockquote>
+<h2>01　내 폴더와 수업 번호 정하기</h2>
+<ol>
+<li>파일 탐색기에서 ZIP을 우클릭하고 <strong>모두 압축 풀기</strong>를 누릅니다. <code>C:\workspace\day05</code> 안에 <code>mentee</code> 폴더가 오도록 합니다. 폴더 이름이 한 번 더 들어갔다면 <code>lab.py</code>가 있는 폴더를 기준으로 아래 경로를 맞춥니다.</li>
+<li>VS Code의 <strong>파일 → 폴더 열기</strong>에서 <code>C:\workspace\day05\mentee\project</code>를 엽니다. 탐색기에서 <code>Dockerfile</code>, <code>tasks.json</code>, <code>lab.py</code>, <code>import_day30.py</code>가 나란히 보여야 합니다.</li>
+<li>실습 폴더의 <code>.vscode/settings.json</code>이 Windows의 새 터미널을 Git Bash로 지정합니다. 다른 셸이 열리면 VS Code에서 <code>Ctrl+Shift+P</code>를 누르고 <strong>Terminal: Select Default Profile</strong>을 실행해 <strong>Git Bash</strong>를 선택합니다. <strong>터미널 → 새 터미널</strong>을 열어 탭 이름을 확인하세요. 이미 열려 있던 탭에는 새 설정이 적용되지 않습니다.</li>
+<li>Git Bash가 목록에 없으면 <a href="https://git-scm.com/download/win">Git for Windows</a>를 설치하고 VS Code를 다시 시작합니다. 탐색기의 <code>C:\workspace</code>는 Git Bash에서 <code>/c/workspace</code>입니다. 공백이 있는 경로는 큰따옴표로 묶습니다. 첫 줄의 <code>cd</code> 경로는 압축을 푼 위치에 맞게 고칩니다. 이미 <code>project</code>에서 열었으면 첫 줄을 건너뛰세요.</li>
+</ol>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>cd "/c/workspace/day05/mentee/project"
+pwd
+test -f ./lab.py &amp;&amp; echo OK || echo MISSING
+python --version
+command -v ssh scp docker
+</code></pre></figure>
+<p><strong>정상 결과</strong>는 현재 프로젝트 경로, <code>OK</code>와 Python 3.13.x, 세 프로그램의 경로입니다. <code>MISSING</code>은 파일을 찾지 못했다는 뜻입니다. <code>pwd</code>와 <code>ls</code>로 위치를 확인하세요. Windows의 Python은 실습 도우미용입니다. 패키지는 컨테이너에 설치합니다. Python 실행이 안 되면 09번의 첫 항목을 보세요.</p>
+<h2>02　세 개의 명령 창 구분하기</h2>
+<table>
+<thead>
+<tr>
+<th>화면에 보이는 예</th>
+<th>명령이 실행되는 곳</th>
+<th>빠져나오기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MINGW64 /c/workspace/… $</code></td>
+<td>Windows PC의 Git Bash</td>
+<td>창을 그대로 둡니다.</td>
+</tr>
+<tr>
+<td><code>ubuntu@ip-…:~$</code></td>
+<td>SSH로 접속한 EC2 서버</td>
+<td><code>exit</code> → 내 PC</td>
+</tr>
+<tr>
+<td><code>root@…:/workspace#</code> 또는 <code>lab@…:/app$</code></td>
+<td>Docker로 들어간 독립된 실행 공간</td>
+<td><code>exit</code> → 접속을 시작한 셸</td>
+</tr>
+</tbody>
+</table>
+<p>터미널은 입력 창이고 셸은 명령을 해석하는 프로그램입니다. 이 수업에서는 Windows PC의 기본 셸로 Git Bash를 사용합니다. 프롬프트는 지금 입력을 기다리는 곳을 나타냅니다. 프롬프트 자체는 입력하지 마세요. 컨테이너 안에서 <code>pwd</code>를 치면 현재 경로가 나옵니다. <strong>AWS 콘솔</strong> 표시는 웹브라우저에서 마우스로 진행합니다.</p>
+<h2>03　개인 완성본 가져오기</h2>
+<p>아래 <code>read</code> 명령은 중괄호까지 포함해 블록 전체를 실행합니다. 입력 요청이 나오면 파일 탐색기에서 복사한 전체 경로를 붙여 넣고 Enter를 누릅니다. <code>cygpath -u</code>가 Windows 경로를 Git Bash 경로로 바꿉니다. <code>$src</code>는 같은 탭에서만 유지됩니다. 새 탭에서는 경로 입력부터 다시 실행합니다.</p>
+<p>파일 탐색기에서 11월 27일 프로젝트를 열어 <code>app</code> 바로 위의 폴더를 찾습니다. 그 안에 <code>app\agent.py</code>와 <code>app\main.py</code>가 있어야 합니다. <code>common</code>, 빈 프로젝트나 TODO만 있는 <code>mentee</code> 폴더를 그대로 가져오면 안 됩니다. 본인이 완성한 파일을 사용하세요.</p>
+<p>11월 27일에 본인이 작성한 완성본을 선택합니다. 이번 수업의 TODO는 인프라 설정에만 있습니다. 기존 Agent 문제부터 다시 풀 필요는 없습니다.</p>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>{
+  read -r -p 'app 상위 폴더 경로를 붙여넣으세요 &gt; ' src
+  src=$(cygpath -u -- "${src//\"/}")
+}
+</code></pre></figure>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>test -f "$src/app/agent.py" &amp;&amp; echo OK || echo MISSING
+python import_day30.py "$src"
+</code></pre></figure>
+<p><strong>미리보기</strong>에서 <code>-</code>는 원래 줄, <code>+</code>는 배포본에 들어갈 줄입니다. 원래의 <code>core/preflight.py</code>는 CUDA 검사에 묶여 있어 배포용 검사로 바꿉니다. <code>rag/embeddings.py</code>와 <code>rag/reranker.py</code>는 각각 모델을 불러오는 장치와 버전을 조정합니다. <code>agent.py</code>, Tool, 검색 SQL과 답변 검증 로직은 유지합니다. 변경될 내용을 확인한 뒤 같은 탭에서 실행합니다.</p>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>python import_day30.py "$src" --apply
+python lab.py identity
+sha256sum "$src/app/agent.py"
+sha256sum app/agent.py
+</code></pre></figure>
+<p><strong>두 줄 맨 앞의 SHA-256 값이 같아야 합니다.</strong> 해시는 파일 내용으로 계산하는 지문입니다. <code>original_id</code>는 원본 Python 파일 묶음, <code>app_id</code>는 배포용 Python 파일 묶음의 지문입니다. 서로 다른 두 값 중 <code>app_id</code>를 기록합니다. EC2에서 같은 값인지 비교합니다.</p>
+<p>가져오기는 Day30의 <code>app/**/*.py</code>를 대상으로 합니다. 개인적으로 추가한 데이터 파일, 외부 모듈, 별도 프런트엔드가 있다면 09번에서 경계를 검토합니다. 개인 코드에 비밀번호, API 키를 직접 쓴 경우 제거 후 진행합니다. 자동 검사는 모든 비밀값을 찾을 수 없습니다.</p>
+<h2>04　앞으로 어떤 파일을 수정할까</h2>
+<p><code>project\tasks.json</code>의 따옴표 안에 있는 TODO만 바꿉니다. 수업 순서에 따라 2교시 1개, 3교시 3개, 6·7·8교시 각 1개입니다. 나머지는 그대로 두고 Ctrl+S로 저장합니다. 오전의 파일은 전송 ZIP에 들어가며 이후 EC2 설정은 서버의 사본에서 수정합니다.</p>
+<ul>
+<li><code>Dockerfile</code>은 서비스 이미지를 만드는 순서입니다. <code>compose.yaml</code>은 DB와 Agent를 함께 실행하는 설계도입니다.</li>
+<li><code>compose.gpu.yaml</code>과 <code>compose.cpu.yaml</code>은 장치에 따라 달라지는 설정만 추가합니다. <code>lab.py</code>가 실제로 실행하는 Docker 명령을 <code>+</code> 뒤에 보여 줍니다.</li>
+<li><code>lab-dev</code>는 나중에 직접 연습 파일을 만드는 폴더입니다. <code>app</code>은 배포할 본인의 코드입니다. 두 곳은 용도가 다릅니다.</li>
+<li><code>.env</code>와 <code>runtime/key.pem</code>은 비밀 파일입니다. 공유하거나 제출하지 마세요. <code>outputs</code>의 공개 인증서만 짝에게 전달합니다.</li>
+<li><code>mentee\forms</code>의 명세서와 결과보고서는 마지막에 제출합니다. 각 교시에서는 결과와 오류만 메모해 두세요.</li>
+</ul>
+<h2>완료 확인</h2>
+<ul>
+<li class="tick"><label><input type="checkbox">원본과 복사본의 <code>agent.py</code> 해시가 같습니다.</label></li>
+<li class="tick"><label><input type="checkbox">내 <code>app_id</code>를 기록했고 Git Bash와 컨테이너를 구별할 수 있습니다.</label></li>
+<li class="tick"><label><input type="checkbox">멘토가 배정한 개인 번호를 알고 있습니다. 이후 예시 <code>s07</code>은 자신의 번호로 바꿉니다.</label></li>
+</ul>
+</article>
+<article hidden><div class="kicker">LOCAL · GPU　 /　 01　 Docker와 첫 컨테이너</div><h1>이미지에서 첫 컨테이너 실행하기</h1>
+<p><strong>1교시 · 16쪽</strong>　내 컴퓨터의 Docker가 Linux 프로그램을 실행할 수 있는지 확인합니다.</p>
+<h2>01　Docker Desktop 준비</h2>
+<p><strong>Windows 화면</strong>에서 시작 메뉴 → Docker Desktop을 엽니다. 엔진이 실행 중으로 표시될 때까지 기다립니다. WSL은 Windows 안에서 Linux 프로그램을 실행하는 기능이고, WSL 2는 가벼운 가상 머신에서 실제 Linux 커널을 실행합니다. Docker Desktop은 이 커널을 이용해 Linux 컨테이너를 띄울 수 있습니다.</p>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>wsl.exe --status
+wsl.exe -l -v
+docker version
+docker compose version
+docker info --format '{{.OSType}}'
+</code></pre></figure>
+<p><code>docker version</code>의 Client는 명령을 보낸 프로그램이고 Server는 요청을 처리한 엔진입니다. <strong>둘 다 표시</strong>되고 마지막 출력이 <code>linux</code>인지 봅니다. 배포판 이름은 PC마다 다릅니다. 개인 Ubuntu 배포판 이름 자체는 성공 기준이 아닙니다.</p>
+<h2>02　이미지를 내려받고 일회용 컨테이너 실행</h2>
+<p>이미지는 Python과 실행에 필요한 파일을 담은 틀입니다. 컨테이너는 그 틀에서 만든 실행 공간입니다. 태그 <code>3.13-slim</code>은 사용할 Python 계열과 가벼운 이미지 구성을 지정합니다.</p>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>docker pull python:3.13-slim
+docker image ls python
+docker run --rm python:3.13-slim python -c "import sys,platform; print(sys.version.split()[0],platform.system())"
+</code></pre></figure>
+<p><strong>예상 결과</strong>는 <code>3.13.x Linux</code>입니다. <code>--rm</code>은 명령이 끝나면 이번 컨테이너를 정리합니다. 이미지는 남습니다.</p>
+<h2>03　컨테이너의 시작과 종료 직접 비교</h2>
+<p>아래 명령을 한 줄씩 실행합니다. <code>-d</code>는 뒤에서 계속 실행하고 <code>-it</code>는 나중에 입력할 수 있는 터미널을 붙입니다. <code>exec</code>는 이미 실행 중인 컨테이너에 명령을 보냅니다.</p>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>docker run -dit --name d05-first python:3.13-slim bash
+docker exec d05-first python --version
+docker stop d05-first
+docker ps -a --filter "name=d05-first"
+docker start d05-first
+docker ps --filter "name=d05-first"
+</code></pre></figure>
+<p><code>Exited</code>와 <code>Up</code>을 모두 관찰합니다. 다음 두 줄은 이번에 직접 만든 <code>d05-first</code>만 대상으로 하며, 다른 사람이 만든 같은 이름의 컨테이너라면 실행하지 않습니다.</p>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>docker stop d05-first
+docker rm d05-first
+docker image ls python
+</code></pre></figure>
+<h2>04　오전 장치 확인</h2>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>nvidia-smi
+docker run --rm --gpus all python:3.13-slim nvidia-smi
+</code></pre></figure>
+<p><code>--gpus all</code>은 컨테이너에 GPU 사용을 요청합니다. 두 위치에 GPU 이름이 보이는지 확인합니다. NVIDIA 유틸리티가 보이는 것과 실제 Tensor 연산 성공은 별개입니다. 3교시에 연산으로 확인합니다.</p>
+<h2>완료 확인</h2>
+<ul>
+<li class="tick"><label><input type="checkbox">Docker의 Server와 Linux 모드를 확인했습니다.</label></li>
+<li class="tick"><label><input type="checkbox">컨테이너를 지운 뒤에도 Python 이미지가 남았습니다.</label></li>
+<li class="tick"><label><input type="checkbox">GPU 확인 결과를 기록했습니다. 오류는 09번으로 이동합니다.</label></li>
+</ul>
+</article>
+<article hidden><div class="kicker">LOCAL · GPU　 /　 02　 개발환경과 파일 작성</div><h1>컨테이너에서 직접 파일을 만들고 실행하기</h1>
+<p><strong>2교시 · 17~29쪽</strong>　컨테이너 셸에서 파일을 직접 만들고, VS Code와 Windows에서 같은 파일을 확인합니다.</p>
+<h2>01　작업 폴더를 연결하기</h2>
+<p>Bind Mount는 직접 고른 호스트 폴더를 컨테이너 안의 경로에 연결합니다. 이번에는 Windows의 <code>project\lab-dev</code>가 컨테이너의 <code>/workspace</code>로 보입니다. 한쪽에서 파일 내용을 바꾸면 다른 쪽에서도 바뀝니다.</p>
+<blockquote>
+<p><strong>직접 입력</strong>　<code>tasks.json</code>에서 <code>02_workdir</code>의 TODO를 수정합니다. <code>02_workdir</code>은 컨테이너 안에서 Python 파일을 만들 위치입니다. 위에 나온 연결 경로 중 슬래시로 시작하는 값을 사용합니다.</p>
+</blockquote>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>python lab.py dev gpu
+docker ps --filter "name=day05-dev-gpu"
+</code></pre></figure>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>docker exec -it day05-dev-gpu bash
+</code></pre></figure>
+<p>첫 줄은 연습 폴더에 준비 파일을 넣고 <code>docker run</code>을 실행합니다. 마지막 줄 뒤에 로컬 프롬프트가 컨테이너 프롬프트로 바뀌고 <code>/workspace</code>가 보여야 합니다. 이미 실행 중인 컨테이너에 다시 들어갈 때는 마지막 줄만 사용합니다. 별도 Git Bash 창에서 <code>the input device is not a TTY</code>가 나오면 VS Code의 Git Bash에서 다시 시도하세요.</p>
+<h2>02　Python 라이브러리 설치</h2>
+<p>아래 명령은 방금 열린 <strong>컨테이너</strong>에서 실행합니다. <code>pwd</code>는 현재 위치, <code>ls</code>는 파일 목록입니다. <code>pip</code>는 Python 패키지를 설치하는 도구입니다.</p>
+<figure class="container"><figcaption>컨테이너 · Bash<button type="button">복사</button></figcaption><pre><code>pwd
+ls -al
+python --version
+python -m pip install -r requirements-dev.txt
+python -m pip check
+</code></pre></figure>
+<p><strong>성공 기준</strong>은 <code>/workspace</code>, <code>requirements-dev.txt</code>, <code>example.py</code>와 마지막 <code>No broken requirements found.</code>입니다. 설치 중에는 다음 명령을 붙여넣지 않습니다. 이 파일은 가벼운 개발 점검용입니다. 전체 Agent 의존성은 3교시에 이미지에 설치합니다.</p>
+<h2>03　새 파일에 코드 쓰기</h2>
+<p>VS Code를 열기 전에도 셸에서 파일을 작성할 수 있습니다. 아래 블록의 <strong>처음부터 마지막 PY까지</strong> 복사하고 같은 컨테이너 창에 Ctrl+Shift+V로 붙여넣습니다. 마지막 줄에서 Enter를 누릅니다.</p>
+<figure class="container"><figcaption>컨테이너 · Bash<button type="button">복사</button></figcaption><pre><code>set -o noclobber
+cat &gt; check_dev.py &lt;&lt;'PY'
+import sys
+import cv2
+import numpy as np
+import pandas as pd
+import langchain, langgraph
+from fastapi import FastAPI
+
+# 2행 3열 RGB/BGR 배열을 Gray로 변환
+image = np.zeros((2, 3, 3), dtype=np.uint8)
+gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+app = FastAPI()
+print(sys.version.split()[0])
+print(gray.shape, pd.DataFrame({&quot;x&quot;: [1, 2]}).shape)
+print(type(app).__name__)
+PY
+</code></pre></figure>
+<p><code>cat &gt; check_dev.py</code>는 입력을 파일에 저장합니다. 두 PY 사이의 줄이 실제 소스입니다. <code>noclobber</code>는 이미 있는 파일을 실수로 덮어쓰는 일을 막습니다. <code>&gt;</code> 기호만 계속 보이면 빈 줄 첫 글자부터 <code>PY</code>를 입력하고 Enter를 누릅니다.</p>
+<h2>04　저장한 파일을 확인하고 실행</h2>
+<figure class="container"><figcaption>컨테이너 · Bash<button type="button">복사</button></figcaption><pre><code>ls -l check_dev.py
+cat check_dev.py
+python check_dev.py
+</code></pre></figure>
+<figure class="output"><figcaption>결과 예시 · 입력하지 않음</figcaption><pre><code>3.13.x
+(2, 3) (2, 1)
+FastAPI
+</code></pre></figure>
+<p>첫 줄은 버전입니다. <code>(2, 3)</code>은 흑백으로 변환한 2행 3열 이미지이고 <code>(2, 1)</code>은 2행 1열의 표입니다. 마지막 줄은 FastAPI 객체가 생성됐다는 뜻입니다. 서버는 아직 실행하지 않았습니다.</p>
+<h2>05　VS Code로 같은 파일 열기</h2>
+<ol>
+<li>VS Code에서 확장 아이콘 → Microsoft <strong>Dev Containers</strong> 설치 여부를 확인합니다.</li>
+<li>Ctrl+Shift+P → <strong>Dev Containers: Attach to Running Container…</strong> → <code>day05-dev-gpu</code> 선택 → 새 창에서 <strong>File → Open Folder</strong> → <code>/workspace</code>를 엽니다.</li>
+<li>왼쪽에서 <code>check_dev.py</code>를 선택하고 맨 아래 <code>print(&quot;LOCAL OK&quot;)</code> 한 줄을 추가한 뒤 Ctrl+S로 저장합니다.</li>
+<li><strong>Terminal → New Terminal</strong>에서 <code>pwd</code>로 경로를 확인합니다. 다른 폴더라면 <code>cd /workspace</code>를 입력하세요.</li>
+</ol>
+<figure class="container"><figcaption>컨테이너 · Bash<button type="button">복사</button></figcaption><pre><code>which python
+python check_dev.py
+</code></pre></figure>
+<p><strong>LOCAL OK</strong>가 마지막에 보이면 VS Code의 컨테이너 창을 닫습니다. 처음 사용한 컨테이너 셸로 돌아가 아래 한 줄을 실행합니다.</p>
+<figure class="container"><figcaption>컨테이너 · Bash<button type="button">복사</button></figcaption><pre><code>exit
+</code></pre></figure>
+<h2>06　컨테이너 종료 후 파일 확인</h2>
+<p>Windows의 Git Bash로 돌아온 것을 확인합니다. 먼저 마지막 줄이 보이는지 확인한 뒤 연습 컨테이너만 정리합니다.</p>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>tail -n 1 lab-dev/check_dev.py
+docker stop day05-dev-gpu
+docker rm day05-dev-gpu
+test -f ./lab-dev/check_dev.py &amp;&amp; echo OK || echo MISSING
+</code></pre></figure>
+<p>마지막 결과는 <code>OK</code>입니다. 파일은 연결한 PC 폴더에 있고 방금 설치한 패키지는 삭제한 컨테이너 안에 있었습니다. <strong>Named Volume</strong>은 Docker가 위치를 관리하고 사용자가 이름으로 연결하는 저장소입니다. 다음 교시의 DB는 <code>db_data</code>라는 볼륨에 저장합니다. 둘 다 별도의 백업이 필요합니다.</p>
+<h2>완료 확인</h2>
+<ul>
+<li class="tick"><label><input type="checkbox">파일을 만들고 내용을 확인한 후 실행했습니다.</label></li>
+<li class="tick"><label><input type="checkbox">VS Code에서 추가한 문장이 Windows에서도 보였습니다.</label></li>
+<li class="tick"><label><input type="checkbox">연습 컨테이너를 지운 다음에도 파일이 남았습니다.</label></li>
+</ul>
+</article>
+<article hidden><div class="kicker">LOCAL · GPU　 /　 03　 GPU 빌드와 보고서 DB</div><h1>내 Agent와 DB를 GPU 환경에 올리기</h1>
+<p><strong>3교시 · 30~41쪽</strong>　실습용 DB를 새로 만들고 본인 코드로 검색할 수 있는 상태까지 준비합니다. 시간이 오래 걸리는 이미지 빌드는 멘토와 함께 먼저 시작합니다.</p>
+<p><strong>두 가지 실행 경로</strong>　처음에는 이 문서와 04번을 단계별로 수행합니다. 한 번에 구축할 때는 00~02번과 아래 세 설정을 끝낸 뒤 08번 04절의 GPU 명령을 사용합니다. 이 경우 init부터 04번의 serve까지 중복 실행하지 않습니다.</p>
+<h2>01　세 서비스를 먼저 이해하기</h2>
+<table>
+<thead>
+<tr>
+<th>Compose 이름</th>
+<th>하는 일</th>
+<th>확인할 곳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>db</code></td>
+<td>SQL과 벡터를 보관하는 PostgreSQL 18 + pgvector</td>
+<td><code>compose.yaml</code>의 <code>db_data</code></td>
+</tr>
+<tr>
+<td><code>setup</code></td>
+<td>모델 준비, 인덱싱, 권한 검사 후 종료되는 작업 컨테이너</td>
+<td><code>scripts</code>와 <code>bootstrap</code></td>
+</tr>
+<tr>
+<td><code>agent</code></td>
+<td>내 코드를 읽고 요청에 답하는 FastAPI 서비스</td>
+<td><code>app/agent.py</code>와 <code>serve.py</code></td>
+</tr>
+</tbody>
+</table>
+<p>Compose는 여러 컨테이너의 관계를 한 파일에 적는 도구입니다. 각 컨테이너에서 <code>localhost</code>는 바로 그 컨테이너 자신입니다. 따라서 Agent가 DB를 찾을 때는 Compose에 등록된 <strong>서비스 이름</strong>을 씁니다. 외부의 요청은 호스트 18080번 포트로 들어오고 컨테이너 안에서는 웹 요청을 받아 FastAPI에 넘기는 Uvicorn이 받습니다.</p>
+<blockquote>
+<p><strong>직접 입력</strong>　<code>tasks.json</code>에서 <code>03_local_device</code>, <code>03_db_host</code>, <code>04_container_port</code>의 TODO를 수정합니다. 순서대로 <code>compose.gpu.yaml</code>의 DEVICE, <code>compose.yaml</code>의 DB 서비스 이름, <code>Dockerfile</code>의 EXPOSE 뒤에 있는 포트입니다. 세 값 모두 문자열로 저장합니다. 포트는 4교시 서비스 실행에 쓰이므로 지금 반영합니다.</p>
+</blockquote>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>python lab.py identity
+python lab.py init gpu s07
+</code></pre></figure>
+<p><code>s07</code>은 개인 번호입니다. <code>.env</code>에는 로컬 DB 암호, 읽기 전용 계정 암호, 실습용 토큰이 자동 생성됩니다. 화면으로 출력하거나 Git에 올리지 마세요. 이미 초기화했다면 <code>init</code>을 건너뜁니다.</p>
+<h2>02　서비스 이미지 만들기</h2>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>python lab.py build
+</code></pre></figure>
+<p>도우미가 출력하는 <strong>세 명령</strong>을 확인합니다. <code>config --quiet</code>는 Compose 조합을 검사합니다. <code>build agent</code>는 Dockerfile에서 Python 3.13 → PyTorch → 나머지 패키지 → 본인 소스 순으로 이미지를 구성합니다. 마지막 <code>run</code>은 같은 이미지의 Python으로 작은 계산을 수행합니다.</p>
+<p><strong>기대 결과</strong>는 <code>device</code>가 <code>cuda:0</code>, <code>tensor</code>가 <code>[2.0, 4.0]</code>입니다. 이번 GPU용 예시 빌드는 PyTorch 2.7.1의 cu128을 사용합니다. v4의 cu126 예시와 차이가 있습니다. 50 시리즈 GPU를 고려한 선택이며 Windows의 기존 가상환경은 그대로 둡니다. 오류가 있으면 09번으로 이동합니다.</p>
+<h2>03　교육용 DB를 처음 한 번만 구성</h2>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>python lab.py db
+python lab.py ps
+</code></pre></figure>
+<p><code>db</code> 행에서 <code>healthy</code>를 확인합니다. 새 볼륨을 처음 준비할 때만 아래 한 줄을 실행합니다. 테이블이 이미 있으면 작업이 중단됩니다.</p>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>python lab.py seed
+</code></pre></figure>
+<p><code>schema.sql</code>은 테이블과 통합 조회용 View를 만들고 <code>seed.sql</code>은 교육용 보고서 180건을 넣습니다. DB 이름은 <code>report_agent_lab</code>입니다. Compose가 DB를 만들었으므로 <code>00_create_database.sql</code>을 별도로 실행하지 않습니다. 이 시점의 <code>pending 180</code>은 정상입니다. 아직 검색용 숫자 배열을 만들지 않았습니다.</p>
+<h2>04　개인 프로젝트를 본래의 실행 환경에서 확인</h2>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>python lab.py shell
+</code></pre></figure>
+<p>이번에는 전체 패키지가 설치된 이미지에서 임시 셸을 엽니다. <code>/app/app</code>에 호스트의 개인 소스가 읽기 전용으로 연결됩니다. <code>/app/bootstrap/app</code>은 DB 초기화에 쓰는 별도 코드입니다.</p>
+<figure class="container"><figcaption>컨테이너 · Bash<button type="button">복사</button></figcaption><pre><code>pwd
+ls app
+python -m pip check
+python -c &quot;from app.main import create_app; print([r.path for r in create_app().routes])&quot;
+python -c &quot;import torch; print(torch.tensor([3],device='cuda:0')*2)&quot;
+exit
+</code></pre></figure>
+<p><code>/health</code>와 <code>/api/v1/agent/ask</code>가 보이고 Tensor가 GPU에서 계산돼야 합니다. 지금은 경로가 등록됐는지 확인한 것입니다.</p>
+<h2>05　모델을 준비하고 180개 보고서 인덱싱</h2>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>python lab.py models
+</code></pre></figure>
+<p>E5는 보고서의 개요를 384개 숫자로 표현합니다. Reranker는 질문과 검색 후보를 다시 비교해 순서를 정합니다. 모델은 처음에 외부에서 다운로드됩니다. 두 모델의 실제 추론이 끝나면 <code>runtime/model_contract.json</code>에 버전 지문인 revision이 저장됩니다. <code>e5_shape</code>가 <code>[1, 384]</code>이고 <code>rerank_verified</code>가 <code>true</code>인지 확인합니다.</p>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>python lab.py index
+python lab.py reader
+python lab.py verify-db
+</code></pre></figure>
+<p><code>index</code>는 DB에 개요 벡터를 연결합니다. <code>reader</code>는 Agent용 조회 계정을 만듭니다. <code>verify-db</code>는 현재 보고서와 벡터가 같은 개정본인지, 차원·내용 해시·권한이 맞는지 검사합니다.</p>
+<table>
+<thead>
+<tr>
+<th>정상 항목</th>
+<th>기대값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>reports / vectors / ready / eligible</td>
+<td>각각 180</td>
+</tr>
+<tr>
+<td>categories / prompt_versions</td>
+<td>6 / 60</td>
+</tr>
+<tr>
+<td>reader_select / reader_write</td>
+<td>true / false</td>
+</tr>
+</tbody>
+</table>
+<h2>06　내 코드로 모델과 DB를 함께 검사</h2>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>python lab.py probe
+</code></pre></figure>
+<p>보고서 1번을 지정한 질문으로 실제 E5 인코딩 → pgvector 조회 → 재정렬을 수행합니다. <code>reports</code>가 <code>[1]</code>, <code>model_calls</code>가 <code>0</code>인지 확인합니다. LLM 답변은 4교시에 따로 검사합니다.</p>
+<h2>완료 확인</h2>
+<ul>
+<li class="tick"><label><input type="checkbox">GPU에서 계산하고 본인 API 경로를 확인했습니다.</label></li>
+<li class="tick"><label><input type="checkbox"><code>eligible=180</code>이고 쓰기 권한이 없습니다.</label></li>
+<li class="tick"><label><input type="checkbox">조회와 재정렬이 성공했습니다. DB는 그대로 둡니다.</label></li>
+</ul>
+</article>
+<article hidden><div class="kicker">LOCAL · GPU　 /　 04　 로컬 서비스와 상호 접속</div><h1>오전 통합 실습 · 내 노트북을 서버로 사용하기</h1>
+<p><strong>4교시 · 42~44쪽</strong>　두 사람씩 짝을 짓습니다. A의 서버를 B가 확인하고, 다음에는 B의 서버를 A가 확인합니다. 서비스 소유자만 자기 서버에서 설정을 변경합니다.</p>
+<p><strong>자동 배포를 마쳤다면</strong>　<code>python lab.py share</code>로 공개 인증서와 식별 정보를 확인하고 <code>mkdir -p peers</code>를 실행한 뒤 02절로 이동합니다. 수동 경로를 따르는 경우 01절부터 진행합니다.</p>
+<h2>01　접속 주소와 인증서 준비</h2>
+<p><strong>서버 소유자</strong>는 아래 명령으로 사용 중인 Wi-Fi 또는 이더넷의 IPv4를 찾습니다. Docker·WSL 가상 어댑터와 <code>127.0.0.1</code>은 제외합니다. 멘토가 승인한 실습망에서만 진행합니다. Windows 방화벽을 끄지 말고 18080 연결 여부를 멘토와 확인하세요.</p>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>ipconfig.exe
+</code></pre></figure>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>read -r -p '내 Wi-Fi 또는 이더넷의 IPv4 &gt; ' ip
+</code></pre></figure>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>python lab.py tls "$ip"
+</code></pre></figure>
+<p>TLS는 전송 중 내용을 보호하고 접속 대상이 맞는지 확인하는 기술입니다. 위 명령은 실습용 인증서를 2일 유효 기간으로 만듭니다. <code>runtime/key.pem</code>은 서버만 가진 개인키입니다. <code>outputs\s07-gpu.crt</code>는 짝이 사용하는 공개 인증서입니다.</p>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>python lab.py serve
+python lab.py ps
+python lab.py share
+mkdir -p peers
+</code></pre></figure>
+<p><code>serve</code>는 DB 검사 후 서비스 컨테이너를 실행합니다. <code>ps</code>에서 <code>agent</code>가 실행 중이고 <code>18080→8000</code> 매핑이 보이는지 확인합니다. 첫 연결은 시작에 시간이 걸릴 수 있습니다.</p>
+<h2>02　본인이 먼저 접속한 뒤 짝에게 전달</h2>
+<p>본인 점검용으로 공개 인증서를 복사합니다. 파일명이 개인 번호와 맞는지 봅니다.</p>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>cp outputs/s07-gpu.crt peers/
+</code></pre></figure>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>python lab.py token
+</code></pre></figure>
+<p><strong>화면 공유를 먼저 끕니다.</strong> <code>SHOW</code> 입력 후 표시되는 실습 토큰을 개인적으로 확인합니다. 비밀번호처럼 취급합니다. 이 토큰은 OpenAI API 키와 다릅니다. 화면이나 단체 대화방, 제출물에 노출하지 마세요.</p>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>python lab.py peer
+</code></pre></figure>
+<table>
+<thead>
+<tr>
+<th>입력 순서</th>
+<th>입력하는 값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. IPv4</td>
+<td>본인 확인은 <code>127.0.0.1</code>, 짝의 서버는 짝의 실제 주소</td>
+</tr>
+<tr>
+<td>2. SERVICE_ID</td>
+<td>대상이 알려 준 <code>s07-gpu</code> 등의 값</td>
+</tr>
+<tr>
+<td>3. SHA256</td>
+<td><code>share</code>의 인증서 지문을 직접 대조한 값</td>
+</tr>
+<tr>
+<td>4. APP_ID</td>
+<td>대상이 알려 준 64자리 앱 지문</td>
+</tr>
+<tr>
+<td>5. Peer lab token</td>
+<td>해당 서버의 실습 토큰. 입력해도 화면에 보이지 않습니다.</td>
+</tr>
+</tbody>
+</table>
+<p><code>/healthz</code>의 <code>service_id</code>와 <code>app_id</code>를 먼저 검사합니다. 이어서 <code>/health</code>에서 <code>db=ready</code>, <code>device=cuda:0</code>, <code>eligible_vectors=180</code>을 확인합니다. <code>llm_live_verified=false</code>는 이 경로에서 유료 호출을 수행하지 않았다는 뜻입니다.</p>
+<p>이제 공개 인증서만 짝에게 파일로 보내고, IP·서비스 ID·앱 지문을 알려 줍니다. 인증서 지문은 대면으로 별도 대조합니다. 실습 토큰은 승인한 짝에게만 비공개로 전달합니다. <strong>짝의 PC</strong>에서는 받은 파일을 <code>project\peers</code>에 이름 그대로 저장합니다. 인증서를 PC의 신뢰 루트에 설치하지 마세요.</p>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>read -r -p '짝의 Wi-Fi IPv4 &gt; ' target
+</code></pre></figure>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>python -c 'import socket, sys; socket.create_connection((sys.argv[1], 18080), timeout=5).close(); print("TCP OK")' "$target"
+</code></pre></figure>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>python lab.py peer
+</code></pre></figure>
+<p><code>TCP OK</code>는 네트워크 연결만 확인합니다. 이어지는 HTTPS 응답에서 짝의 ID와 GPU가 맞아야 상호 접속이 성공입니다.</p>
+<h2>03　승인된 실제 질의 1회</h2>
+<p>유료 API는 기본 OFF입니다. 멘토와 서버 소유자가 비용과 교육용 텍스트 전송을 승인한 경우만 실행합니다. 요청 1회가 여러 모델 호출로 이어질 수 있습니다. 미승인은 <code>not_run</code>으로 기록하고 04로 가세요.</p>
+<p><strong>소유자 PC</strong>에서 화면 공유를 끄고 실행합니다. 확인 후 <code>YES</code>, 11/27에 검증한 모델 이름, 본인 API 키를 순서대로 입력합니다. 재시작 후 <code>ps</code>를 확인합니다.</p>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>python lab.py paid-on
+</code></pre></figure>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>python lab.py ps
+</code></pre></figure>
+<p><strong>짝의 PC</strong>에서만 아래 명령을 실행합니다. <code>peer</code>와 같은 정보를 입력하고 비용 확인 질문에 <code>YES</code>를 한 번만 입력합니다. 이때 요청이 서버에 도착하면 실패해도 사용 횟수에 포함됩니다.</p>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>python lab.py ask
+</code></pre></figure>
+<figure class="output"><figcaption>결과 예시 · 입력하지 않음</figcaption><pre><code>POST /api/v1/agent/ask
+{&quot;question&quot;:&quot;보고서 1의 클래스 가중치 실험 핵심 내용을 요약해줘.&quot;,&quot;category_code&quot;:&quot;EXPERIMENT&quot;}
+</code></pre></figure>
+<p>응답에서 <code>status=completed</code>, <code>rag_search</code>의 <code>found</code>, 보고서 1 출처와 본문 인용, <code>validation</code>의 두 값이 모두 true인지 봅니다. 실제 답변도 보고서와 비교합니다. 실패하거나 시간이 초과돼도 비용 승인을 다시 받기 전에는 재호출하지 않습니다.</p>
+<p><strong>소유자 PC</strong>에서 결과와 관계없이 즉시 OFF로 복귀합니다. 컨테이너를 재생성해 유료 키를 제거합니다. <code>peer</code>로 다시 확인하면 <code>paid=false</code>입니다.</p>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>python lab.py paid-off
+</code></pre></figure>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>python lab.py peer
+</code></pre></figure>
+<h2>04　영속성 확인과 오후 준비</h2>
+<p>먼저 역할을 바꿔 각자 소유한 서버의 검증을 마칩니다. 두 사람 모두 비용 요청을 끈 다음 본인 서버에서 실행합니다.</p>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>python lab.py recreate
+</code></pre></figure>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>python lab.py peer
+</code></pre></figure>
+<p><code>recreate</code>는 검사 → 컨테이너 종료 → 기존 볼륨으로 재생성 → 재검사를 수행합니다. 데이터가 저장되는 <code>db_data</code>는 지우지 않습니다. 전후의 180건과 서비스 ID를 기록합니다. 8교시 심화를 할 경우 지금 같은 PC에서 무료 <code>python lab.py peer</code>를 세 번 실행해 <code>/health</code>의 elapsed_ms 세 값을 기록합니다.</p>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>python lab.py export
+sha256sum transfer/day05.zip
+</code></pre></figure>
+<p><code>pg_dump</code>로 교육용 DB의 구조와 데이터를 전용 백업 파일에 기록합니다. <code>transfer\day05.zip</code> 안에는 배포할 소스와 deploy.sh, scripts/deploy_guard.py, 설정, SQL, 모델 버전, DB 백업이 들어갑니다. <code>.env</code>, 인증서, API 키, 모델 가중치는 전달 대상에서 제외합니다. 추가한 코드에 비밀값이 없는지 직접 검토합니다. <strong>ZIP 해시와 앱 지문을 구분해 보관</strong>합니다.</p>
+<p>검증·백업이 끝났다면 노트북의 실습 서비스를 닫습니다. ZIP을 지우지 않습니다.</p>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>python lab.py down
+</code></pre></figure>
+<h2>완료 확인</h2>
+<ul>
+<li class="tick"><label><input type="checkbox">본인과 짝이 서로의 노트북에서 HTTPS에 접속했습니다.</label></li>
+<li class="tick"><label><input type="checkbox">실질적 Agent 응답 여부를 <code>pass / fail / not_run</code>으로 구분했습니다.</label></li>
+<li class="tick"><label><input type="checkbox">재생성 후 180건과 전송 ZIP의 SHA-256을 기록했습니다. 심화 실습에 사용할 경우 재생성 뒤 무료 peer의 /health 응답 시간 세 개도 기록했습니다.</label></li>
+</ul>
+</article>
+<article hidden><div class="kicker">AWS · CPU　 /　 05　 AWS 비용·권한·S3</div><h1>AWS에서 비용과 접근 범위를 정하고 S3 사용하기</h1>
+<p><strong>5교시 · 45~59쪽</strong>　오전의 서버 역할을 오후에는 클라우드 컴퓨터가 맡습니다. AWS 계정에서 실제 사용할 수 있는 범위를 확인한 뒤 진행합니다.</p>
+<h2>01　생성 전 확인</h2>
+<p>AWS Management Console에 본인의 교육용 권한으로 로그인합니다. MFA는 비밀번호 외에 별도 인증 수단을 더하는 방식입니다. MFA·허용 계정·권한을 확인하고 인증 화면을 다른 사람에게 보여주지 마세요.</p>
+<ol>
+<li>오른쪽 위 리전을 <strong>아시아 태평양(서울) · ap-northeast-2</strong>로 맞춥니다. 리전은 자원이 실제로 만들어지는 지역입니다.</li>
+<li><strong>Billing and Cost Management</strong>에서 본인 계정의 플랜, 크레딧 잔액과 만료, 비용 확인 권한을 봅니다. 잔액을 확인할 수 없으면 담당자에게 확인합니다.</li>
+<li>EC2의 인스턴스 유형에서 승인된 x86-64 CPU 사양을 찾습니다. 이번 수업의 리허설 출발점으로 2~4 vCPU, RAM 16 GiB, gp3 40~60 GiB를 제안합니다. 최소 보장 사양은 아닙니다. E5와 BGE 모델을 동시에 쓰는 구간에서 실제 사용량을 재야 합니다.</li>
+<li><a href="https://calculator.aws/">AWS Pricing Calculator</a>에서 해당 리전과 실습 시간을 넣고 EC2, EBS 저장소, 공인 IPv4, 데이터 전송, S3를 확인합니다. 예산 알림은 지출을 자동으로 차단하지 않습니다. 멘토 승인 범위를 벗어나면 생성하지 않습니다.</li>
+</ol>
+<blockquote>
+<p>유료 LLM을 꺼도 AWS 자원 비용이 발생할 수 있습니다. 작은 무료 사양에서 메모리가 부족할 때 임의로 유료 사양으로 바꾸지 않습니다. 사용 승인이 없으면 멘토 시연을 관찰하고 개인 실습은 not_run으로 기록합니다.</p>
+</blockquote>
+<h2>02　S3와 EC2의 역할 비교</h2>
+<p>S3는 파일을 객체로 보관하는 공간이고 버킷은 그 객체를 담는 단위입니다. EC2는 프로그램을 실행하는 가상 컴퓨터입니다. 여기서는 S3에서 작은 연습 파일만 주고받습니다. DB와 소스가 담긴 전송 ZIP은 다음 교시에 SSH로 직접 전달합니다.</p>
+<ol>
+<li><strong>S3 → 범용 버킷 → 버킷 만들기</strong>에서 서울 리전을 확인합니다. 개인 정보 없는 고유한 소문자 버킷 이름을 정합니다. 기존 교육용 버킷을 배정받았다면 지정 접두사만 사용합니다.</li>
+<li>모든 퍼블릭 액세스 차단을 유지합니다. 객체 소유권은 ACL 비활성화, 기본 암호화는 계정 정책을 따릅니다. 실습만을 위해 외부 공개 권한을 만들지 않습니다.</li>
+<li><strong>객체 → 업로드 → 파일 추가</strong>에서 <code>project\examples\s3-check.txt</code>만 고릅니다. 업로드 후 같은 객체를 선택하고 다운로드합니다. 다운로드 파일을 <code>project\outputs\s3-downloaded.txt</code>로 보관합니다.</li>
+<li>Git Bash에서 두 파일의 내용이 같은지 비교합니다.</li>
+</ol>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>sha256sum examples/s3-check.txt outputs/s3-downloaded.txt
+if cmp -s examples/s3-check.txt outputs/s3-downloaded.txt; then
+  echo 'MATCH'
+else
+  echo 'CHECK FILES'
+fi
+</code></pre></figure>
+<p>마지막에 <code>MATCH</code>가 나오면 전송 전후 내용이 같습니다. <code>CHECK FILES</code>가 나오면 두 파일이 존재하는지, 해시가 다른지 확인합니다. 기존 파일을 다시 선택하지 않았는지 경로를 확인합니다.</p>
+<h2>03　다음 교시의 접속 계획</h2>
+<table>
+<thead>
+<tr>
+<th>누구</th>
+<th>어디로</th>
+<th>허용 범위</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>본인 PC</td>
+<td>EC2 TCP 22 · SSH</td>
+<td>본인 접속망의 공인 IP /32</td>
+</tr>
+<tr>
+<td>본인과 승인된 짝</td>
+<td>EC2 TCP 18080 · HTTPS</td>
+<td>승인된 공인 IP /32 또는 교육장 범위</td>
+</tr>
+<tr>
+<td>Agent</td>
+<td>DB TCP 5432</td>
+<td>Docker 내부 전용, AWS 인바운드 규칙 없음</td>
+</tr>
+</tbody>
+</table>
+<p>공인 IP는 외부에서 보이는 주소입니다. <code>ipconfig</code>에 나오는 노트북의 사설 IP와 다를 수 있습니다. 한 교육장에서도 출구 IP가 여러 개일 수 있습니다. 보안 그룹은 EC2에 들어오는 연결을 통제하는 규칙 묶음입니다. <code>0.0.0.0/0</code>과 <code>::/0</code>으로 모두 허용하지 않습니다.</p>
+<h2>완료 확인</h2>
+<ul>
+<li class="tick"><label><input type="checkbox">리전·비용·권한과 사양 승인을 확인했습니다.</label></li>
+<li class="tick"><label><input type="checkbox">S3 연습 객체의 해시와 정리할 버킷 또는 접두사를 기록했습니다.</label></li>
+<li class="tick"><label><input type="checkbox">SSH, HTTPS, DB의 접근 주체를 구별했습니다.</label></li>
+</ul>
+</article>
+<article hidden><div class="kicker">AWS · CPU　 /　 06　 EC2 개발환경 구축</div><h1>EC2에서 개발 컨테이너를 새로 구축하기</h1>
+<p><strong>6교시 · 60~72쪽</strong>　내 노트북에서 EC2로 SSH 접속한 다음, 그 안에 Docker를 설치하고 컨테이너 안에서 다시 코드를 작성합니다. 한 사람당 승인된 실습용 서버 1대를 기준으로 합니다.</p>
+<h2>01　EC2 만들기 · AWS 콘솔</h2>
+<ol>
+<li><strong>EC2 → 인스턴스 → 인스턴스 시작</strong>에서 <code>day05-s07</code>처럼 본인 번호가 있는 이름을 입력합니다. <code>s07</code>은 예시입니다.</li>
+<li><strong>Application and OS Images</strong>에서 Ubuntu Server <strong>24.04 LTS · 64-bit x86</strong>을 선택합니다. AMI는 서버 운영체제의 출발 상태를 담은 이미지입니다. Arm용 이미지와 혼동하지 마세요.</li>
+<li>5교시 승인 사양을 선택합니다. 키 페어에서 교육용 키를 선택하거나 새 RSA 키 페어를 만들고 OpenSSH용 <code>.pem</code> 개인키를 본인 전용 위치에 저장합니다. 프로젝트와 전송 ZIP 폴더에는 두지 않습니다.</li>
+<li>인터넷 경로가 있는 승인된 퍼블릭 서브넷과 공인 IPv4 할당 여부를 확인합니다. 보안 그룹의 인바운드는 5교시 표대로 소유자 SSH와 승인된 HTTPS만 설정합니다. 기본 제안된 전체 공개 SSH 규칙은 남기지 않습니다.</li>
+<li>승인된 gp3 루트 디스크와 종료 시 삭제 설정을 검토합니다. <strong>시작</strong> 후 <code>Running</code>과 상태 검사 통과를 확인합니다. 인스턴스 ID·공인 IPv4·리전을 메모합니다.</li>
+</ol>
+<h2>02　Git Bash 탭 두 개 준비</h2>
+<p><strong>탭 A</strong>는 내 PC에서 파일을 올리고 받는 창입니다. <strong>탭 B</strong>는 EC2에 접속하는 창입니다. VS Code에서 Git Bash 탭 두 개를 열고 경로를 확인한 뒤 아래 네 블록을 위에서부터 <strong>각 탭에서 한 번씩</strong> 실행합니다. 두 번째 블록은 중괄호를 포함해 실행합니다. 입력 요청이 나오면 개인키의 전체 경로와 공인 IPv4를 차례로 입력하세요. <code>$key</code>와 <code>$ec2</code>는 탭마다 따로 저장됩니다. 새 탭을 열면 다시 설정합니다. SSH로 접속한 뒤에는 로컬 변수를 사용할 수 없습니다. <code>exit</code>로 돌아오면 그 탭의 로컬 변수가 그대로 남습니다.</p>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>cd "/c/workspace/day05/mentee/project"
+</code></pre></figure>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>{
+  read -r -p '개인키 pem 전체 경로 &gt; ' key
+  key=$(cygpath -u -- "${key//\"/}")
+}
+</code></pre></figure>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>read -r -p 'EC2의 공인 IPv4 &gt; ' ec2
+</code></pre></figure>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>test -f "$key" &amp;&amp; echo OK || echo MISSING
+</code></pre></figure>
+<p>마지막이 <code>OK</code>인지 확인하고 <strong>탭 B에서만</strong> 접속합니다.</p>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>ssh -i "$key" "ubuntu@$ec2"
+</code></pre></figure>
+<p>처음 접속할 때는 EC2 콘솔의 시스템 로그에 제공되는 호스트 키 지문 또는 학급에서 신뢰할 수 있게 전달한 지문과 비교합니다. 일치할 때만 승인합니다. <code>ubuntu@ip-…</code> 프롬프트가 보이면 접속 완료입니다.</p>
+<h2>03　EC2를 확인하고 ZIP 전송</h2>
+<figure class="ec2"><figcaption>EC2 · Ubuntu 셸<button type="button">복사</button></figcaption><pre><code>whoami
+id -u
+uname -m
+free -h
+df -h /
+python3 --version
+</code></pre></figure>
+<p>기대값은 <code>ubuntu</code>, <code>1000</code>, <code>x86_64</code>입니다. 호스트의 Python은 도우미 실행용이므로 Ubuntu의 기본 3.12도 가능합니다. 컨테이너는 별도로 3.13을 사용합니다.</p>
+<p><strong>탭 A</strong>에서 개인 프로젝트를 올립니다. <code>scp</code>는 SSH로 파일을 복사합니다.</p>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>sha256sum transfer/day05.zip
+scp -i "$key" ./transfer/day05.zip "ubuntu@${ec2}:~/day05.zip"
+</code></pre></figure>
+<p><strong>탭 B</strong>에서 아래 한 줄을 실행합니다.</p>
+<figure class="ec2"><figcaption>EC2 · Ubuntu 셸<button type="button">복사</button></figcaption><pre><code>sha256sum ~/day05.zip
+</code></pre></figure>
+<p>오전 ZIP 지문과 <strong>64자리 전체</strong>가 같은지 확인합니다. 대문자와 소문자는 구분하지 않습니다. 다르면 열거나 실행하지 마세요. 일치하면 아래 블록을 실행합니다. <code>mkdir</code>이 기존 폴더 때문에 실패하면 새 이름이나 새 서버를 임의로 사용하지 말고 기존 진행 상태를 확인합니다.</p>
+<figure class="ec2"><figcaption>EC2 · Ubuntu 셸<button type="button">복사</button></figcaption><pre><code>mkdir -m 700 ~/day05 &amp;&amp; python3 -m zipfile -e ~/day05.zip ~/day05
+cd ~/day05/project
+python3 lab.py verify
+python3 lab.py identity
+</code></pre></figure>
+<p><code>SHA-256 OK</code>와 오전과 동일한 <code>app_id</code>가 보여야 합니다. 해시 목록은 ZIP 바깥에서 먼저 비교한 해시와 함께 사용해야 합니다.</p>
+<h2>04　새 Ubuntu에 Docker 설치</h2>
+<figure class="ec2"><figcaption>EC2 · Ubuntu 셸<button type="button">복사</button></figcaption><pre><code>command -v docker
+cat scripts/install_docker_ubuntu.sh
+</code></pre></figure>
+<p>첫 줄에 기존 설치 경로가 나오면 설치를 반복하지 말고 버전을 확인합니다. 새 실습용 Ubuntu 24.04에는 설치 스크립트 내용을 검토한 뒤 실행합니다. 공식 Docker 저장소의 서명 키, 엔진, CLI, Buildx와 Compose 플러그인을 설치합니다.</p>
+<figure class="ec2"><figcaption>EC2 · Ubuntu 셸<button type="button">복사</button></figcaption><pre><code>bash scripts/install_docker_ubuntu.sh
+sudo docker version
+sudo docker compose version
+</code></pre></figure>
+<p><code>Hello from Docker!</code>와 Client·Server 버전이 보이면 다음으로 갑니다. <code>sudo</code>는 관리자 권한으로 해당 명령을 실행합니다. <strong>lab.py는 ubuntu 사용자</strong>로 실행합니다. 필요한 Docker 명령에만 도우미가 sudo를 붙입니다.</p>
+<h2>05　EC2 안의 개발 컨테이너 만들기</h2>
+<blockquote>
+<p><strong>직접 입력</strong>　<code>tasks.json</code>에서 <code>06_cloud_device</code>의 TODO를 수정합니다. EC2 탭에서 아래 명령으로 엽니다. <code>compose.cpu.yaml</code>의 DEVICE를 찾아 적용하세요. nano에서는 Ctrl+O → Enter로 저장하고 Ctrl+X로 닫습니다. 아래 명령을 한 줄씩 실행하세요.</p>
+</blockquote>
+<figure class="ec2"><figcaption>EC2 · Ubuntu 셸<button type="button">복사</button></figcaption><pre><code>cat compose.cpu.yaml
+</code></pre></figure>
+<figure class="ec2"><figcaption>EC2 · Ubuntu 셸<button type="button">복사</button></figcaption><pre><code>nano tasks.json
+</code></pre></figure>
+<figure class="ec2"><figcaption>EC2 · Ubuntu 셸<button type="button">복사</button></figcaption><pre><code>python3 lab.py dev cpu
+sudo docker ps --filter &quot;name=day05-dev-cpu&quot;
+</code></pre></figure>
+<figure class="ec2"><figcaption>EC2 · Ubuntu 셸<button type="button">복사</button></figcaption><pre><code>sudo docker exec -it day05-dev-cpu bash
+</code></pre></figure>
+<p>위에서 <code>sudo docker</code>의 대상은 EC2입니다. 새 셸에서 사용자 이름 대신 <code>I have no name!</code>이 보일 수 있습니다. 호스트와 같은 숫자 사용자 ID로 실행했기 때문입니다. <code>pwd</code>로 확인합니다.</p>
+<figure class="container"><figcaption>컨테이너 · Bash<button type="button">복사</button></figcaption><pre><code>pwd
+id -u
+ls -l
+python --version
+python -m venv /tmp/day05-venv
+source /tmp/day05-venv/bin/activate
+python -m pip install -r requirements-dev.txt
+python -m pip check
+</code></pre></figure>
+<p><code>/workspace</code>, <code>1000</code>, <code>Python 3.13.x</code>와 패키지 검사 결과를 확인합니다. 가상환경은 현재 개발 컨테이너의 쓰기 가능한 임시 폴더에 만들었습니다. 셸에 다시 들어오면 <code>source</code> 줄로 활성화합니다.</p>
+<h2>06　직접 스크립트 작성 및 실행</h2>
+<p>아래 블록을 <strong>컨테이너 셸</strong>에 마지막 PY까지 붙여넣습니다. 기존 파일이 있으면 아래 파일 생성 단계를 건너뛰고 내용을 먼저 확인하세요.</p>
+<figure class="container"><figcaption>컨테이너 · Bash<button type="button">복사</button></figcaption><pre><code>set -o noclobber
+cat &gt; check_dev.py &lt;&lt;'PY'
+import sys
+import cv2
+import numpy as np
+import pandas as pd
+import langchain, langgraph
+from fastapi import FastAPI
+
+# 2행 3열 RGB/BGR 배열을 Gray로 변환
+image = np.zeros((2, 3, 3), dtype=np.uint8)
+gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+app = FastAPI()
+print(sys.version.split()[0])
+print(gray.shape, pd.DataFrame({&quot;x&quot;: [1, 2]}).shape)
+print(type(app).__name__)
+print(&quot;EC2 DEV OK&quot;)
+PY
+</code></pre></figure>
+<figure class="container"><figcaption>컨테이너 · Bash<button type="button">복사</button></figcaption><pre><code>cat check_dev.py
+python check_dev.py
+exit
+</code></pre></figure>
+<p>Python 버전, <code>(2, 3) (2, 1)</code>, <code>FastAPI</code>, <code>EC2 DEV OK</code>가 출력돼야 합니다. <code>exit</code> 한 번 후에는 EC2로 돌아옵니다.</p>
+<figure class="ec2"><figcaption>EC2 · Ubuntu 셸<button type="button">복사</button></figcaption><pre><code>pwd
+tail -n 1 lab-dev/check_dev.py
+sudo docker stop day05-dev-cpu
+sudo docker rm day05-dev-cpu
+ls lab-dev/check_dev.py
+</code></pre></figure>
+<p>EC2의 <code>~/day05/project/lab-dev</code>에 파일이 남았는지 확인합니다. 이 위치는 오전 PC의 <code>lab-dev</code>와 별개입니다. 탭 B를 닫지 않습니다.</p>
+<h2>완료 확인</h2>
+<ul>
+<li class="tick"><label><input type="checkbox">오전 전송 ZIP의 SHA-256과 앱 지문을 확인했습니다.</label></li>
+<li class="tick"><label><input type="checkbox">EC2에 새로 만든 개발 컨테이너에서 패키지를 설치했습니다.</label></li>
+<li class="tick"><label><input type="checkbox">파일을 작성해 실행하고 EC2 호스트에도 남는지 확인했습니다.</label></li>
+</ul>
+</article>
+<article hidden><div class="kicker">AWS · CPU　 /　 07　 CPU 배포와 DB 복원</div><h1>백업을 복원하고 같은 Agent를 CPU로 배포하기</h1>
+<p><strong>7교시 · 73~80쪽</strong>　오전의 소스와 모델 버전은 유지하고 서버 주소·키·장치 설정은 EC2용으로 새로 만듭니다.</p>
+<p><strong>실행 경로 선택</strong>　첫 학습은 아래 단계를 따릅니다. 자동 배포를 선택했다면 이 문서의 01절에서 전송본 검증과 <code>07_db_action</code> 입력까지 마치고 08번 04절의 CPU 명령을 실행합니다. 성공하면 <code>python3 lab.py share</code>로 공개 정보를 확인하고 이 문서 06절로 돌아옵니다.</p>
+<h2>01　작업 위치와 소스 확인</h2>
+<p><strong>탭 B · EC2</strong>에서 시작합니다. 접속이 끊겼으면 6교시의 SSH 접속만 반복합니다.</p>
+<figure class="ec2"><figcaption>EC2 · Ubuntu 셸<button type="button">복사</button></figcaption><pre><code>cd ~/day05/project
+python3 lab.py verify
+cat compose.cpu.yaml
+</code></pre></figure>
+<p>오전 GPU 설정과 다르게 <code>DEVICE: cpu</code>와 CPU용 PyTorch 주소가 있습니다. GPU 예약이 없어야 합니다. <code>model_contract.json</code>의 revision은 오전에 모델을 내려받을 때 확정했던 버전의 지문입니다.</p>
+<blockquote>
+<p><strong>직접 입력</strong>　<code>tasks.json</code>에서 <code>07_db_action</code>의 TODO를 수정합니다. EC2에서 <code>nano tasks.json</code>을 실행합니다. 새 데이터를 만드는 seed와 기존 백업을 복원하는 restore 중 오후에 필요한 동사를 고릅니다. Ctrl+O → Enter → Ctrl+X로 저장합니다.</p>
+</blockquote>
+<figure class="ec2"><figcaption>EC2 · Ubuntu 셸<button type="button">복사</button></figcaption><pre><code>python3 lab.py init cpu s07
+python3 lab.py build
+</code></pre></figure>
+<p><strong>성공 기준</strong>은 <code>device=cpu</code>, <code>tensor=[2.0, 4.0]</code>입니다. CPU 전용 PyTorch라면 <code>cuda_build</code>는 <code>null</code>로 표시됩니다. <code>s07-cpu</code>는 오전의 <code>s07-gpu</code>와 다른 서버입니다. 새로운 DB 암호와 토큰이 생기므로 오전 파일을 복사하지 않습니다.</p>
+<h2>02　CPU 이미지 안에서 본인의 코드 읽기</h2>
+<figure class="ec2"><figcaption>EC2 · Ubuntu 셸<button type="button">복사</button></figcaption><pre><code>python3 lab.py db
+python3 lab.py ps
+</code></pre></figure>
+<figure class="ec2"><figcaption>EC2 · Ubuntu 셸<button type="button">복사</button></figcaption><pre><code>python3 lab.py shell
+</code></pre></figure>
+<p><code>db</code>가 <code>healthy</code>로 바뀌고 <code>/app</code>에서 셸이 열려야 합니다. 다음 블록은 그 안에서 실행합니다.</p>
+<figure class="container"><figcaption>컨테이너 · Bash<button type="button">복사</button></figcaption><pre><code>pwd
+ls app
+python -m pip check
+python -c &quot;from app.main import create_app; print([r.path for r in create_app().routes])&quot;
+python -c &quot;import torch; print(torch.tensor([3],device='cpu')*2)&quot;
+exit
+</code></pre></figure>
+<p>오전과 같은 API 주소와 CPU 계산 결과 <code>tensor([6])</code>을 확인합니다. <code>exit</code> 후 EC2의 프롬프트인지 확인합니다.</p>
+<h2>03　오전 DB를 새 볼륨에 복원</h2>
+<figure class="ec2"><figcaption>EC2 · Ubuntu 셸<button type="button">복사</button></figcaption><pre><code>python3 lab.py restore
+python3 lab.py reader
+python3 lab.py verify-db
+</code></pre></figure>
+<p>도우미는 전송 파일의 해시를 다시 구한 후 표가 없는 DB인지 확인합니다. <code>pg_restore</code>는 오전의 스키마·데이터·벡터를 함께 복원합니다. 조회 계정은 EC2에서 새로 구성합니다. <strong>여기서는 seed와 index를 다시 실행하지 않습니다.</strong></p>
+<p><code>reports</code>, <code>vectors</code>, <code>ready</code>, <code>eligible</code>이 각각 180이고 <code>reader_write=false</code>인지 확인합니다. 하나라도 다르면 09번으로 갑니다. DB가 이미 복원된 상태라면 <code>restore</code>를 반복하지 않습니다.</p>
+<h2>04　동일한 버전으로 CPU 검색 확인</h2>
+<figure class="ec2"><figcaption>EC2 · Ubuntu 셸<button type="button">복사</button></figcaption><pre><code>python3 lab.py models
+python3 lab.py probe
+</code></pre></figure>
+<p>오전에 생성한 두 모델의 revision을 읽고 EC2에 동일 버전을 내려받습니다. <code>rerank_verified=true</code>와 <code>device=cpu</code>, <code>reports=[1]</code>, <code>model_calls=0</code>이 기대 결과입니다. 메모리가 부족하면 09번의 점검 순서를 따릅니다.</p>
+<h2>05　실제 EC2 공인 IPv4로 인증서 발급과 기동</h2>
+<p><strong>탭 B</strong>에서 아래 블록을 붙여넣고 읽기 프롬프트가 뜨면 AWS 콘솔의 <strong>퍼블릭 IPv4 주소</strong>를 입력합니다. 주소 입력을 받는 명령은 한 줄씩 실행하세요.</p>
+<figure class="ec2"><figcaption>EC2 · Ubuntu 셸<button type="button">복사</button></figcaption><pre><code>read -r -p &quot;EC2 public IPv4 &gt; &quot; PUBLIC_IP
+</code></pre></figure>
+<figure class="ec2"><figcaption>EC2 · Ubuntu 셸<button type="button">복사</button></figcaption><pre><code>python3 lab.py tls &quot;$PUBLIC_IP&quot;
+python3 lab.py serve
+python3 lab.py ps
+python3 lab.py share
+</code></pre></figure>
+<p>개인 번호가 <code>s07</code>이면 <code>outputs/s07-cpu.crt</code>가 만들어집니다. EC2의 사설 IP는 인증서에 넣지 않습니다. 서비스는 하나의 Uvicorn 프로세스가 요청을 처리합니다.</p>
+<h2>06　Windows에서 내 EC2에 접속</h2>
+<p><strong>탭 A · 내 PC</strong>에서 6교시에 만든 <code>$key</code>와 <code>$ec2</code> 변수를 확인합니다. 빈 값이면 6교시 02의 변수 설정을 다시 합니다. 아래 예시의 파일명은 본인 번호로 바꿉니다.</p>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>mkdir -p peers
+scp -i "$key" "ubuntu@${ec2}:~/day05/project/outputs/s07-cpu.crt" ./peers/
+python -c 'import socket, sys; socket.create_connection((sys.argv[1], 18080), timeout=5).close(); print("TCP OK")' "$ec2"
+</code></pre></figure>
+<p><strong>탭 B</strong>에서 토큰을 본인만 볼 수 있도록 확인합니다.</p>
+<figure class="ec2"><figcaption>EC2 · Ubuntu 셸<button type="button">복사</button></figcaption><pre><code>python3 lab.py token
+</code></pre></figure>
+<p><strong>탭 A</strong>에서 실행하고 EC2의 공인 IPv4, <code>s07-cpu</code>, 인증서 지문, 앱 지문, EC2용 실습 토큰을 순서대로 입력합니다.</p>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>python lab.py peer
+</code></pre></figure>
+<p><code>/healthz</code> 응답의 <code>app_id</code>는 오전과 같고 <code>service_id</code> 끝은 <code>-cpu</code>여야 합니다. <code>/health</code>의 <code>device=cpu</code> 및 <code>eligible_vectors=180</code>을 확인합니다. 8교시 짝 검증을 위해 서버는 켜 둡니다.</p>
+<h2>완료 확인</h2>
+<ul>
+<li class="tick"><label><input type="checkbox">EC2에서 개발 점검과 CPU 이미지 기동을 마쳤습니다.</label></li>
+<li class="tick"><label><input type="checkbox">사본의 해시와 DB 유효 벡터 180개, CPU 실제 검색을 확인했습니다.</label></li>
+<li class="tick"><label><input type="checkbox">Windows에서 본인 EC2에 접속했고 유료 모드는 OFF입니다.</label></li>
+</ul>
+</article>
+<article hidden><div class="kicker">AWS · CPU　 /　 08　 배포 자동화와 운영 검증</div><h1>최종 실습 · 상호 접속과 배포 자동화</h1>
+<p><strong>8교시 · 81~90쪽</strong>　내가 만든 11/27 프로젝트가 외부 요청을 처리하는지 확인합니다. 서비스 소유자와 요청자 역할을 교대합니다. 마지막에 두 문서와 AWS 정리 내역을 남깁니다.</p>
+<h2>01　두 사람이 같은 대상을 보고 있는지 확인</h2>
+<p><strong>서버 소유자</strong>는 아래 두 줄의 결과를 봅니다. 현재 폴더는 <code>~/day05/project</code>입니다.</p>
+<figure class="ec2"><figcaption>EC2 · Ubuntu 셸<button type="button">복사</button></figcaption><pre><code>python3 lab.py identity
+python3 lab.py share
+</code></pre></figure>
+<p>오전과 같은 <code>app_id</code>, 오후의 새 <code>s07-cpu</code>, 현재 공인 IP를 확인합니다. 실제로 전달할 것은 <strong>공개 인증서 .crt</strong>와 식별 정보입니다. 지문은 별도 대조합니다. <code>python3 lab.py token</code>으로 본인만 토큰을 보고 승인한 짝에게 비공개로 알려 줍니다. 서버 접속용 PEM, <code>key.pem</code>과 API 키는 공유하지 않습니다.</p>
+<p><strong>요청자</strong>는 받은 <code>s07-cpu.crt</code>를 내 PC의 <code>project\peers</code>에 저장합니다. 내 인증서와 짝의 인증서를 혼동하지 마세요.</p>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>read -r -p '짝의 EC2 공인 IPv4 &gt; ' target
+</code></pre></figure>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>python -c 'import socket, sys; socket.create_connection((sys.argv[1], 18080), timeout=5).close(); print("TCP OK")' "$target"
+</code></pre></figure>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>python lab.py peer
+</code></pre></figure>
+<p>짝이 알려 준 주소, ID, 지문과 토큰을 사용합니다. <code>device=cpu</code>, <code>eligible_vectors=180</code>, <code>paid=false</code>를 확인합니다. 인증서 지문 또는 IP가 다르면 계속하지 않습니다.</p>
+<h2>02　비용 승인 후 질의와 응답 검증</h2>
+<blockquote>
+<p><strong>직접 입력</strong>　<code>tasks.json</code>에서 <code>08_api</code>의 TODO를 수정합니다. <strong>내 Windows PC</strong>의 <code>project\tasks.json</code>에 07교시에서 확인한 질문 API의 전체 경로를 적습니다. 주소·포트·POST는 빼고 첫 슬래시부터 적습니다. 이 항목은 PC 요청자가 사용합니다. 검증은 과금 없이 수행합니다.</p>
+</blockquote>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>python lab.py check-client
+</code></pre></figure>
+<p>승인받은 경우만 <strong>소유자</strong>가 EC2에서 유료 모드를 켭니다. 이미 같은 환경에서 필요한 실요청을 확인했다면 결과를 재사용합니다. 승인이 없으면 이 단계의 실제 응답은 <code>not_run</code>으로 기록합니다.</p>
+<figure class="ec2"><figcaption>EC2 · Ubuntu 셸<button type="button">복사</button></figcaption><pre><code>python3 lab.py paid-on
+</code></pre></figure>
+<figure class="ec2"><figcaption>EC2 · Ubuntu 셸<button type="button">복사</button></figcaption><pre><code>python3 lab.py ps
+</code></pre></figure>
+<p>소유자가 기동을 확인한 다음 <strong>짝의 Windows</strong>에서 실행합니다. 토큰 입력 후 마지막 <code>YES</code>에서 실제 요청이 전송됩니다.</p>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>python lab.py ask
+</code></pre></figure>
+<table>
+<thead>
+<tr>
+<th>점검 항목</th>
+<th>직접 볼 값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>접속 대상</td>
+<td>소유자의 서비스 ID, 오전과 동일한 앱 지문</td>
+</tr>
+<tr>
+<td>실행 장치</td>
+<td><code>cpu</code>, 유효 벡터 180개</td>
+</tr>
+<tr>
+<td>처리 결과</td>
+<td>HTTP 200과 <code>completed</code></td>
+</tr>
+<tr>
+<td>실제 도구</td>
+<td><code>tool_trace</code>에 <code>rag_search</code>, <code>found</code></td>
+</tr>
+<tr>
+<td>답변 근거</td>
+<td><code>sources</code>에 보고서 1, 답변 본문의 <code>[RPT-1]</code>과 내용 일치</td>
+</tr>
+<tr>
+<td>검증 결과</td>
+<td><code>citations_match_context</code>와 <code>required_tools_observed</code>가 모두 true</td>
+</tr>
+</tbody>
+</table>
+<p>질문은 오전과 같은 “보고서 1의 클래스 가중치 실험 핵심 내용을 요약해줘.”입니다. 문장이 달라도 근거를 직접 비교합니다. HTTP 200만으로 통과 처리하지 않습니다. 오류가 나면 코드와 시점만 기록합니다. <strong>서버 소유자는 요청 직후 성공 여부와 관계없이</strong> 아래를 실행합니다.</p>
+<figure class="ec2"><figcaption>EC2 · Ubuntu 셸<button type="button">복사</button></figcaption><pre><code>python3 lab.py paid-off
+python3 lab.py ps
+</code></pre></figure>
+<p>요청자는 <code>python lab.py peer</code>로 <code>paid=false</code>를 확인합니다. 역할을 바꿔 반대 방향에서도 완료합니다.</p>
+<h2>03　서비스 재시작과 데이터 보존</h2>
+<p>본인 EC2에서 실행합니다. 각 재시작 뒤에는 본인 PC에서 <code>python lab.py peer</code>를 실행합니다. 이전과 이후의 응답으로 판정합니다.</p>
+<figure class="ec2"><figcaption>EC2 · Ubuntu 셸<button type="button">복사</button></figcaption><pre><code>python3 lab.py verify-db
+python3 lab.py restart
+</code></pre></figure>
+<p><code>restart</code>는 같은 컨테이너의 프로세스를 다시 시작합니다. 1차 점검을 마친 뒤 다음을 수행합니다.</p>
+<figure class="ec2"><figcaption>EC2 · Ubuntu 셸<button type="button">복사</button></figcaption><pre><code>python3 lab.py recreate
+python3 lab.py ps
+</code></pre></figure>
+<p><code>recreate</code>는 컨테이너를 새로 만들어 같은 볼륨에 연결합니다. <code>reader_write=false</code>와 <code>eligible=180</code>을 재확인하고 PC에서 2차 접속합니다. <code>down -v</code>는 사용하지 않습니다.</p>
+<h2>04　배포 자동화 · 한 명령으로 준비하고 검증하기</h2>
+<p><strong>강의 83~86쪽</strong>　Compose는 db, setup, agent가 어떻게 연결되는지 정의합니다. <code>deploy.sh</code>는 준비된 호스트에서 <code>lab.py</code>의 세부 작업을 차례로 호출합니다. 먼저 두 계획을 비교한 뒤 본인 EC2에서 같은 명령을 다시 실행합니다. 수업에서 종료한 로컬 GPU를 다시 띄울 필요는 없습니다.</p>
+<p><strong>A　실행 순서 미리보기</strong>　내 PC의 Git Bash에서 <code>project</code>로 이동합니다. 개인 앱을 가져오기 전에도 아래 두 명령은 사용할 수 있습니다. 예시 IP는 계획 확인에만 사용합니다.</p>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>bash deploy.sh gpu s07 192.168.0.27 --plan
+bash deploy.sh cpu s07 203.0.113.27 --plan</code></pre></figure>
+<p><code>[PLAN]</code>을 확인합니다. GPU의 빈 DB에는 <code>seed → models → index</code>로 보고서와 벡터를 만듭니다. CPU의 빈 DB에는 <code>restore</code>로 백업을 복원해 벡터를 재사용합니다. 두 경로 모두 읽기 계정과 DB 상태를 검사합니다. --plan은 실행할 분기를 설명하며 현재 DB나 Docker에 접속하지 않습니다.</p>
+<p><strong>B　직접 쓰는 Bash 한 줄</strong>　VS Code에서 <code>../levels/05_deploy.sh</code>를 열고 TODO 08-A 주석에 따라 한 줄을 완성하세요. <code>deploy.sh</code> 자체는 수정하지 않습니다. 아래 두 결과가 A와 각각 같은지 확인합니다.</p>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>bash ../levels/05_deploy.sh gpu s07 192.168.0.27
+bash ../levels/05_deploy.sh cpu s07 203.0.113.27</code></pre></figure>
+<p><strong>C　실제 배포</strong>　실행할 호스트의 Docker와 Compose가 준비돼 있어야 합니다. 아래의 <code>s07</code>은 본인 번호로 바꿉니다. 이미 배포했으면 처음에 사용한 번호와 주소를 그대로 사용합니다. 명령 블록은 한 개씩 실행합니다. <code>--plan</code>을 빼면 서비스가 생성되거나 검사됩니다.</p>
+<p><strong>오전 GPU 경로</strong>　00~02번의 개인 앱, Windows GPU와 Docker, 03번의 설정 세 항목이 준비된 경우에 사용합니다. 수동 배포를 마친 뒤 04번에서 <code>export</code>하기 전에 같은 명령으로 점검해도 됩니다. <code>ipconfig.exe</code>에서 확인한 실습망 주소를 입력합니다.</p>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>read -r -p "내 PC의 실제 LAN IPv4 &gt; " ip</code></pre></figure>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>bash deploy.sh gpu s07 "$ip"</code></pre></figure>
+<p>성공하면 04번에서 공개 정보 확인과 짝 검증, 백업 전송을 계속합니다. 전송 ZIP은 이 버전의 <code>python lab.py export</code>로 생성해야 합니다. 기존 파일을 덮어쓰지 마세요.</p>
+<p><strong>오후 CPU 경로 · 8교시 공통</strong>　6교시의 파일 전송과 설치, 7교시의 <code>tasks.json</code> 입력 후 EC2의 ubuntu 계정으로 실행합니다. 7교시에서 기동한 서비스가 있으면 <code>paid=false</code>인지 먼저 확인합니다. <code>sudo bash</code>로 실행하지 않습니다.</p>
+<figure class="ec2"><figcaption>EC2 · Ubuntu 셸<button type="button">복사</button></figcaption><pre><code>cd ~/day05/project
+read -r -p "현재 EC2의 공인 IPv4 &gt; " PUBLIC_IP</code></pre></figure>
+<figure class="ec2"><figcaption>EC2 · Ubuntu 셸<button type="button">복사</button></figcaption><pre><code>bash deploy.sh cpu s07 "$PUBLIC_IP"</code></pre></figure>
+<p><strong>D　실제 결과 읽기</strong>　첫 배포는 모델과 이미지 다운로드가 오래 걸릴 수 있습니다. 명령이 끝나면 다음 예시와 본인 번호를 대조합니다. <code>[PASS] s07-cpu | /healthz paid=false | /health device=cpu eligible_vectors=180</code>. GPU의 기대 장치는 <code>cuda:0</code>입니다. 검증을 통과한 뒤 같은 호스트에서 C의 마지막 배포 명령을 한 번 더 실행합니다.</p>
+<p>이미 실행 중이면 <code>[재사용]</code>과 <code>verify-db</code>가 보이고 DB를 다시 채우거나 Agent를 재시작하지 않습니다. 비교할 항목은 실행 전후의 서비스 ID, APP_ID, 유효 벡터 수, paid 값입니다. <code>identity</code>와 <code>share</code>로 ID를 대조합니다. 07번을 처음부터 자동화했다면 07번 06절부터 진행합니다.</p>
+<p><strong>외부 검증</strong>　이 스크립트는 서비스가 실행되는 컴퓨터에서 HTTPS를 확인합니다. 07~08번의 <code>python lab.py peer</code>로 다른 컴퓨터에서도 응답을 확인합니다. EC2 생성, 보안 그룹 변경, 유료 질의, 백업 전송과 자원 종료는 별도 작업입니다.</p>
+<p><strong>기록</strong>　기존 결과보고서에 실행 위치, 신규 또는 재사용, 건너뛴 단계와 이유, 유효 벡터 수, 유료 모드, pass / fail / not_run을 남깁니다. 계획 출력만 봤다면 실제 배포는 not_run입니다. 실패 시 09번으로 이동합니다.</p>
+<h2>05　시간에 맞추어 선택하는 네 단계</h2>
+<p>기본 필수는 앞의 01~04과 마지막 정리까지입니다. 추가 실습은 유료 모드를 끈 상태에서 본인 서버에만 수행합니다. <code>mentee\levels</code>의 해당 파일을 <strong>Windows</strong>에서 열어 관찰 결과를 입력합니다. 정답 값이나 예시 숫자를 측정값으로 제출하지 않습니다.</p>
+<table>
+<thead>
+<tr>
+<th>난이도</th>
+<th>실습 내용</th>
+<th>판단 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>기본필수</td>
+<td>접속 응답과 DB 건수 확인</td>
+<td>두 환경 모두 성공 또는 미실행 구분</td>
+</tr>
+<tr>
+<td>응용</td>
+<td>Agent만 중지한 뒤 복구</td>
+<td>API 중단과 DB 생존 구별</td>
+</tr>
+<tr>
+<td>심화</td>
+<td>응답 시간과 자원 사용량 비교</td>
+<td>중앙값, 첫 요청과 후속 요청 구별</td>
+</tr>
+<tr>
+<td>특심화</td>
+<td>배포 승인 여부 판정</td>
+<td>앱 동일성·조회 권한·데이터·비용 상태에 근거한 사유 제시</td>
+</tr>
+</tbody>
+</table>
+<p><strong>판정 코드 실행법</strong>　각 파일의 <code>evaluate</code>에서 TODO 주석을 읽고 <code>raise NotImplementedError</code> 한 줄을 자신의 판정식으로 바꿉니다. <code>--test</code>는 예시 검증입니다. 통과하면 해당 줄의 <code>--test</code>만 빼고 실행해 실측값을 입력합니다. 실행하지 못한 항목은 결과보고서에 not_run으로 남깁니다.</p>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>python ../levels/01_basic.py --test
+python ../levels/02_intermediate.py --test
+python ../levels/03_advanced.py --test
+python ../levels/04_professional.py --test
+</code></pre></figure>
+<p><strong>응용</strong>은 아래 첫 명령 후 <code>ps</code>에서 DB가 살아 있는지 확인합니다. PC에서 <code>peer</code>가 실패하는 것을 기록합니다. 그다음 <code>serve</code>로 복구하고 다시 확인합니다.</p>
+<figure class="ec2"><figcaption>EC2 · Ubuntu 셸<button type="button">복사</button></figcaption><pre><code>python3 lab.py stop
+python3 lab.py ps
+</code></pre></figure>
+<figure class="ec2"><figcaption>EC2 · Ubuntu 셸<button type="button">복사</button></figcaption><pre><code>python3 lab.py serve
+python3 lab.py ps
+</code></pre></figure>
+<p><strong>심화</strong>는 동일 클라이언트에서 무료 <code>peer</code>를 세 번 실행하고 <code>/health</code> 응답의 <code>elapsed_ms</code>만 사용합니다. 오전 기록이 한 번뿐이면 표본 부족으로 적습니다. 네트워크·캐시·CPU가 함께 영향을 주므로 한 가지 원인으로 단정하지 않습니다. 유료 질문을 반복하지 않습니다.</p>
+<figure class="ec2"><figcaption>EC2 · Ubuntu 셸<button type="button">복사</button></figcaption><pre><code>python3 lab.py stats
+free -h
+df -h /
+</code></pre></figure>
+<p><strong>특심화</strong>를 선택하면 판정 로직 작성과 검증 예시 통과 후 아래 명령을 PC에서 실행해 배포 판정 연습을 합니다. 실제 자원 정리 결과는 바로 다음 단계에서 다시 기록합니다.</p>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>python ../levels/04_professional.py
+</code></pre></figure>
+<h2>06　제출과 종료</h2>
+<p>인프라 구성 명세서에는 두 환경의 장치·설정과 서비스 경로를, 배포 및 운영 결과보고서에는 실제 측정·장애·복구 결과를 적습니다. 키와 토큰을 제외합니다. 짝 검증과 선택 실습을 끝냈으면 <strong>10번 자원 정리</strong>에서 EC2와 남은 자원을 확인하고 보고서를 마칩니다.</p>
+<h2>완료 확인</h2>
+<ul>
+<li class="tick"><label><input type="checkbox">내 서비스와 짝의 서비스가 구분되고, 양방향 확인 결과가 있습니다.</label></li>
+<li class="tick"><label><input type="checkbox">실제 응답과 출처 검증의 pass / fail / not_run을 기록했습니다.</label></li>
+<li class="tick"><label><input type="checkbox">두 계획의 차이와 재실행 시 DB·장치·유료 모드 결과를 기록하고 10번으로 이동합니다.</label></li>
+</ul>
+</article>
+<article hidden><div class="kicker">운영 가이드　 /　 09　 오류 해결과 재개</div><h1>막힌 곳에서 다시 시작하기</h1>
+<p>오류가 발생하면 <strong>마지막으로 성공한 단계 → 실행 창 → 현재 경로 → 첫 오류 한 줄</strong>을 순서대로 봅니다. 처음부터 반복하면 멀쩡한 환경과 새 환경을 섞기 쉽습니다. 전체 로그를 단체 대화방에 올리지 않습니다.</p>
+<p><strong>deploy.sh가 멈춘 경우</strong>　[STOP] 직전의 명령과 오류 문구를 기록합니다. 배포가 일부 진행된 상태일 수 있습니다. 03절과 04절에서 ps와 logs를 확인한 다음 빠진 단계만 수동으로 마칩니다. 예를 들어 seed 직후 중단했다면 모델과 인덱싱 상태부터 봅니다. 초기화·복원을 반복하거나 DB 볼륨을 삭제하지 마세요.</p>
+<p><code>.env</code>가 있는데 ID·IP가 다르면 원래 번호와 주소를 확인하세요. 인증서 만료나 주소 변경은 05절로 이동합니다. EC2에서 파일이 없거나 검증에 실패하면 이번 버전으로 만든 오전 ZIP과 SHA-256을 먼저 대조하세요. Bash 파일은 VS Code 우측 하단에서 LF로 저장합니다.</p>
+<h2>01　Git Bash와 파일 문제</h2>
+<p>별도 Git Bash 창(MinTTY)에서 입력이 멈추거나 TTY 오류가 나면 VS Code의 Git Bash 탭에서 같은 폴더로 이동한 뒤 다시 실행합니다. MinTTY를 계속 사용하려면 <code>winpty docker exec -it day05-dev-gpu bash</code> 또는 <code>winpty python lab.py shell</code>처럼 대화형 명령 앞에만 <code>winpty</code>를 붙입니다. <code>lab.py</code>는 Windows에서 Docker를 직접 호출하므로 경로 변환을 전역으로 끄지 마세요.</p>
+<table>
+<thead>
+<tr>
+<th>증상</th>
+<th>확인과 다음 행동</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python을 찾지 못함</td>
+<td><code>py -3.13 --version</code>을 확인합니다. 동작하면 Git Bash에서 실행하는 <code>python</code> 명령의 앞부분을 <code>py -3.13</code>으로 바꿉니다. 예를 들어 <code>py -3.13 lab.py ps</code>입니다.</td>
+</tr>
+<tr>
+<td>lab.py가 없음</td>
+<td><code>pwd</code>, <code>ls -la</code>로 압축이 두 번 풀렸는지 봅니다. <code>lab.py</code>가 보이는 폴더로 이동합니다.</td>
+</tr>
+<tr>
+<td>승인된 개인 프로젝트의 구조가 다름</td>
+<td><code>app/main.py</code>의 <code>create_app</code>과 <code>app/agent.py</code>가 있는 Day30 완료본인지 확인합니다. 추가 데이터나 패키지가 필요한 변형은 멘토와 복사 목록·Dockerfile·요구 패키지를 함께 조정합니다.</td>
+</tr>
+<tr>
+<td>사용자 정의 장치 처리</td>
+<td>직접 작성한 인코딩·재정렬을 유지하려면 <code>adapters</code>와 해당 파일을 비교해 장치와 revision 부분만 통합합니다. 표준 구현 사용을 결정한 경우에만 아래 대체 경로를 사용합니다.</td>
+</tr>
+<tr>
+<td>설정 JSON 오류</td>
+<td>쌍따옴표를 유지하고 마지막 줄의 쉼표를 지웁니다. <code>python -m json.tool tasks.json</code>으로 문법을 검사합니다.</td>
+</tr>
+<tr>
+<td>existing deployment 또는 .env already exists</td>
+<td>이미 확인한 절차는 건너뜁니다. 구조가 달라져 처음부터 재연습할 때는 새 실습 폴더와 겹치지 않는 서비스 번호를 사용합니다.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>선택 대체 경로</strong>에는 조건이 있습니다. <code>app</code> 가져오기에 실패했고, 원래의 두 모델 연결 파일을 표준 파일로 바꿔도 되는 경우입니다. 00번에서 설정한 <code>$src</code>가 있는 탭에서 첫 줄의 차이를 먼저 확인합니다. 원본은 유지되지만 배포 복사본의 모델 연결 함수와 그 안의 사용자 수정은 교체됩니다.</p>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>python import_day30.py "$src" --use-standard-adapters
+</code></pre></figure>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>python import_day30.py "$src" --use-standard-adapters --apply
+</code></pre></figure>
+<h2>02　컨테이너와 Python 문제</h2>
+<table>
+<thead>
+<tr>
+<th>증상</th>
+<th>회복 순서</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dockerDesktopLinuxEngine 또는 Server 없음</td>
+<td>Docker Desktop 시작 상태 → Linux 모드 → WSL 2 → <code>docker version</code>의 Server 순서로 봅니다. 실행 중인 타인의 작업은 종료하지 않습니다.</td>
+</tr>
+<tr>
+<td>container name already in use</td>
+<td><code>docker ps -a</code>에서 본인의 기존 컨테이너인지 확인합니다. 멈췄으면 <code>docker start day05-dev-gpu</code>, 이어서 <code>docker exec -it day05-dev-gpu bash</code>로 복귀합니다. EC2는 sudo와 -cpu 이름을 사용합니다.</td>
+</tr>
+<tr>
+<td>requirements-dev.txt 없음</td>
+<td>컨테이너 <code>pwd</code>가 <code>/workspace</code>인지 확인합니다. 호스트의 <code>lab-dev</code> 내용과 비교합니다.</td>
+</tr>
+<tr>
+<td>No module named …</td>
+<td>현재 셸에서 <code>python -m pip --version</code>과 <code>which python</code>을 봅니다. EC2 개발 셸에서는 먼저 <code>source /tmp/day05-venv/bin/activate</code>를 실행합니다.</td>
+</tr>
+<tr>
+<td>cannot overwrite existing file</td>
+<td>저장 보호가 정상 작동한 것입니다. <code>cat check_dev.py</code>로 내용을 확인하고 기존 파일을 실행하거나 직접 편집합니다.</td>
+</tr>
+<tr>
+<td>CUDA unavailable / no kernel image</td>
+<td>Windows의 <code>nvidia-smi</code> → 컨테이너의 <code>nvidia-smi</code> → <code>compose.gpu.yaml</code>의 GPU 예약 → 빌드된 torch와 드라이버 호환 순으로 확인합니다. CUDA 실패는 CPU 성공으로 기록하지 않습니다.</td>
+</tr>
+<tr>
+<td>Download timeout</td>
+<td>설치 대상과 외부 연결 허용 범위를 점검합니다. 패키지 저장소나 모델 인증서 검증을 끄지 않습니다. 같은 실습 명령에서 재개합니다.</td>
+</tr>
+</tbody>
+</table>
+<h2>03　DB·모델·백업 문제</h2>
+<ul>
+<li><strong>DB에 테이블이 있습니다</strong> → 이미 만든 DB를 보호합니다. 인덱싱 후라면 <code>verify-db</code>부터 확인합니다. 오전에 seed까지만 끝났다면 <code>models → index → reader → verify-db</code>로 돌아갑니다. EC2는 복원이 끝났다면 <code>reader → verify-db</code>를 실행합니다. 상태를 모르면 임의로 밀지 않습니다.</li>
+<li><strong>eligible이 180 미만</strong> → <code>reports</code>와 <code>vectors</code>를 비교합니다. 오전에는 모델 준비·인덱싱 결과를 확인합니다. 오후에는 전송 지문과 복원 성공 여부를 확인합니다. EC2에서 seed로 덮지 않습니다.</li>
+<li><strong>모델을 찾을 수 없음</strong> → <code>models</code>가 두 모델을 모두 받고 추론했는지 확인합니다. <code>runtime/model_contract.json</code>과 같은 서비스 번호의 모델 볼륨을 사용합니다. 임의로 revision을 바꾸지 않습니다.</li>
+<li><strong>주소 또는 비밀번호 오류</strong> → <code>.env</code> 재생성 여부, <code>DB_HOST</code>가 <code>db</code>인지, <code>reader</code>를 실행했는지 확인합니다. 새 암호만 파일에 넣는다고 기존 DB 암호까지 바뀌지는 않습니다.</li>
+<li><strong>ZIP 해시 불일치</strong> → 원본 PC의 ZIP 경로를 확인하고 동일 파일을 새 이름으로 다시 전송합니다. 검증되지 않은 ZIP은 실행하지 않습니다.</li>
+<li><strong>메모리 부족 또는 exit 137</strong> → <code>free -h</code>, <code>df -h /</code>, <code>python3 lab.py stats</code>와 로그를 확인합니다. 다른 모델 작업을 동시에 실행하지 않습니다. 사양 변경이나 추가 비용은 담당자와 결정합니다.</li>
+</ul>
+<h2>04　서버 접속 단계별 진단</h2>
+<table>
+<thead>
+<tr>
+<th>어디서 막혔나</th>
+<th>의미</th>
+<th>먼저 확인할 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SSH timeout</td>
+<td>서버까지 연결 실패</td>
+<td>실제 공인 IPv4, 실행 상태, 본인 공인 IP와 22 규칙</td>
+</tr>
+<tr>
+<td>Permission denied (publickey)</td>
+<td>접속 계정 또는 키 불일치</td>
+<td>Ubuntu의 사용자명 <code>ubuntu</code>, 생성 당시 키, 개인키 소유권</td>
+</tr>
+<tr>
+<td>TCP 18080 실패</td>
+<td>서비스 연결 전 문제</td>
+<td>서버 <code>ps</code> → Windows 방화벽·교육망 격리 또는 EC2 보안 그룹</td>
+</tr>
+<tr>
+<td>인증서 검증 실패</td>
+<td>신뢰 대상 불일치</td>
+<td>접속 IP, 공유한 .crt, 별도로 받은 지문, 만료 시각</td>
+</tr>
+<tr>
+<td>Wrong mentee or project</td>
+<td>다른 서버·이미지</td>
+<td><code>share</code>로 서비스 ID와 앱 지문을 다시 확인</td>
+</tr>
+<tr>
+<td>401</td>
+<td>실습 토큰 불일치</td>
+<td>오전·오후 대상 구별. 서버의 <code>token</code>으로만 재확인</td>
+</tr>
+<tr>
+<td>403</td>
+<td>실제 질의 차단</td>
+<td>승인 없으면 정상입니다. 무료 peer만 진행</td>
+</tr>
+<tr>
+<td>429</td>
+<td>진행 중 또는 제한 도달</td>
+<td>이전 요청 결과 확인. 재시작으로 제한을 우회하지 않음</td>
+</tr>
+<tr>
+<td>503</td>
+<td>모델·설정 또는 DB 준비 문제</td>
+<td>오류 코드, 모델 ID 권한, DB와 벡터 상태. 키는 출력 금지</td>
+</tr>
+<tr>
+<td>HTTP 200, incomplete</td>
+<td>요청 처리와 답변 검증이 다름</td>
+<td>실제 도구 실행, status, 출처와 검증 항목을 검토</td>
+</tr>
+</tbody>
+</table>
+<p>로그를 볼 때는 화면 공유를 끄고 오류 문구에서 자격증명과 주소를 가립니다. <code>docker compose config</code> 전체 출력이나 <code>docker inspect</code>에는 비밀값이 포함될 수 있습니다.</p>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>python lab.py ps
+python lab.py logs
+</code></pre></figure>
+<figure class="ec2"><figcaption>EC2 · Ubuntu 셸<button type="button">복사</button></figcaption><pre><code>python3 lab.py ps
+python3 lab.py logs
+</code></pre></figure>
+<h2>05　인증서 주소가 바뀌거나 만료된 경우</h2>
+<p>본인 인스턴스가 맞는지 먼저 확인합니다. 유료 모드를 끄고 Agent를 중지한 뒤 <code>runtime</code>의 기존 <code>cert.pem</code>과 <code>key.pem</code> 두 파일만 소유자 전용 위치에 별도 보관합니다. <code>model_contract.json</code>은 옮기지 않습니다. 새 IP로 해당 교시의 <code>tls → serve → share</code>를 반복합니다. 모든 요청자가 새 인증서와 지문을 대조해야 합니다. 인증서 검증을 끄는 방식으로 진행하지 않습니다.</p>
+<h2>완료 확인</h2>
+<ul>
+<li class="tick"><label><input type="checkbox">오류가 난 위치와 실제 원인을 구별했습니다.</label></li>
+<li class="tick"><label><input type="checkbox">마지막으로 실패한 단계만 다시 확인하고 복구 결과를 기록했습니다.</label></li>
+</ul>
+</article>
+<article hidden><div class="kicker">운영 가이드　 /　 10　 자원 정리와 제출</div><h1>실습 종료와 비용 확인</h1>
+<p><strong>모든 멘티 필수</strong>　자료를 보관한 다음 실습용 자원만 정리합니다. 사용 계정, 리전, 인스턴스 ID, 생성한 시각과 이름을 대조하세요. 공동 자원·기존 프로젝트·다른 사람의 자원은 대상이 아닙니다.</p>
+<h2>01　결과를 먼저 저장하기</h2>
+<p><code>forms</code>에 있는 두 양식의 사본에 기록하세요. 사용하지 않은 항목은 <code>not_run</code>, 실제 실패는 <code>fail</code>, 확인한 것만 <code>pass</code>로 적습니다. 실제 Agent를 호출하지 않았다면 서비스 전체 검증은 미완료입니다.</p>
+<table>
+<thead>
+<tr>
+<th>양식</th>
+<th>남길 내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>인프라 구성 명세서</td>
+<td>내 서비스 ID, CPU/GPU, Python·torch, DB, 포트, 모델 버전, 앱 지문</td>
+</tr>
+<tr>
+<td>배포 및 운영 결과보고서</td>
+<td>두 환경의 테스트별 상태, Tool과 출처, 벡터 보존, 문제와 조치, 자원 정리 시각</td>
+</tr>
+</tbody>
+</table>
+<p>화면 캡처는 필요한 부분만 남기고 개인키, API 키, 실습 토큰, DB 암호 및 불필요한 IP를 제거합니다. 서비스에서 필요한 파일을 가지고 있는지 확인한 다음 종료합니다.</p>
+<h2>02　실습 서비스 닫기</h2>
+<p>유료 모드가 켜진 서버에서 <code>paid-off</code>를 먼저 실행하고 OFF 상태를 확인합니다. 다음은 해당 모드가 꺼진 다음 진행합니다. 이미 정리한 서비스는 생략합니다.</p>
+<figure class="ec2"><figcaption>EC2 · Ubuntu 셸<button type="button">복사</button></figcaption><pre><code>cd ~/day05/project
+python3 lab.py down
+python3 lab.py ps
+exit
+</code></pre></figure>
+<figure class="gitbash"><figcaption>Windows · Git Bash<button type="button">복사</button></figcaption><pre><code>python lab.py down
+python lab.py ps
+</code></pre></figure>
+<p><code>down</code>은 해당 Compose 서비스와 네트워크를 정리합니다. 이름 있는 볼륨은 보존합니다. 도커를 닫았더라도 AWS의 컴퓨터와 디스크는 남습니다. 본인 PC에 남은 교육용 DB 백업과 인증서·키 등은 기관의 보관 정책에 따라 처리합니다. 계정 키가 노출됐으면 서비스 중지 후 담당자와 함께 폐기·재발급합니다.</p>
+<h2>03　AWS 콘솔에서 본인 실습 자원 정리</h2>
+<ol>
+<li>서울 리전 <strong>EC2 → 인스턴스</strong>에서 본인의 실습용 ID를 다시 대조합니다. 필요한 결과를 확보하고 종료 승인을 확인합니다. 종료하면 데이터를 복구하지 못할 수 있습니다.</li>
+<li>일회용으로 만든 본인 실습 서버만 **인스턴스 상태 → 인스턴스 종료(Terminate)**로 정리합니다. <code>terminated</code> 상태까지 확인합니다. <code>stopped</code>는 종료와 다릅니다.</li>
+<li><strong>Elastic Block Store → 볼륨·스냅샷</strong>, <strong>네트워크 및 보안 → 탄력적 IP</strong>에서 해당 실습 ID와 연관된 유료 자원의 잔여 여부를 확인합니다. 본인이 만들었고 더 이상 필요 없는 항목만 비용 담당자 지침대로 정리합니다.</li>
+<li><strong>S3</strong>에서 본인이 올린 연습 객체를 정리합니다. 버전 관리가 켜져 있다면 이전 버전과 삭제 마커도 확인합니다. 공유 버킷 자체를 비우거나 삭제하지 않습니다. 개인 실습 전용 빈 버킷만 정리 대상입니다.</li>
+<li>수업을 위해 별도로 만든 보안 그룹·키 페어의 사용 여부를 확인합니다. 기존에 쓰던 설정은 유지합니다. 실습용 임시 접속 규칙은 소유자와 확인해 원복합니다.</li>
+<li><strong>Billing and Cost Management</strong>에서 비용을 확인합니다. 과금 정보 반영이 지연될 수 있으므로 다음 확인 시점도 기록합니다. 화면에 요금이 아직 없더라도 무료라고 단정하지 않습니다.</li>
+</ol>
+<h2>완료 확인</h2>
+<ul>
+<li class="tick"><label><input type="checkbox">소스와 제출용 두 문서를 보관했습니다.</label></li>
+<li class="tick"><label><input type="checkbox">본인 실습용 EC2의 종료 상태·잔여 디스크·공인 주소·S3를 확인했습니다.</label></li>
+<li class="tick"><label><input type="checkbox">미확인된 비용이나 자원이 있으면 담당자와 후속 조치를 기록했습니다.</label></li>
+</ul>
+</article><footer><button id="prev">← 이전</button><span id="pager"></span><button id="next">다음 →</button></footer><div id="note">체크 상태는 이 브라우저에만 저장됩니다. 서비스 성공 여부는 실측 결과로 판단합니다.</div></div></main>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],pages=all('article'),labels=["준비와 개인 소스 가져오기", "Docker와 첫 컨테이너", "개발환경과 파일 작성", "GPU 빌드와 보고서 DB", "로컬 서비스와 상호 접속", "AWS 비용·권한·S3", "EC2 개발환경 구축", "CPU 배포와 DB 복원", "배포 자동화와 운영 검증", "오류 해결과 재개", "자원 정리와 제출"];
+let current=0; const id=i=>String(i).padStart(2,'0');
+function go(n){if(n>=0&&n<pages.length){location.hash='part'+id(n);show()}}
+function show(){let n=Number(location.hash.slice(5));current=pages[n]?n:0;pages.forEach((p,i)=>p.hidden=i!==current);all('nav button').forEach((b,i)=>b.setAttribute('aria-current',i===current));$('#jump').value=current;$('#prev').disabled=!current;$('#next').disabled=current===pages.length-1;$('#pager').textContent=labels[current];$('#results').replaceChildren();window.scrollTo(0,0)}
+labels.forEach((s,i)=>{const label={0:'시작하기',1:'오전　·　내 노트북',5:'오후　·　AWS EC2',9:'도움말과 마무리'}[i];if(label){let item=document.createElement('div');item.className='group';item.textContent=label;$('#nav').append(item)}
+let b=document.createElement('button');b.innerHTML='<span>'+id(i)+'</span>'+s;b.onclick=()=>go(i);$('#nav').append(b);$('#jump').add(new Option(id(i)+' '+s,i))});
+$('#jump').onchange=e=>go(+e.target.value);$('#prev').onclick=()=>go(current-1);$('#next').onclick=()=>go(current+1);window.onhashchange=show;
+const boxes=all('.tick input');function update(){let n=boxes.filter(b=>b.checked).length;$('#progress').max=boxes.length;$('#progress').value=n;$('#meter').textContent='완료한 항목　'+n+' / '+boxes.length}
+boxes.forEach((b,i)=>{let k='day05-20261224-멘티용 · Mentee-'+i;try{b.checked=localStorage.getItem(k)==='1'}catch{} b.onchange=()=>{try{localStorage.setItem(k,b.checked?'1':'0')}catch{}update()}});update();
+all('figure button').forEach(b=>b.onclick=async()=>{const c=b.closest('figure').querySelector('code');try{await navigator.clipboard.writeText(c.textContent.trimEnd());b.textContent='복사 완료'}catch{let r=document.createRange();r.selectNodeContents(c);const s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Ctrl+C'}setTimeout(()=>b.textContent='복사',1600)});
+$('#search').oninput=e=>{let q=e.target.value.trim().toLowerCase(),res=$('#results');res.replaceChildren();if(!q)return;pages.forEach((p,i)=>{let a=p.textContent.replace(/\s+/g,' '),at=a.toLowerCase().indexOf(q);if(at<0)return;let b=document.createElement('button'),s=document.createElement('small');b.textContent=id(i)+'　'+labels[i];s.textContent=a.slice(Math.max(0,at-22),at+55);b.append(s);b.onclick=()=>{go(i);$('#search').value='';let target=[...p.querySelectorAll('p,li,td,pre,h2')].find(t=>t.textContent.toLowerCase().includes(q));if(target)target.scrollIntoView({block:'center'})};res.append(b)});if(!res.children.length)res.textContent='일치하는 내용이 없습니다.'};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#results').replaceChildren()});show()
+</script></body></html>

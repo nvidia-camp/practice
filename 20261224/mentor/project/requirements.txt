@@ -1,0 +1,24 @@
+# Day05 Linux 컨테이너용 후보 의존성. Dockerfile에서 CPU 또는 CUDA PyTorch를 먼저 설치한다.
+# 실제 호환 lockfile은 아니다. 강사 환경에서 build, pip check, 모델 추론 검증 필수.
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+sqlalchemy>=2.0,<3
+psycopg[binary]>=3.2,<4
+pgvector>=0.4,<1
+pydantic>=2.9,<3
+python-dotenv>=1.0,<2
+sentence-transformers==5.1.2
+transformers>=4.53,<5
+sentencepiece>=0.2,<1
+langgraph>=1,<2
+langchain>=1.0,<2
+langchain-openai>=1.0,<2
+pytest>=8,<10
+httpx>=0.27,<1
+
+# 개발환경 import 실습: 서버에서는 GUI를 사용하지 않는다.
+opencv-python-headless>=4.10,<5
+numpy>=1.26,<3
+pandas>=2.2.3,<4
+# 새 3.13 환경 후보 범위. 강사 PC에서 검증 후 전체 lock을 확정한다.
+huggingface-hub>=0.34,<1
