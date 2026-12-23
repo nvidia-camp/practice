@@ -1,6 +1,6 @@
 """강의자료의 day04_demo.py 명령과 교시별 스크립트를 하나의 실행 경로로 연결."""
 import argparse,sys,tempfile
-from common.config import ROOT,module,output_root
+from common.config import ROOT,module,output_root,use_rights_confirmed
 from common.database import *
 from common.plotting import *
 
@@ -64,7 +64,10 @@ def main(default_step=None,argv=None):
     parser.add_argument('step',nargs='?',default=default_step or 'audit',choices=tuple(STEPS))
     parser.add_argument('--config',default=str(ROOT/'project.json'))
     parser.add_argument('--offline',action='store_true',help='실제 DB/E5 실행 없이 입력 검사. 완료 판정 아님.')
-    parser.add_argument('--confirm-use-rights',action='store_true',help='강사가 데이터 이용조건을 확인한 경우만 사용')
+    # CLI 옵션이 있으면 이번 실행을 허용하고, 생략한 경우에는 환경 설정을 따릅니다.
+    parser.add_argument('--confirm-use-rights', action='store_true',
+                        default=use_rights_confirmed(),
+                        help='이용 조건을 확인한 경우 사용합니다. F5 실행 시 .env에 CONFIRM_USE_RIGHTS=true를 설정하세요.')
     parser.add_argument('--query',default='How do I configure nginx?');parser.add_argument('--top-k',type=int,default=5);parser.add_argument('--source-file');parser.add_argument('--with-model',action='store_true',help='verify 명령에서 실제 모델 계약/벡터 검사')
     args=parser.parse_args(argv)
     target=output_root(STEPS[args.step]);target.mkdir(parents=True,exist_ok=True);out=Path(tempfile.mkdtemp(prefix='etl_',dir=target))

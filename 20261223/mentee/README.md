@@ -59,6 +59,7 @@ python -m pip check
 | `PGDATABASE` | 교육용으로 생성한 `day04_etl`을 지정합니다. |
 | `PGUSER` | 해당 DB에 접속 권한이 있는 PostgreSQL 역할 이름입니다. pgAdmin의 로그인 역할 또는 실습 계정 안내를 확인하세요. |
 | `PGPASSWORD` | 개인 .env 파일에 PostgreSQL 비밀번호를 입력하세요. 작은따옴표로 감싸면 공백과 #을 포함할 수 있습니다. |
+| `CONFIRM_USE_RIGHTS` | 교육용 적재와 임베딩 이용 조건을 확인한 후 true로 바꾸세요. 3~8교시의 F5 실행에 적용됩니다. 한 번만 허용하려면 터미널에서 --confirm-use-rights를 사용하세요. |
 | `PGPASSFILE` | 비밀번호 파일을 기본 위치 외의 경로에 둘 때만 전체 경로를 지정합니다. |
 | `DAY21_LEVEL` | 12/21에 실행한 개인 난이도 폴더입니다. 동봉본은 이 항목을 비워 둡니다. |
 | `E5_REVISION` | 기본 캐시로 찾지 못할 때 로컬 스냅샷 폴더의 실제 40자리 커밋 ID를 지정합니다. |
@@ -71,11 +72,12 @@ PGPORT=5432
 PGDATABASE=day04_etl
 PGUSER=실습계정
 PGPASSWORD='실제비밀번호'
+CONFIRM_USE_RIGHTS=false
 ~~~
 
 **선택 사항**　기존 pgpass.conf를 사용하는 경우에만 PGPASSWORD를 비워 둡니다. Windows 탐색기에서 `%APPDATA%\postgresql`을 열고 본인 계정만 사용할 수 있게 `pgpass.conf`를 준비합니다. 폴더가 없으면 해당 사용자 폴더 아래에 만드세요. 파일 한 줄의 형식은 `127.0.0.1:5432:day04_etl:실습계정:실제비밀번호`입니다. 호스트와 포트, 계정이 `.env`의 값과 일치해야 합니다. 확장자가 `.txt`로 덧붙지 않았는지도 확인합니다. 비밀번호는 강의 코드나 제출물에 적지 마세요.
 
-실습은 `python-dotenv`로 지정한 항목만 읽습니다. 셸에 이미 설정한 변수가 파일보다 우선합니다. 예전 접속값이 남았다면 Git Bash에서 `unset PGHOST PGPORT PGDATABASE PGUSER PGPASSWORD PGPASSFILE` 후 다시 실행하세요. 개인 `.env`와 비밀번호 파일은 공유하지 않습니다.
+실습은 `python-dotenv`로 지정한 항목만 읽습니다. 셸에 이미 설정한 변수가 파일보다 우선합니다. 예전 접속값이 남았다면 Git Bash에서 `unset PGHOST PGPORT PGDATABASE PGUSER PGPASSWORD PGPASSFILE CONFIRM_USE_RIGHTS` 후 다시 실행하세요. 개인 `.env`와 비밀번호 파일은 공유하지 않습니다.
 
 ```bash
 python ../check_environment.py --db

@@ -134,6 +134,10 @@ python -m pip check
 <td>개인 .env 파일에 PostgreSQL 비밀번호를 입력하세요. 작은따옴표로 감싸면 공백과 #을 포함할 수 있습니다.</td>
 </tr>
 <tr>
+<td><code>CONFIRM_USE_RIGHTS</code></td>
+<td>교육용 적재와 임베딩 이용 조건을 확인한 후 true로 바꾸세요. 3~8교시의 F5 실행에 적용됩니다. 한 번만 허용하려면 터미널에서 --confirm-use-rights를 사용하세요.</td>
+</tr>
+<tr>
 <td><code>PGPASSFILE</code></td>
 <td>비밀번호 파일을 기본 위치 외의 경로에 둘 때만 전체 경로를 지정합니다.</td>
 </tr>
@@ -151,9 +155,10 @@ python -m pip check
 PGPORT=5432
 PGDATABASE=day04_etl
 PGUSER=실습계정
-PGPASSWORD='실제비밀번호'</code></pre>
+PGPASSWORD='실제비밀번호'
+CONFIRM_USE_RIGHTS=false</code></pre>
 <p><strong>선택 사항</strong>　기존 <code>pgpass.conf</code>를 사용하는 경우에만 <code>PGPASSWORD</code>를 비워 둡니다. Windows 탐색기에서 <code>%APPDATA%\postgresql</code>을 열고 본인 계정만 사용할 수 있게 <code>pgpass.conf</code>를 준비합니다. 폴더가 없으면 해당 사용자 폴더 아래에 만드세요. 파일 한 줄의 형식은 <code>127.0.0.1:5432:day04_etl:실습계정:실제비밀번호</code>입니다. 호스트와 포트, 계정이 <code>.env</code>의 값과 일치해야 합니다. 확장자가 <code>.txt</code>로 덧붙지 않았는지도 확인합니다. 비밀번호는 강의 코드나 제출물에 적지 마세요.</p>
-<p>실습은 <code>python-dotenv</code>로 지정한 항목만 읽습니다. 셸에 이미 설정한 변수가 파일보다 우선합니다. 예전 접속값이 남았다면 Git Bash에서 <code>unset PGHOST PGPORT PGDATABASE PGUSER PGPASSWORD PGPASSFILE</code> 후 다시 실행하세요. 개인 <code>.env</code>와 비밀번호 파일은 공유하지 않습니다.</p>
+<p>실습은 <code>python-dotenv</code>로 지정한 항목만 읽습니다. 셸에 이미 설정한 변수가 파일보다 우선합니다. 예전 접속값이 남았다면 Git Bash에서 <code>unset PGHOST PGPORT PGDATABASE PGUSER PGPASSWORD PGPASSFILE CONFIRM_USE_RIGHTS</code> 후 다시 실행하세요. 개인 <code>.env</code>와 비밀번호 파일은 공유하지 않습니다.</p>
 <pre><code class="language-bash">python ../check_environment.py --db
 </code></pre>
 <h2>E5 모델 준비</h2>

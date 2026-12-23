@@ -3,10 +3,12 @@ from pathlib import Path
 import sys,argparse
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from common.database import *
-from common.config import module,output_root
+from common.config import module,output_root,use_rights_confirmed
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--config',default=str(ROOT/'project.json'));p.add_argument('--run-folder',help='검증할 명시 실행 폴더');p.add_argument('--files-only',action='store_true');p.add_argument('--confirm-use-rights',action='store_true');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--config',default=str(ROOT/'project.json'));p.add_argument('--run-folder',help='검증할 명시 실행 폴더');p.add_argument('--files-only',action='store_true')
+    p.add_argument('--confirm-use-rights', action='store_true', default=use_rights_confirmed())
+    a=p.parse_args()
     parent=output_root(8)
     if a.run_folder:
         folder=Path(a.run_folder).resolve()

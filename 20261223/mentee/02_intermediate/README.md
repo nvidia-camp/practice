@@ -29,6 +29,16 @@ python ../check_environment.py
 
 ## 교시별 명령
 
+### VS Code에서 F5로 실행할 때
+
+강사가 교육용 데이터 적재와 임베딩 이용 조건을 확인했다면 선택한 난이도의 .env에 다음 한 줄을 설정합니다.
+
+~~~dotenv
+CONFIRM_USE_RIGHTS=true
+~~~
+
+파일을 저장하고 기존 디버깅을 종료한 뒤 03_relational_loading/load_data.py를 F5로 다시 실행합니다. 이 값은 3~8교시 실행에 적용됩니다. 터미널에서는 해당 실행에만 --confirm-use-rights를 지정할 수도 있습니다. 설정이 없거나 false이면 실제 적재를 시작하지 않습니다.
+
 각 교시의 README에서 해당 과제를 먼저 완성합니다. `--confirm-use-rights`는 교육용 적재·임베딩 이용 조건을 확인한 경우에 사용합니다. 실제 DB나 E5를 준비하지 못했다면 교시별 파일 검사와 아래 예행연습을 진행합니다.
 
 ### 1교시 · ETL 설계 및 입력 확인
