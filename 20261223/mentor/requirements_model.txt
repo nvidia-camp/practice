@@ -1,0 +1,4 @@
+sentence-transformers>=3.4,<7
+transformers>=4.41,<6
+huggingface-hub>=0.27,<3
+# 기존 torch 설치를 유지하고 python -m pip check 수행

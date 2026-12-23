@@ -1,0 +1,11 @@
+{
+  "level": "basic",
+  "datasets_root": "../../semester_02_datasets",
+  "structured": "../../previous_results/day02",
+  "unstructured": "../../previous_results/day03",
+  "collection": "../../previous_results/day01/collection_manifest.json",
+  "source_paths": {},
+  "structured_mode": "iris",
+  "structured_mapping": null,
+  "batch_size": 16
+}

@@ -1,0 +1,60 @@
+{
+  "quality_status": "review_required",
+  "training_approved": false,
+  "checks": [
+    {
+      "rule_id": "ETL-001",
+      "status": "pass",
+      "evidence": "source & manifest SHA-256 (files)"
+    },
+    {
+      "rule_id": "ETL-002",
+      "status": "pass",
+      "evidence": "mapping / type / input schema"
+    },
+    {
+      "rule_id": "ETL-003",
+      "status": "not_run",
+      "evidence": "file counts only"
+    },
+    {
+      "rule_id": "ETL-004",
+      "status": "not_run",
+      "evidence": "file key uniqueness only"
+    },
+    {
+      "rule_id": "ETL-005",
+      "status": "not_run",
+      "evidence": "file reference check only"
+    },
+    {
+      "rule_id": "ETL-006",
+      "status": "not_run",
+      "evidence": "actual pgvector count/dimension/norm and model contract"
+    },
+    {
+      "rule_id": "ETL-007",
+      "status": "pass",
+      "evidence": "file source/page/offset/coverage; DB values checked when connected"
+    },
+    {
+      "rule_id": "ETL-008",
+      "status": "not_run",
+      "evidence": "not yet repeated"
+    }
+  ],
+  "counts": {
+    "source_files": 5,
+    "iris_records": 150,
+    "document_records": 59,
+    "document_chunks": 427,
+    "pdf_table_rows": 41,
+    "excel_records": 150,
+    "image_assets": 1,
+    "structured_records": 0
+  },
+  "verified_db_counts": null,
+  "db_status": "not_run",
+  "embedding_status": "not_run",
+  "technical_complete": false
+}

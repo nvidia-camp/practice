@@ -1,0 +1,12 @@
+{
+  "run_id": "collection_yj3skc_b",
+  "mode": "offline",
+  "status": "partial",
+  "states": [
+    "not_run",
+    "not_run",
+    "success",
+    "success"
+  ],
+  "finished_at": "2026-12-09T08:30:07.427533+00:00"
+}

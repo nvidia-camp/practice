@@ -1,0 +1,108 @@
+{
+  "source": "data/raw/own/Dry_Bean_Dataset.xlsx",
+  "source_sha256": "a9efa69741c6c5d95167c962a13da23a456f7e940402a5add12639790e01f714",
+  "schema_sha256": "192275492dc784409728cfc1241cfd1a95a821327492bba442226b72dcb21022",
+  "rules_version": "drybean-uci602-v1",
+  "source_url": "https://archive.ics.uci.edu/dataset/602/dry+bean+dataset",
+  "source_note": "Dry Bean · KOKLU & OZKAN (2020), UCI, DOI 10.24432/C50S4B · CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+  "status": "review_required",
+  "approved": false,
+  "input_rows": 13611,
+  "input_columns": 17,
+  "cleaned_rows": 13611,
+  "rejected_rows": 0,
+  "processed_rows": 13611,
+  "processed_columns": 18,
+  "duplicate_candidates": 136,
+  "duplicate_excess": 68,
+  "raw_missing_cells": 0,
+  "processed_required_missing_cells": 0,
+  "source_unchanged": true,
+  "checks": [
+    {
+      "rule_id": "COM-001",
+      "metric": "required_missing_rows",
+      "expected": 0,
+      "actual": 0,
+      "status": "pass"
+    },
+    {
+      "rule_id": "VAL-001",
+      "metric": "valid_numeric_rows",
+      "expected": 13611,
+      "actual": 13611,
+      "status": "pass"
+    },
+    {
+      "rule_id": "VAL-002",
+      "metric": "valid_label_rows",
+      "expected": 13611,
+      "actual": 13611,
+      "status": "pass"
+    },
+    {
+      "rule_id": "UNI-001",
+      "metric": "sample_id_unique",
+      "expected": true,
+      "actual": true,
+      "status": "pass"
+    },
+    {
+      "rule_id": "UNI-001",
+      "metric": "same_value_candidates",
+      "expected": "검토 대상",
+      "actual": 136,
+      "status": "review_required"
+    },
+    {
+      "rule_id": "CON-001",
+      "metric": "label_mapping",
+      "expected": "해당 없음",
+      "actual": "not_applicable",
+      "status": "pass"
+    },
+    {
+      "rule_id": "REC-001",
+      "metric": "row_reconciliation",
+      "expected": 13611,
+      "actual": 13611,
+      "status": "pass"
+    },
+    {
+      "rule_id": "REC-001",
+      "metric": "source_sha256_unchanged",
+      "expected": true,
+      "actual": true,
+      "status": "pass"
+    },
+    {
+      "rule_id": "REC-001",
+      "metric": "source_id_coverage",
+      "expected": true,
+      "actual": true,
+      "status": "pass"
+    },
+    {
+      "rule_id": "CON-001",
+      "metric": "cleaned_values_preserved",
+      "expected": true,
+      "actual": true,
+      "status": "pass"
+    },
+    {
+      "rule_id": "ACC-001",
+      "metric": "external_accuracy",
+      "expected": "독립 원천/측정 근거 확인",
+      "actual": "not_verified",
+      "status": "not_checked"
+    },
+    {
+      "rule_id": "ACC-001",
+      "metric": "source_version_timeliness",
+      "expected": "업무 기준으로 갱신 시점 확인",
+      "actual": "not_verified",
+      "status": "not_checked"
+    }
+  ],
+  "notes": "독립 정확성·적시성은 미검증. 승인 전 실제 학습/적재 보류."
+}

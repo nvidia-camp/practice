@@ -1,0 +1,107 @@
+{
+  "run_id": "etl_24n8lll9",
+  "step": "run",
+  "status": "offline_only",
+  "quality_status": "review_required",
+  "training_approved": false,
+  "db_status": "not_run",
+  "embedding_status": "not_run",
+  "started_at": "2026-12-13T02:57:14.129347+00:00",
+  "input_audit": {
+    "input_status": "verified_files",
+    "quality_status": "review_required",
+    "training_approved": false,
+    "counts": {
+      "source_files": 5,
+      "iris_records": 150,
+      "document_records": 59,
+      "document_chunks": 427,
+      "pdf_table_rows": 41,
+      "excel_records": 150,
+      "image_assets": 1,
+      "structured_records": 0
+    },
+    "class_counts": {
+      "setosa": 50,
+      "versicolor": 50,
+      "virginica": 50
+    },
+    "collection_status": {
+      "not_run": 2,
+      "success": 2
+    },
+    "chunks_by_source": {
+      "c2c7761b8337424babbbdee777be8dd190ba110b2ccbe2b70f4cc5ac3d1d4b34": 426,
+      "fb47468a2cd3953c7131431991afcc6a2703f14640520102eea0a685a7e8d6de": 1
+    },
+    "collection_manifest_sha256": "d35842c43ca23c3c6cef4cf2509d3955e6fb33bc7027cc5cc73d0e8563a43947",
+    "structured_manifest_sha256": "7bb5afadf0d9b7d47db87c207e98dad05190943aa664c228ec651e250070f805",
+    "unstructured_manifest_sha256": "9e61cb27c2fbdae1f38e946435969d1a2027316b483c5bd4c1c268eb9777023c",
+    "embedding_status": "not_run",
+    "db_status": "not_run",
+    "structured_mode": "iris",
+    "mapped_payload_sha256": "282cd36b28b5054f7d73762adbf8e166922cb15e5bff405c2d0e3bd885fd91f3",
+    "mapping_sha256": null
+  },
+  "quality": {
+    "quality_status": "review_required",
+    "training_approved": false,
+    "checks": [
+      {
+        "rule_id": "ETL-001",
+        "status": "pass",
+        "evidence": "source & manifest SHA-256 (files)"
+      },
+      {
+        "rule_id": "ETL-002",
+        "status": "pass",
+        "evidence": "mapping / type / input schema"
+      },
+      {
+        "rule_id": "ETL-003",
+        "status": "not_run",
+        "evidence": "file counts only"
+      },
+      {
+        "rule_id": "ETL-004",
+        "status": "not_run",
+        "evidence": "file key uniqueness only"
+      },
+      {
+        "rule_id": "ETL-005",
+        "status": "not_run",
+        "evidence": "file reference check only"
+      },
+      {
+        "rule_id": "ETL-006",
+        "status": "not_run",
+        "evidence": "actual pgvector count/dimension/norm and model contract"
+      },
+      {
+        "rule_id": "ETL-007",
+        "status": "pass",
+        "evidence": "file source/page/offset/coverage; DB values checked when connected"
+      },
+      {
+        "rule_id": "ETL-008",
+        "status": "not_run",
+        "evidence": "not yet repeated"
+      }
+    ],
+    "counts": {
+      "source_files": 5,
+      "iris_records": 150,
+      "document_records": 59,
+      "document_chunks": 427,
+      "pdf_table_rows": 41,
+      "excel_records": 150,
+      "image_assets": 1,
+      "structured_records": 0
+    },
+    "verified_db_counts": null,
+    "db_status": "not_run",
+    "embedding_status": "not_run",
+    "technical_complete": false
+  },
+  "finished_at": "2026-12-13T02:57:14.907467+00:00"
+}

@@ -1,0 +1,12 @@
+{
+  "level": "intermediate",
+  "datasets_root": "../../semester_02_datasets",
+  "structured": "outputs/day21",
+  "unstructured": "../../previous_results/day03",
+  "collection": "../../previous_results/day01/collection_manifest.json",
+  "source_paths": {},
+  "structured_mode": "mapped",
+  "structured_mapping": null,
+  "batch_size": 16,
+  "day21_receipt": true
+}

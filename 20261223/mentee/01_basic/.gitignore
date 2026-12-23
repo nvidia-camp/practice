@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.pgpass
+pgpass.conf
+**/outputs/etl_*/
+**/outputs/latest_*.json
+
+outputs/

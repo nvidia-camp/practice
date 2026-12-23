@@ -1,0 +1,24 @@
+{
+  "stage": 6,
+  "status": "completed",
+  "fingerprint": "859791001c489acb97176acd932d10c02bcd96a4804ca8770592b3d6e953edf4",
+  "started_at": "2026-12-11T02:44:49.704705+00:00",
+  "dependencies": {
+    "5": "08f994c34a4d6de39365227db0643a302a0cca6f9b37b2683eff02ee9a941d46"
+  },
+  "errors": [],
+  "label_review_sha256": "3bc60573b691f5da1834d1d8551e91414ced58cb8d724342362a4369cb40f94b",
+  "result": {
+    "images": 1,
+    "label_candidates": 1,
+    "classes": 1,
+    "not_reviewed": 0,
+    "training_approved": false
+  },
+  "outputs": {
+    "figures/labels.png": "1846cd6f099597cbf0c5fef48762e2c24f7510cb5def68d182ed932b5122bf03",
+    "label_manifest.json": "f344bff868b544378c723c63eca76cde6fb274b70e7af7d6dc08b78bbff11081",
+    "labels.csv": "5be4481858a85786812ecfbe84c45385a54cdaa0c41fca902687e7a81bb5d527"
+  },
+  "finished_at": "2026-12-11T02:44:49.767340+00:00"
+}

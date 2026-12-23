@@ -1,0 +1,11 @@
+{
+  "level": "basic",
+  "datasets_root": "../../semester_02_datasets",
+  "structured": "data/previous_structured",
+  "unstructured": "data/previous_unstructured",
+  "collection": "data/previous_collection/collection_manifest.json",
+  "source_paths": {},
+  "structured_mode": "mapped",
+  "structured_mapping": "data/mapping.wine.example.json",
+  "batch_size": 16
+}

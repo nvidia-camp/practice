@@ -1,0 +1,26 @@
+[
+  {
+    "run": "PDF first",
+    "attempted": 426,
+    "insert_candidate": 426,
+    "skip_candidate": 0,
+    "total_after": 426,
+    "evidence": "input_key_plan"
+  },
+  {
+    "run": "PDF + other documents",
+    "attempted": 427,
+    "insert_candidate": 1,
+    "skip_candidate": 426,
+    "total_after": 427,
+    "evidence": "input_key_plan"
+  },
+  {
+    "run": "Same input",
+    "attempted": 427,
+    "insert_candidate": 0,
+    "skip_candidate": 427,
+    "total_after": 427,
+    "evidence": "input_key_plan"
+  }
+]

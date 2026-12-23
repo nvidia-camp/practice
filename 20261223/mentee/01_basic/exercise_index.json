@@ -1,0 +1,146 @@
+[
+  {
+    "period": 1,
+    "id": "20261223-B-01-01",
+    "file": "01_etl_design/extractor.py",
+    "topic": "CSV 레코드 개수 반환"
+  },
+  {
+    "period": 1,
+    "id": "20261223-B-01-02",
+    "file": "01_etl_design/extractor.py",
+    "topic": "JSONL의 Chunk 개수 계산"
+  },
+  {
+    "period": 1,
+    "id": "20261223-B-01-03",
+    "file": "01_etl_design/bean_input.py",
+    "topic": "원본 보존과 전달 열 수 검사"
+  },
+  {
+    "period": 2,
+    "id": "20261223-B-02-01",
+    "file": "common/database.py",
+    "topic": "현재 연결된 DB가 day04_etl인지 검사"
+  },
+  {
+    "period": 2,
+    "id": "20261223-B-02-02",
+    "file": "common/database.py",
+    "topic": "조회 결과의 테이블 이름 집합 만들기"
+  },
+  {
+    "period": 3,
+    "id": "20261223-B-03-01",
+    "file": "03_relational_loading/transformer.py",
+    "topic": "실제 CSV 레코드 수 확인"
+  },
+  {
+    "period": 3,
+    "id": "20261223-B-03-02",
+    "file": "03_relational_loading/transformer.py",
+    "topic": "수치형 Feature 변환"
+  },
+  {
+    "period": 3,
+    "id": "20261223-B-03-03",
+    "file": "03_relational_loading/transformer.py",
+    "topic": "적재용 레코드에 내용 해시 추가"
+  },
+  {
+    "period": 3,
+    "id": "20261223-B-03-04",
+    "file": "03_relational_loading/relational_loader.py",
+    "topic": "실제 RETURNING 행이 있을 때만 신규 1건 추가"
+  },
+  {
+    "period": 3,
+    "id": "20261223-B-03-05",
+    "file": "03_relational_loading/relational_loader.py",
+    "topic": "각 테이블의 적재 함수 연결"
+  },
+  {
+    "period": 3,
+    "id": "20261223-B-03-06",
+    "file": "03_relational_loading/bean_mapping.py",
+    "topic": "측정값 16개 순서 고정"
+  },
+  {
+    "period": 4,
+    "id": "20261223-B-04-01",
+    "file": "04_embedding/embedding.py",
+    "topic": "문서/질의 접두어 붙이기"
+  },
+  {
+    "period": 4,
+    "id": "20261223-B-04-02",
+    "file": "04_embedding/embedding.py",
+    "topic": "실제 Encoder 호출 및 float32 변환"
+  },
+  {
+    "period": 4,
+    "id": "20261223-B-04-03",
+    "file": "04_embedding/embedding.py",
+    "topic": "각 벡터의 L2 길이 계산"
+  },
+  {
+    "period": 5,
+    "id": "20261223-B-05-01",
+    "file": "05_vector_loading/vector_loader.py",
+    "topic": "이미 저장된 Chunk는 인코딩 대상에서 제외"
+  },
+  {
+    "period": 5,
+    "id": "20261223-B-05-02",
+    "file": "05_vector_loading/vector_loader.py",
+    "topic": "검색 질의를 query: 접두어로 인코딩"
+  },
+  {
+    "period": 6,
+    "id": "20261223-B-06-01",
+    "file": "06_incremental_loading/incremental_loader.py",
+    "topic": "아직 보지 않은 신규 Key 집합"
+  },
+  {
+    "period": 6,
+    "id": "20261223-B-06-02",
+    "file": "06_incremental_loading/incremental_loader.py",
+    "topic": "동일 입력에서 모든 신규 수가 0인지 검사"
+  },
+  {
+    "period": 7,
+    "id": "20261223-B-07-01",
+    "file": "07_pipeline_validation/validator.py",
+    "topic": "실제 매핑 건수와 입력 검증 결과 비교"
+  },
+  {
+    "period": 7,
+    "id": "20261223-B-07-02",
+    "file": "07_pipeline_validation/validator.py",
+    "topic": "실패 후 부모·자식 변경이 모두 취소되었는지 확인"
+  },
+  {
+    "period": 7,
+    "id": "20261223-B-07-03",
+    "file": "07_pipeline_validation/bean_quality.py",
+    "topic": "정답이 다른 동일 측정값 차단"
+  },
+  {
+    "period": 8,
+    "id": "20261223-B-08-01",
+    "file": "08_etl_pipeline/pipeline.py",
+    "topic": "앞서 완성한 관계형 Loader 호출"
+  },
+  {
+    "period": 8,
+    "id": "20261223-B-08-02",
+    "file": "08_etl_pipeline/pipeline.py",
+    "topic": "실제 모델과 앞 교시 Vector Loader 연결"
+  },
+  {
+    "period": 8,
+    "id": "20261223-B-08-03",
+    "file": "08_etl_pipeline/bean_export.py",
+    "topic": "학습용 사본의 머리글 작성"
+  }
+]

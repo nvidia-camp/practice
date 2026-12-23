@@ -1,0 +1,22 @@
+{
+  "current": {
+    "source_sha256": "5ed95492adf58419789d14239de1c072253ac1182fad24b41516ad02c0f236ae",
+    "rules_version": "5a2b4e432acee9be14b8d808c35d8178dceee63d8b358f6ee6c514b9d33dfe78",
+    "schema_sha256": "430412b9f66b928df985f0719d52150329efdeb2a0a2fc4a88fae4ed72fca571",
+    "chunk_contract": "56a0d36e8aa3afe292ad5e61ffe597f59bf96fe69821f37da2cf209e10211819",
+    "model_key": null
+  },
+  "same_input_policy": {
+    "changed": [],
+    "action": "reuse",
+    "delete_old": false
+  },
+  "hypothetical_model_change_policy": {
+    "changed": [
+      "model_key"
+    ],
+    "action": "new_version_review",
+    "delete_old": false
+  },
+  "hypothetical_note": "변경 영향 설명용 정책 예시. 실제 모델 교체/DB 변경 아님."
+}
