@@ -1,0 +1,3 @@
+\set ON_ERROR_STOP on
+\getenv writer_password APP_PASSWORD
+CREATE ROLE d05_writer LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD :'writer_password';

@@ -1,0 +1,32 @@
+name: d05-dev-report
+services:
+  web:
+    build: .
+    ports: ["${LAN_IP:?set LAN_IP}:8080:8000"]
+    environment:
+      STAGE: Docker
+      MODEL_DIR: /models
+      DB_HOST: db
+      DB_NAME: report_docker
+      DB_USER: d05_writer
+      DB_PASSWORD: ${APP_PASSWORD:?set APP_PASSWORD}
+    volumes: ["./models:/models:ro"]
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: pgvector/pgvector:pg18
+    environment:
+      POSTGRES_DB: report_docker
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      APP_PASSWORD: ${APP_PASSWORD:?set APP_PASSWORD}
+    volumes:
+      - report_data:/var/lib/postgresql
+      - ./sql/00_writer.sql:/docker-entrypoint-initdb.d/00_writer.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "PGPASSWORD=\"$$POSTGRES_PASSWORD\" psql -X -h 127.0.0.1 -U postgres -d report_docker -Atqc \"SELECT 1 FROM pg_roles WHERE rolname='d05_writer'\" | grep -qx 1"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+volumes:
+  report_data:

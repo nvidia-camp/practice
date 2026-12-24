@@ -55,7 +55,11 @@ def main():
         raw=p.read_bytes()
         check_secret(raw, k)
         tree=ast.parse(raw.decode('utf-8-sig'),filename=k)
-        if any(isinstance(n,ast.Raise) and 'NotImplementedError' in ast.unparse(n) for n in ast.walk(tree)):
+        # Day30의 미작성 템플릿은 표준 예외와 자체 서비스 예외 두 형식을 모두 사용합니다.
+        if any(isinstance(n, ast.Raise) and (
+                'NotImplementedError' in ast.unparse(n) or
+                any(isinstance(t, ast.Constant) and t.value == 'NOT_IMPLEMENTED' for t in ast.walk(n)))
+                for n in ast.walk(tree)):
             raise SystemExit(k+'에 미완성 코드가 있습니다. 본인의 완료본인지 확인하세요.')
         before[k]=raw
     required=['core/preflight.py','core/settings.py','api/agent.py','rag/embeddings.py','rag/reranker.py']

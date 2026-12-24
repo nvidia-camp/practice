@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>보고서 작업실 | Fullstack Report Agent</title><link rel="stylesheet" href="/static/style.css"><link rel="icon" href="/static/mark.svg"><script src="/static/app.js" defer></script></head>
+<body>
+<header><div class="bar"><h1><img src="/static/mark.svg" width="36" height="36" alt="">보고서 작업실 <small>REPORT AGENT</small></h1><span id="env">서버 확인 중</span></div></header>
+<main>
+<aside>
+<div class="row"><h2>보고서 <em id="total">0</em></h2><button id="compose">＋ 새 글</button></div>
+<form id="search"><div class="tabs"><button type="button" aria-pressed="true" id="titles">제목 검색</button><button type="button" aria-pressed="false" id="semantic">의미 검색</button></div>
+<div class="find"><input type="search" aria-label="검색어" id="q" placeholder="보고서 제목" maxlength="300"><button class="light">검색</button></div></form>
+<p id="hint">최근에 작성한 순서입니다.</p><div id="list"></div>
+<div id="pager" hidden><button id="prev" class="light">이전</button><span id="page"></span><button id="next" class="light">다음</button></div>
+</aside>
+<section class="panel">
+<div id="notice" role="status" hidden></div>
+<form id="editor">
+<div class="row"><h2>일일 업무 보고서</h2><button type="button" class="light" id="sample">예시 채우기</button></div>
+<p>가상의 업무 내용과 별칭을 사용하세요. 저장한 글은 같은 서버를 쓰는 짝에게도 보입니다.</p>
+<label>제목<input name="title" required maxlength="200" placeholder="예) LOCAL-07-01"></label>
+<div class="pair"><label>작성자 별칭<input name="author" required maxlength="100" placeholder="peer07"></label><label>업무일<input name="work_date" required type="date"></label></div>
+<label>개요 <small>의미 검색에 사용할 문장, 10자 이상</small><textarea name="overview" required minlength="10" maxlength="1000" rows="2" placeholder="오늘 확인한 결과를 한두 문장으로 정리하세요."></textarea></label>
+<label>본문<textarea name="content" required maxlength="20000" rows="5" placeholder="수행한 작업, 확인 방법과 결과를 입력하세요."></textarea></label>
+<div class="pair"><label>진행 상황<input name="progress" required maxlength="300" placeholder="검증 완료"></label><label>장애 사항 <small>선택</small><input name="blockers" maxlength="1000" placeholder="확인한 문제나 남은 과제"></label></div>
+<div class="row foot"><span>개요를 E5 벡터로 함께 저장합니다.</span><button id="save">보고서 저장</button></div>
+</form>
+<article id="detail" hidden>
+<div class="row"><b id="num"></b><button class="light" id="again">다시 조회</button></div>
+<h2 id="title"></h2><p id="meta"></p><hr>
+<h3>개요</h3><div id="overview"></div><h3>본문</h3><div id="content"></div>
+<h3>업무 기록</h3><div id="progress"></div>
+<div class="summary"><div class="row"><strong>보고서 요약</strong><button id="summarize">문장 추출</button></div>
+<div id="extract">선택한 보고서에서 핵심 문장을 최대 두 개 뽑습니다.</div></div>
+</article>
+<div id="trace">연결 확인 중</div>
+</section>
+</main>
+<footer>DAY 05 &nbsp; / &nbsp; INFRASTRUCTURE &nbsp; &nbsp; • &nbsp; &nbsp; FastAPI + PostgreSQL + pgvector</footer>
+</body></html>

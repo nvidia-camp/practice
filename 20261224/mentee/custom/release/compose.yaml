@@ -1,0 +1,5 @@
+name: handoff-s07-custom-v1
+services:
+  web:
+    image: d05-s07/daily:v1
+    ports: ["127.0.0.1:18090:8000"]

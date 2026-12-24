@@ -1,0 +1,10 @@
+{
+  "category_code": "DAILY_WORK",
+  "title": "LOCAL-07-01",
+  "author": "peer07",
+  "content": "짝의 PC에서 보고서를 작성하고 운영자가 DB에서 같은 글을 찾았다.",
+  "overview": "교육망에서 보고서 등록과 조회를 확인했다.",
+  "details": {
+    "work_date": "2026-12-24", "progress": "검증 완료", "blockers": ""
+  }
+}

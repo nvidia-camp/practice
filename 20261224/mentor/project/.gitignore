@@ -8,3 +8,7 @@ __pycache__/
 app/
 origin.json
 lab-dev/
+
+peers/
+*.crt
+*.zip

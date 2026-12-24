@@ -35,7 +35,7 @@ python lab.py build
 
 도우미가 출력하는 **세 명령**을 확인합니다. `config --quiet`는 Compose 조합을 검사합니다. `build agent`는 Dockerfile에서 Python 3.13 → PyTorch → 나머지 패키지 → 본인 소스 순으로 이미지를 구성합니다. 마지막 `run`은 같은 이미지의 Python으로 작은 계산을 수행합니다.
 
-**기대 결과**는 `device`가 `cuda:0`, `tensor`가 `[2.0, 4.0]`입니다. 이번 GPU용 예시 빌드는 PyTorch 2.7.1의 cu128을 사용합니다. v4의 cu126 예시와 차이가 있습니다. 50 시리즈 GPU를 고려한 선택이며 Windows의 기존 가상환경은 그대로 둡니다. 오류가 있으면 09번으로 이동합니다.
+**기대 결과**는 `device`가 `cuda:0`, `tensor`가 `[2.0, 4.0]`입니다. 이번 GPU용 예시 빌드는 PyTorch 2.7.1의 cu128을 사용합니다. 50 시리즈 GPU를 고려한 선택이며 Windows의 기존 가상환경은 그대로 둡니다. 오류가 있으면 09번으로 이동합니다.
 
 ## 03　교육용 DB를 처음 한 번만 구성
 
@@ -72,7 +72,7 @@ python lab.py shell
 pwd
 ls app
 python -m pip check
-python -c "from app.main import create_app; print([r.path for r in create_app().routes])"
+python -c "from app.main import create_app; print(sorted(create_app().openapi()['paths']))"
 python -c "import torch; print(torch.tensor([3],device='cuda:0')*2)"
 exit
 ```

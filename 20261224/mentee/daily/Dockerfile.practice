@@ -1,0 +1,9 @@
+# 76쪽을 보며 이 파일을 Dockerfile로 복사한 뒤 빈칸을 완성합니다.
+FROM python:3.13-slim
+WORKDIR /srv
+COPY requirements.txt .
+RUN python -m pip install --no-cache-dir -r requirements.txt
+# TODO 1. 서버 폴더와 화면 폴더를 각각 복사하는 COPY 두 줄
+USER 10001:10001
+EXPOSE 8000
+# TODO 2. Uvicorn이 app.main:app을 0.0.0.0:8000에서 실행하도록 CMD 작성

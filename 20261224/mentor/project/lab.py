@@ -104,7 +104,8 @@ def package():
     info=current()
     path=Path('transfer/day05.zip')
     need(not path.exists(),'기존 day05.zip 보호. 이전 파일을 다른 이름으로 별도 보관하세요.')
-    need(DUMP.read_bytes()[:5]==b'PGDMP','pg_dump 형식 오류')
+    with DUMP.open('rb') as f: header=f.read(5)
+    need(header==b'PGDMP','pg_dump 형식 오류')
     names=manifest_files()
     checks={}
     for n in names:
@@ -113,19 +114,20 @@ def package():
         data=p.read_bytes()
         if p!=DUMP:check_secret(data,n)
         checks[n]=sha(data)
+    # 오후 입력란을 검사한 뒤 ZIP을 생성해 오류가 났을 때 불완전한 ZIP을 남기지 않습니다.
+    tasks=json.loads(TASK.read_text(encoding='utf-8-sig'))
+    need(set(tasks)=={'02_workdir','03_local_device','03_db_host','04_container_port','06_cloud_device','07_db_action','08_api'},'설정 키를 확인하세요.')
+    for i,name in enumerate(['06_cloud_device','07_db_action','08_api'],5):
+        if tasks[name] != 'TODO'+str(i):todo(name)
     with zipfile.ZipFile(path,'x',zipfile.ZIP_DEFLATED) as z:
         for n in names:z.write(n,'project/'+n)
         # 멘티가 오후에 직접 수정할 설정은 실행 코드 및 백업 해시와 분리합니다.
-        tasks=json.loads(TASK.read_text(encoding='utf-8-sig'))
-        need(set(tasks)=={'02_workdir','03_local_device','03_db_host','04_container_port','06_cloud_device','07_db_action','08_api'},'설정 키를 확인하세요.')
-        for name in ['06_cloud_device','07_db_action','08_api']:
-            if not re.fullmatch(r'TODO[567]',str(tasks[name])):todo(name)
         z.writestr('project/tasks.json',json.dumps(tasks,indent=2))
         z.writestr('project/manifest.json',json.dumps(checks,indent=2))
     print('APP_ID',info['app_id'],'\nZIP SHA256',sha(path.read_bytes()),'\n파일',path)
 def verify():
     m=json.loads(Path('manifest.json').read_text(encoding='utf8'))
-    # 과제의 정답은 전송 전에 채웁니다. 복원 이후에는 프로젝트 파일을 수정하지 않습니다.
+    # tasks.json만 개인 설정용입니다. 다른 전송 파일은 그대로 유지합니다.
     need(sorted(m)==manifest_files(),'전송 파일 목록 불일치')
     for n,h in m.items():
         need(sha(Path(n).read_bytes())==h,'변경된 파일: '+n)
@@ -170,6 +172,7 @@ def main(action,*args):
         print('import_day30.py → dev → init → build → db → seed/restore → models → index(GPU) → reader → verify-db → tls → serve → share → peer')
         print('기타 · ps logs stats stop restart recreate down export verify paid-on paid-off ask token identity check check-client shell probe')
     elif action=='check':
+        print('전체 7개 설정을 한곳에 모두 작성한 경우에만 검사합니다. 분리 실습에서는 PC check-client를 사용하세요.')
         for key in ['02_workdir','03_local_device','03_db_host','04_container_port','06_cloud_device','07_db_action','08_api']:todo(key)
         print('7개 실습 설정 확인 완료')
     elif action=='check-client':
