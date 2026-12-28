@@ -1,0 +1,52 @@
+{
+  "purpose": "classroom",
+  "training_approved": false,
+  "recorded_at": "2026-12-27T21:05:59+09:00",
+  "level": "Intermediate",
+  "dataset": "dry_bean.csv",
+  "seed": 42,
+  "batch_size": 128,
+  "epochs": 40,
+  "lr": 0.003,
+  "run": "run01",
+  "split_seed": 42,
+  "device": "cpu",
+  "gpu": null,
+  "torch": "2.16.0+cpu",
+  "python": "3.13.12",
+  "sklearn": "1.9.1",
+  "numpy": "2.5.5",
+  "split": [
+    8125,
+    2709,
+    2709
+  ],
+  "columns": [
+    "Area",
+    "Perimeter",
+    "MajorAxisLength",
+    "MinorAxisLength",
+    "AspectRation",
+    "Eccentricity",
+    "ConvexArea",
+    "EquivDiameter",
+    "Extent",
+    "Solidity",
+    "roundness",
+    "Compactness",
+    "ShapeFactor1",
+    "ShapeFactor2",
+    "ShapeFactor3",
+    "ShapeFactor4"
+  ],
+  "classes": [
+    "BARBUNYA",
+    "BOMBAY",
+    "CALI",
+    "DERMASON",
+    "HOROZ",
+    "SEKER",
+    "SIRA"
+  ],
+  "sha256": "af60566fc5a311f15a3367484232f60efae463cff688e25faf7f3a99a3b14f89"
+}

@@ -1,0 +1,86 @@
+{
+  "purpose": "classroom",
+  "training_approved": false,
+  "recorded_at": "2026-12-27T21:06:32+09:00",
+  "level": "Intermediate",
+  "dataset": "dry_bean.csv",
+  "seed": 42,
+  "batch_size": 128,
+  "epochs": 40,
+  "lr": 0.003,
+  "run": "run01",
+  "split_seed": 42,
+  "device": "cpu",
+  "gpu": null,
+  "torch": "2.16.0+cpu",
+  "python": "3.13.12",
+  "sklearn": "1.9.1",
+  "numpy": "2.5.5",
+  "seeds": [
+    42,
+    14,
+    7
+  ],
+  "configs": {
+    "base": {
+      "lr": 0.003,
+      "scaled": true,
+      "drop": 0.0
+    },
+    "raw": {
+      "lr": 0.003,
+      "scaled": false,
+      "drop": 0.0
+    },
+    "drop": {
+      "lr": 0.003,
+      "scaled": true,
+      "drop": 0.25
+    },
+    "slow": {
+      "lr": 0.00030000000000000003,
+      "scaled": true,
+      "drop": 0.0
+    }
+  },
+  "sha256": "af60566fc5a311f15a3367484232f60efae463cff688e25faf7f3a99a3b14f89",
+  "ml_f1": 0.9500593062021591,
+  "ml_acc": 0.9405684754521964,
+  "dnn": "drop",
+  "selected": "DNN",
+  "best_epoch": 16,
+  "summary": {
+    "base": {
+      "mean_f1": 0.9520018998977768,
+      "mean_loss": 0.16885981460412344
+    },
+    "raw": {
+      "mean_f1": 0.8120051785374877,
+      "mean_loss": 0.412241667509079
+    },
+    "drop": {
+      "mean_f1": 0.9524652271717043,
+      "mean_loss": 0.1769197036822637
+    },
+    "slow": {
+      "mean_f1": 0.9513380067889989,
+      "mean_loss": 0.1762613207101822
+    }
+  },
+  "project": {
+    "width": 16,
+    "blocks": 2,
+    "params": 3399,
+    "seeds": [
+      42,
+      14,
+      7
+    ],
+    "epochs": 5,
+    "scaled": true,
+    "optimizer": "Adam",
+    "lr": 0.003,
+    "path": "B",
+    "mean_delta_f1": 0.005202125184725996
+  }
+}

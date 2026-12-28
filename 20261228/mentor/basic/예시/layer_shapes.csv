@@ -1,0 +1,7 @@
+﻿layer,operation,input,output,params
+fc1,Linear,"[128, 16]","[128, 32]",544
+relu,ReLU,"[128, 32]","[128, 32]",0
+fc2,Linear,"[128, 32]","[128, 16]",528
+relu,ReLU,"[128, 16]","[128, 16]",0
+dropout,Dropout,"[128, 16]","[128, 16]",0
+head,Linear,"[128, 16]","[128, 7]",119

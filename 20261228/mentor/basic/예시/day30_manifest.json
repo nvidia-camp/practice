@@ -1,0 +1,39 @@
+{
+  "purpose": "classroom",
+  "training_approved": false,
+  "level": "basic",
+  "selected": "ML",
+  "columns": [
+    "Area",
+    "Perimeter",
+    "MajorAxisLength",
+    "MinorAxisLength",
+    "AspectRation",
+    "Eccentricity",
+    "ConvexArea",
+    "EquivDiameter",
+    "Extent",
+    "Solidity",
+    "roundness",
+    "Compactness",
+    "ShapeFactor1",
+    "ShapeFactor2",
+    "ShapeFactor3",
+    "ShapeFactor4"
+  ],
+  "classes": [
+    "BARBUNYA",
+    "BOMBAY",
+    "CALI",
+    "DERMASON",
+    "HOROZ",
+    "SEKER",
+    "SIRA"
+  ],
+  "dataset_sha256": "af60566fc5a311f15a3367484232f60efae463cff688e25faf7f3a99a3b14f89",
+  "train_row_id": 4060,
+  "files": {
+    "frozen.pt": "62ad2042b8960df39f2574dac4a03a5c09b5ea1e950e3b4a09471c1cbfbd9994",
+    "dry_bean.json": "b23adc0b0bf8b907fa54f8a75ef63630db743901c805544348a17fe85bd9bde5"
+  }
+}

@@ -1,0 +1,81 @@
+Model(
+  (stem): Sequential(
+    (0): Linear(in_features=16, out_features=64, bias=True)
+    (1): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+    (2): ReLU()
+    (3): Dropout(p=0.0, inplace=False)
+  )
+  (blocks): Sequential(
+    (0): ResidualBlock(
+      (down): Sequential(
+        (0): Linear(in_features=64, out_features=32, bias=True)
+        (1): BatchNorm1d(32, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+        (2): ReLU()
+        (3): Dropout(p=0.2, inplace=False)
+      )
+      (up): Linear(in_features=32, out_features=64, bias=True)
+      (norm): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+      (relu): ReLU()
+    )
+    (1): ResidualBlock(
+      (down): Sequential(
+        (0): Linear(in_features=64, out_features=32, bias=True)
+        (1): BatchNorm1d(32, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+        (2): ReLU()
+        (3): Dropout(p=0.2, inplace=False)
+      )
+      (up): Linear(in_features=32, out_features=64, bias=True)
+      (norm): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+      (relu): ReLU()
+    )
+    (2): ResidualBlock(
+      (down): Sequential(
+        (0): Linear(in_features=64, out_features=32, bias=True)
+        (1): BatchNorm1d(32, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+        (2): ReLU()
+        (3): Dropout(p=0.2, inplace=False)
+      )
+      (up): Linear(in_features=32, out_features=64, bias=True)
+      (norm): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+      (relu): ReLU()
+    )
+  )
+  (reduce): Linear(in_features=64, out_features=16, bias=True)
+  (relu): ReLU()
+  (drop): Dropout(p=0.2, inplace=False)
+  (head): Linear(in_features=16, out_features=7, bias=True)
+  (dropout): Dropout(p=0.0, inplace=False)
+)
+
+학습 파라미터 15,527개
+
+stem.0               Linear         [128, 16] → [128, 64]  1,088개
+stem.1               BatchNorm1d    [128, 64] → [128, 64]  128개
+stem.2               ReLU           [128, 64] → [128, 64]  0개
+stem.3               Dropout        [128, 64] → [128, 64]  0개
+blocks.0.down.0      Linear         [128, 64] → [128, 32]  2,080개
+blocks.0.down.1      BatchNorm1d    [128, 32] → [128, 32]  64개
+blocks.0.down.2      ReLU           [128, 32] → [128, 32]  0개
+blocks.0.down.3      Dropout        [128, 32] → [128, 32]  0개
+blocks.0.up          Linear         [128, 32] → [128, 64]  2,112개
+blocks.0.norm        BatchNorm1d    [128, 64] → [128, 64]  128개
+blocks.0.relu        ReLU           [128, 64] → [128, 64]  0개
+blocks.1.down.0      Linear         [128, 64] → [128, 32]  2,080개
+blocks.1.down.1      BatchNorm1d    [128, 32] → [128, 32]  64개
+blocks.1.down.2      ReLU           [128, 32] → [128, 32]  0개
+blocks.1.down.3      Dropout        [128, 32] → [128, 32]  0개
+blocks.1.up          Linear         [128, 32] → [128, 64]  2,112개
+blocks.1.norm        BatchNorm1d    [128, 64] → [128, 64]  128개
+blocks.1.relu        ReLU           [128, 64] → [128, 64]  0개
+blocks.2.down.0      Linear         [128, 64] → [128, 32]  2,080개
+blocks.2.down.1      BatchNorm1d    [128, 32] → [128, 32]  64개
+blocks.2.down.2      ReLU           [128, 32] → [128, 32]  0개
+blocks.2.down.3      Dropout        [128, 32] → [128, 32]  0개
+blocks.2.up          Linear         [128, 32] → [128, 64]  2,112개
+blocks.2.norm        BatchNorm1d    [128, 64] → [128, 64]  128개
+blocks.2.relu        ReLU           [128, 64] → [128, 64]  0개
+reduce               Linear         [128, 64] → [128, 16]  1,040개
+relu                 ReLU           [128, 16] → [128, 16]  0개
+drop                 Dropout        [128, 16] → [128, 16]  0개
+dropout              Dropout        [128, 16] → [128, 16]  0개
+head                 Linear         [128, 16] → [128, 7]  119개

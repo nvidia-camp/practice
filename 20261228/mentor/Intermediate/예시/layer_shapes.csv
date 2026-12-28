@@ -1,0 +1,13 @@
+﻿layer,operation,input,output,params
+first.0,Linear,"[128, 16]","[128, 64]",1088
+first.1,BatchNorm1d,"[128, 64]","[128, 64]",128
+first.2,ReLU,"[128, 64]","[128, 64]",0
+first.3,Dropout,"[128, 64]","[128, 64]",0
+second.0,Linear,"[128, 64]","[128, 32]",2080
+second.1,BatchNorm1d,"[128, 32]","[128, 32]",64
+second.2,ReLU,"[128, 32]","[128, 32]",0
+second.3,Dropout,"[128, 32]","[128, 32]",0
+third,Linear,"[128, 32]","[128, 16]",528
+relu,ReLU,"[128, 16]","[128, 16]",0
+dropout,Dropout,"[128, 16]","[128, 16]",0
+head,Linear,"[128, 16]","[128, 7]",119

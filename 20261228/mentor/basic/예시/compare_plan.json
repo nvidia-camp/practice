@@ -1,0 +1,49 @@
+{
+  "purpose": "classroom",
+  "training_approved": false,
+  "recorded_at": "2026-12-27T21:06:30+09:00",
+  "level": "basic",
+  "dataset": "dry_bean.csv",
+  "seed": 42,
+  "batch_size": 128,
+  "epochs": 40,
+  "lr": 0.003,
+  "run": "run01",
+  "split_seed": 42,
+  "device": "cpu",
+  "gpu": null,
+  "torch": "2.16.0+cpu",
+  "python": "3.13.12",
+  "sklearn": "1.9.1",
+  "numpy": "2.5.5",
+  "seeds": [
+    42,
+    14,
+    7
+  ],
+  "configs": {
+    "base": {
+      "lr": 0.003,
+      "scaled": true,
+      "drop": 0.0
+    },
+    "raw": {
+      "lr": 0.003,
+      "scaled": false,
+      "drop": 0.0
+    },
+    "drop": {
+      "lr": 0.003,
+      "scaled": true,
+      "drop": 0.25
+    },
+    "slow": {
+      "lr": 0.00030000000000000003,
+      "scaled": true,
+      "drop": 0.0
+    }
+  },
+  "sha256": "af60566fc5a311f15a3367484232f60efae463cff688e25faf7f3a99a3b14f89",
+  "ml_f1": 0.9500593062021591,
+  "ml_acc": 0.9405684754521964
+}

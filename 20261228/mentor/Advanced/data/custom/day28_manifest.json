@@ -1,0 +1,47 @@
+{
+  "mode": "live_review",
+  "quality_status": "review_required",
+  "training_approved": false,
+  "source_sha256": "a9efa69741c6c5d95167c962a13da23a456f7e940402a5add12639790e01f714",
+  "processed_sha256": "35728f9ef0d53b1969b6867cbdc16607fd95044ba92f5826ecbdeb39cd980bbd",
+  "day21_handoff_sha256": "b3391411aa5c0b22a56fbc91f402fc7f589ddb09a15e0ae7d6a7204490c35f15",
+  "input_origin": "personal",
+  "mapped_payload_sha256": "3cccb5f748e6441c8cba4dc15cd7e104ea5d166a2caee256406c2f575d282fb6",
+  "input_rows": 13611,
+  "excluded_rows": 68,
+  "candidate_rows": 13543,
+  "features": [
+    "Area",
+    "Perimeter",
+    "MajorAxisLength",
+    "MinorAxisLength",
+    "AspectRation",
+    "Eccentricity",
+    "ConvexArea",
+    "EquivDiameter",
+    "Extent",
+    "Solidity",
+    "roundness",
+    "Compactness",
+    "ShapeFactor1",
+    "ShapeFactor2",
+    "ShapeFactor3",
+    "ShapeFactor4"
+  ],
+  "label": "target",
+  "classes": {
+    "SEKER": 2027,
+    "BARBUNYA": 1322,
+    "BOMBAY": 522,
+    "CALI": 1630,
+    "HOROZ": 1860,
+    "SIRA": 2636,
+    "DERMASON": 3546
+  },
+  "policy": "same 16 features and same Class, keep lowest sample_id",
+  "files": {
+    "dry_bean.csv": "af60566fc5a311f15a3367484232f60efae463cff688e25faf7f3a99a3b14f89",
+    "duplicate_pairs.csv": "1b4421eb6584af79f5ea2316e103fbbf28ef03f835bfeddc7e72d78484f3b204",
+    "README.md": "c86d7aab25b75106574604857bc977d27dfbbdc60682e4088262c477a7c1267e"
+  }
+}
