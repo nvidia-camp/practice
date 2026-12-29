@@ -1,0 +1,45 @@
+<!doctype html><html lang="ko"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Day 07 · Basic 구조 읽기</title>
+<style>:root{--navy:#1c2b40;--ink:#222f44;--blue:#426fa3;--pale:#edf3f9;--line:#d7e0eb;--muted:#5c6b7c;--paper:#fff;--bg:#f3f6fa;--teal:#2b6f65;--ok:#19695a;--warn:#986319;--bad:#b33a40;--shadow:0 12px 32px #1c2b400a;--radius:16px}
+*{box-sizing:border-box}html{font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif;color:var(--ink);background:var(--bg);font-size:17px}body{margin:0}button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);padding:9px 14px;line-height:1.35;font-weight:600}button:hover{background:var(--pale);border-color:var(--blue)}button:disabled{cursor:not-allowed;opacity:.5}button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}button.ghost{background:transparent;border-color:transparent}button.small{padding:5px 9px;font-size:13px}button.selected,button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}button.danger{color:var(--bad)}a{color:var(--blue)}
+body{word-break:keep-all;font-family:'Malgun Gothic','Noto Sans CJK KR',sans-serif}main{max-width:1160px;margin:0 auto;padding:26px 32px}header,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;color:var(--muted);font-size:14px;border-bottom:2px solid var(--navy);padding-bottom:15px}strong{color:var(--blue)}h1{font-size:clamp(25px,3.4vw,36px);margin:24px 0 9px;color:var(--navy)}p{margin:6px 0 18px;line-height:1.65}nav{font-size:16px;margin:20px 0}nav span{margin-left:auto;font-weight:bold;color:var(--teal)}#flow{display:flex;padding:25px 12px;background:white;border:1px solid var(--line);border-radius:12px;align-items:center;justify-content:space-evenly}.unit{flex:1;text-align:center;min-width:0}.unit button{background:none;border:0;padding:0 2px;width:100%;font-size:15px;min-height:169px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-bottom:3px solid transparent;border-radius:0}.unit button[aria-pressed=true]{color:var(--teal);border-bottom-color:var(--teal);background:#f1f9f6}.unit svg{width:118px;max-width:100%;height:100px;display:block}.unit small{display:block;color:var(--muted);margin-bottom:4px}.unit em{font-style:normal;font-size:14px;margin-top:6px}.arrow{font-size:20px;color:var(--blue)}article{background:var(--pale);border-left:4px solid var(--blue);padding:16px 24px;margin-top:18px}h2{font-size:21px;margin:0 0 12px}article p{font-size:16px;margin:7px 0}footer{margin-top:18px;line-height:1.7;font-size:14px;color:var(--muted)}#route{color:var(--blue);font-weight:bold}#question{font-weight:bold;margin-top:15px;color:var(--navy)}details{margin:12px 0;font-size:16px}summary{font-weight:bold;cursor:pointer;color:var(--teal)}@media(max-width:810px){main{padding:16px}nav span{margin-left:0}#flow{flex-direction:column;padding:7px}.unit{width:100%}.unit button{flex-direction:row;justify-content:space-between;min-height:76px;padding:0 10px}.unit svg{width:78px;height:74px}.arrow{transform:rotate(90deg)}.unit small{margin:0}.unit em{min-width:107px}article{padding:10px 14px}}
+</style><main>
+<header><strong>AI CORE　 /　 DAY 07</strong><span>4교시　·　33~43쪽　 /　 Basic</span></header>
+<h1>두 번의 풀링으로 사진 분류하기</h1><p>사진 한 장을 넣었을 때의 모양입니다. 입력 크기를 바꾼 뒤 블록을 누르면 연산 순서와 파라미터 수를 볼 수 있습니다.</p>
+<nav>입력 크기 <button id="w128">128 × 128</button><button id="w224">224 × 224</button><span id="total"></span></nav>
+<div id="flow" aria-label="모델의 데이터 흐름"></div>
+<footer>그림의 숫자는 채널 × 높이 × 너비입니다. 마지막은 사진 수 × 정답 종류입니다. 겹친 면은 채널 묶음을 나타내며 실제 장수와는 다릅니다.</footer>
+<article aria-live="polite"><h2 id="node"></h2><p id="route"></p><p id="explain"></p></article>
+<p id="question">224로 바꾸면 계산량이 늘어납니다. 어떤 층의 가중치 수가 바뀔까요?</p>
+<details><summary>실행한 다음 해설 확인</summary><p>어느 층도 가중치 수가 바뀌지 않습니다. 같은 필터를 더 많은 위치에서 사용하고, GAP가 채널마다 숫자 하나를 남겨 마지막 선형층의 입력 폭을 고정합니다. s04_model.py에서 두 출력과 파라미터 수를 확인하세요.</p></details>
+<footer>강민준　·　AI Core　 /　 CNN과 전이학습　 /　 2026.12.29</footer></main>
+<script>
+const arch=0, widths=arch?[32,64,128]:[32,64], $=id=>document.getElementById(id);
+let side=128, active=1;
+function layers(){
+ let out=[['RGB 입력','3 × '+side+' × '+side,0,'사진 → 크기 조정 → 텐서 → 한 장의 배치','배치 축을 포함한 모양은 [1, 3, '+side+', '+side+']입니다. 세 채널은 각각 빨강, 초록, 파랑의 밝기를 뜻합니다.']];
+ let a=3,h=side;
+ for(let [j,b] of widths.entries()){
+  const p=arch===0?9*a*b+b:9*a*b+2*b+arch*(9*b*b+2*b);
+  const components=['합성곱 → ReLU → 최대 풀링','[합성곱 → 배치 정규화 → ReLU] 두 번 → 최대 풀링','합성곱 → 배치 정규화 → ReLU → 최대 풀링 → 잔차 블록'][arch];
+  let t='채널은 '+a+'개에서 '+b+'개로 바뀝니다. 3 × 3 필터와 패딩 1이 한 변을 유지하고, 풀링이 '+h+'에서 '+h/2+'로 줄입니다. ';
+  t+=['합성곱의 필터마다 편향을 하나씩 더합니다.','두 번째 합성곱은 입력과 출력의 채널 수가 같습니다. 배치 정규화가 채널마다 배율과 이동량을 학습합니다.','잔차 블록에서는 합성곱 두 번을 거친 F(x)와 우회한 x가 같은 모양입니다. 더한 뒤 ReLU를 적용합니다.'][arch];
+  h/=2;out.push(['블록 '+(j+1),b+' × '+h+' × '+h,p,components,t]);a=b;
+ }
+ out.push(['공간 평균',a+' × 1 × 1',0,(arch===0?'Dropout(0.2) → ':arch===1?'Dropout(0.3) → ':'')+'GAP → Flatten','각 채널의 '+h+' × '+h+'개 값을 평균 하나로 줄입니다. 배치 축을 남기고 펼치면 사진 한 장이 '+a+'개 특징으로 요약됩니다.']);
+ out.push(['분류기','1 × 10',(a+1)*10,'Linear('+a+', 10)','특징 '+a+'개에 각각 10종의 가중치를 적용하고 편향 10개를 더합니다. 결과는 확률로 바꾸기 전의 원점수입니다.']);return out;
+}
+function visual(j,n){
+ let s='<svg aria-hidden="true" viewBox="0 0 128 100">',w=(j===0?76:Math.max(31,69-10*j))*(side===128?.82:1),d=j?3+j:3;
+ if(j>=n-2){for(let k=0;k<(j===n-1?10:12);k++){s+='<rect x="'+(j===n-1?50:43+(k%4)*11)+'" y="'+(j===n-1?11+8*k:33+Math.floor(k/4)*12)+'" width="'+(j===n-1?28:9)+'" height="'+(j===n-1?5:10)+'" rx="1" fill="'+(j===n-1?'#2b6f65':'#527eab')+'"/>'}}
+ else for(let k=0;k<d;k++){s+='<rect x="'+(64-w/2+(d-1)/2*5-5*k)+'" y="'+(50-w/2-(d-1)/2*4+4*k)+'" width="'+w+'" height="'+w+'" rx="3" fill="'+(j?['#406696','#7494b8','#c9dcec'][k==d-1?2:k?1:0]:['#b66c66','#56a28e','#6c93c4'][k])+'" stroke="#294c74" stroke-width="1.3"/>'}
+ return s+'</svg>';
+}
+function render(){
+ const ls=layers(),n=ls.length;
+ $('flow').innerHTML=ls.map(([title,shape,p],j)=>'<div class="unit"><button data-i="'+j+'" aria-pressed="'+(active===j)+'">'+visual(j,n)+'<span>'+title+'</span><em '+(j===n-1?'id="result"':'')+'>'+shape+'</em></button></div>').join('<span class="arrow">→</span>');
+ document.querySelectorAll('[data-i]').forEach(btn=>btn.onclick=()=>{active=+btn.dataset.i;render();document.querySelector(`[data-i="${active}"]`).focus({preventScroll:true})});
+ $('total').textContent='전체 파라미터　'+ls.reduce((a,row)=>a+row[2],0).toLocaleString('en-US')+'개';
+ const r=ls[active];$('node').textContent=r[0]+'　·　파라미터 '+r[2].toLocaleString('en-US')+'개';$('route').textContent=r[3];$('explain').textContent=r[4];
+ for(let w of [128,224]){$('w'+w).setAttribute('aria-pressed',side===w);$('w'+w).onclick=()=>{side=w;render()}}
+}render();
+</script></html>

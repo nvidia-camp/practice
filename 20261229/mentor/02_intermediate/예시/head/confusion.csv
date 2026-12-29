@@ -1,0 +1,11 @@
+﻿actual/predicted,Bear,Bird,Cat,Dog,Elephant,Frog,Horse,Lion,Monkey,Tiger
+Bear,39,0,0,1,0,0,0,0,0,0
+Bird,0,40,0,0,0,0,0,0,0,0
+Cat,0,0,37,1,0,0,0,1,0,1
+Dog,0,0,0,39,0,0,1,0,0,0
+Elephant,0,0,0,0,36,0,1,1,1,1
+Frog,0,0,0,0,0,40,0,0,0,0
+Horse,0,0,0,0,1,0,39,0,0,0
+Lion,0,0,0,0,0,1,1,37,1,0
+Monkey,1,0,0,0,0,0,0,0,39,0
+Tiger,0,0,0,0,0,0,0,0,0,40

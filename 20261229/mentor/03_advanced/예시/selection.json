@@ -1,0 +1,63 @@
+{
+  "config": {
+    "classes": [
+      "Bear",
+      "Bird",
+      "Cat",
+      "Dog",
+      "Elephant",
+      "Frog",
+      "Horse",
+      "Lion",
+      "Monkey",
+      "Tiger"
+    ],
+    "transform": "RGB / Resize 256 / CenterCrop 224 / ImageNet",
+    "digest": "2c93c91cc0958a3823961472a69b61fd4e3cc2ae237c39ae6ddbf3251652cc78",
+    "seed": 42,
+    "batch": 16,
+    "epochs": 6,
+    "flip": true,
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "level": "Advanced",
+    "torch": "2.14.0+cu130",
+    "torchvision": "0.29.0+cu130"
+  },
+  "runs": [
+    "advanced",
+    "head",
+    "last",
+    "all"
+  ],
+  "best": {
+    "run": "head",
+    "mode": "head",
+    "epoch": 6,
+    "val_acc": 0.9825,
+    "val_loss": 0.10979445278644562,
+    "val_f1": 0.9824664010001563,
+    "gain_pp": 87.5,
+    "seconds": 38.35219530000177,
+    "peak_mib": 234.701171875,
+    "trainable": 5130
+  },
+  "project": {
+    "run": "project",
+    "mode": "project",
+    "epoch": 6,
+    "val_acc": 0.3725,
+    "val_loss": 1.8282078504562378,
+    "val_f1": 0.35889230657124604,
+    "gain_pp": 26.5,
+    "seconds": 37.15284570000222,
+    "peak_mib": 138.1005859375,
+    "trainable": 47578
+  },
+  "hashes": {
+    "advanced": "5ad59002a3b1c7827647b9f2957157706265c11045567a24013ba5f506f873f7",
+    "head": "5988561e852a2c2cdc2fadb3a287a65e6c5502ae24f0b0573e91b9fe88edec64",
+    "last": "5381cff8690afc7db83bb7172602f7365f33260eca4a6bc6e5b131031a30152a",
+    "all": "2146150f798c5ffc953bb0a7e664138fd5cdc411b35ba022773ce4e9142086bb",
+    "project": "49eef354469f38b390886a9ab2e002634408d6135150fdeda1e7e76606522c77"
+  }
+}

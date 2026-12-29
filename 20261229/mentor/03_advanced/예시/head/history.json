@@ -1,0 +1,98 @@
+{
+  "mode": "head",
+  "config": {
+    "classes": [
+      "Bear",
+      "Bird",
+      "Cat",
+      "Dog",
+      "Elephant",
+      "Frog",
+      "Horse",
+      "Lion",
+      "Monkey",
+      "Tiger"
+    ],
+    "transform": "RGB / Resize 256 / CenterCrop 224 / ImageNet",
+    "digest": "2c93c91cc0958a3823961472a69b61fd4e3cc2ae237c39ae6ddbf3251652cc78",
+    "seed": 42,
+    "batch": 16,
+    "epochs": 6,
+    "flip": true,
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "level": "Advanced",
+    "torch": "2.14.0+cu130",
+    "torchvision": "0.29.0+cu130"
+  },
+  "seconds": 38.35219530000177,
+  "peak_mib": 234.701171875,
+  "history": [
+    {
+      "epoch": 0,
+      "train_loss": null,
+      "train_acc": null,
+      "loss": 2.641479253768921,
+      "acc": 0.1075,
+      "f1": 0.04696649561863403,
+      "lr": ""
+    },
+    {
+      "epoch": 1,
+      "train_loss": 0.9697677493095398,
+      "train_acc": 0.7691666666666667,
+      "loss": 0.3284964859485626,
+      "acc": 0.9575,
+      "f1": 0.9576863560574014,
+      "lr": "0.001"
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.23784127493699392,
+      "train_acc": 0.9633333333333334,
+      "loss": 0.1882568895816803,
+      "acc": 0.975,
+      "f1": 0.9748853910804305,
+      "lr": "0.001"
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.14333844621976216,
+      "train_acc": 0.9816666666666667,
+      "loss": 0.14207740128040314,
+      "acc": 0.9825,
+      "f1": 0.9824664010001563,
+      "lr": "0.001"
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.1092198256154855,
+      "train_acc": 0.985,
+      "loss": 0.12860813736915588,
+      "acc": 0.975,
+      "f1": 0.9749003435398412,
+      "lr": "0.0005"
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.09237378982206186,
+      "train_acc": 0.99,
+      "loss": 0.11823967844247818,
+      "acc": 0.98,
+      "f1": 0.9799291317542835,
+      "lr": "0.0005"
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.08076390847563744,
+      "train_acc": 0.99,
+      "loss": 0.10979445278644562,
+      "acc": 0.9825,
+      "f1": 0.9824664010001563,
+      "lr": "0.0005"
+    }
+  ],
+  "trainable": 5130,
+  "best_epoch": 6,
+  "gain_pp": 87.5,
+  "checkpoint_hash": "5988561e852a2c2cdc2fadb3a287a65e6c5502ae24f0b0573e91b9fe88edec64"
+}

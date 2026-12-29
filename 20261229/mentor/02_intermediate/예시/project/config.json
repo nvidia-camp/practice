@@ -1,0 +1,24 @@
+{
+  "classes": [
+    "Bear",
+    "Bird",
+    "Cat",
+    "Dog",
+    "Elephant",
+    "Frog",
+    "Horse",
+    "Lion",
+    "Monkey",
+    "Tiger"
+  ],
+  "transform": "RGB / Resize 256 / CenterCrop 224 / ImageNet",
+  "digest": "2c93c91cc0958a3823961472a69b61fd4e3cc2ae237c39ae6ddbf3251652cc78",
+  "seed": 42,
+  "batch": 16,
+  "epochs": 6,
+  "flip": true,
+  "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+  "level": "Intermediate",
+  "torch": "2.14.0+cu130",
+  "torchvision": "0.29.0+cu130"
+}

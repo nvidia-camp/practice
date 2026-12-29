@@ -1,0 +1,32 @@
+{
+  "run": "project",
+  "mode": "project",
+  "level": "basic",
+  "epoch": 6,
+  "classes": [
+    "Bear",
+    "Bird",
+    "Cat",
+    "Dog",
+    "Elephant",
+    "Frog",
+    "Horse",
+    "Lion",
+    "Monkey",
+    "Tiger"
+  ],
+  "transform": "RGB / Resize 256 / CenterCrop 224 / ImageNet",
+  "dataset_sha256": "2c93c91cc0958a3823961472a69b61fd4e3cc2ae237c39ae6ddbf3251652cc78",
+  "architecture": "MyCNN_v4",
+  "width": 16,
+  "blocks": 2,
+  "source": "scikit-image data.chelsea · 12/18 관찰용 원본 · https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.chelsea",
+  "files": {
+    "best.pt": "f9701aef3debddc965e5b90a0d6745a195b5db7b93ed7074dc211975da89d39a",
+    "chelsea.png": "596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb"
+  },
+  "sample": {
+    "label": "Lion",
+    "score": 0.38177
+  }
+}
