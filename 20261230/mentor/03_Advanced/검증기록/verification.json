@@ -1,0 +1,114 @@
+{
+  "paths": {
+    "direct": [
+      {
+        "task": "table",
+        "model": "project",
+        "label": "CALI",
+        "score": 0.80501
+      },
+      {
+        "task": "image",
+        "model": "project",
+        "label": "Lion",
+        "score": 0.338362
+      },
+      {
+        "task": "power",
+        "model": "lstm",
+        "date": "2015-01-01",
+        "value": 1243.649,
+        "unit": "GWh"
+      }
+    ],
+    "langchain": [
+      {
+        "task": "table",
+        "model": "project",
+        "label": "CALI",
+        "score": 0.80501
+      },
+      {
+        "task": "image",
+        "model": "project",
+        "label": "Lion",
+        "score": 0.338362
+      },
+      {
+        "task": "power",
+        "model": "lstm",
+        "date": "2015-01-01",
+        "value": 1243.649,
+        "unit": "GWh"
+      }
+    ],
+    "mcp": [
+      {
+        "task": "table",
+        "model": "project",
+        "label": "CALI",
+        "score": 0.80501
+      },
+      {
+        "task": "image",
+        "model": "project",
+        "label": "Lion",
+        "score": 0.338362
+      },
+      {
+        "task": "power",
+        "model": "lstm",
+        "date": "2015-01-01",
+        "value": 1243.649,
+        "unit": "GWh"
+      }
+    ],
+    "fastapi_in_process": [
+      {
+        "task": "table",
+        "model": "project",
+        "label": "CALI",
+        "score": 0.80501
+      },
+      {
+        "task": "image",
+        "model": "project",
+        "label": "Lion",
+        "score": 0.338362
+      },
+      {
+        "task": "power",
+        "model": "lstm",
+        "date": "2015-01-01",
+        "value": 1243.649,
+        "unit": "GWh"
+      }
+    ]
+  },
+  "swaps": {
+    "rnn": {
+      "task": "power",
+      "model": "rnn",
+      "date": "2015-01-01",
+      "value": 1219.453,
+      "unit": "GWh"
+    },
+    "lstm": {
+      "task": "power",
+      "model": "lstm",
+      "date": "2015-01-01",
+      "value": 1243.649,
+      "unit": "GWh"
+    },
+    "transformer": {
+      "task": "power",
+      "model": "transformer",
+      "date": "2015-01-01",
+      "value": 1265.095,
+      "unit": "GWh"
+    }
+  },
+  "invalid": 6,
+  "unavailable": 503,
+  "restored": true
+}

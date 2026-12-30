@@ -1,0 +1,10 @@
+.env
+day06.local.env
+day07.local.env
+day0?.local.env*.off
+day0?.local.tmp
+.venv/
+__pycache__/
+run*/
+outputs/*
+!outputs/README.md

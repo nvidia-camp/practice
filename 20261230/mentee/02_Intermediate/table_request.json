@@ -1,0 +1,21 @@
+{
+  "task": "table",
+  "values": {
+    "Area": 65293.0,
+    "Perimeter": 973.285,
+    "MajorAxisLength": 359.7692789328286,
+    "MinorAxisLength": 233.30728390350438,
+    "AspectRation": 1.542040492321829,
+    "Eccentricity": 0.7612219795896936,
+    "ConvexArea": 66249.0,
+    "EquivDiameter": 288.32903009303965,
+    "Extent": 0.7148972977707704,
+    "Solidity": 0.9855695935032982,
+    "roundness": 0.866156616147705,
+    "Compactness": 0.8014276009010559,
+    "ShapeFactor1": 0.005510074264206403,
+    "ShapeFactor2": 0.0014021497414903883,
+    "ShapeFactor3": 0.6422861994860223,
+    "ShapeFactor4": 0.9904313272669424
+  }
+}

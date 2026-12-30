@@ -1,0 +1,230 @@
+[
+  {
+    "id": "20261230-A-01-01",
+    "hour": 1,
+    "file": "sequence.py",
+    "title": "요일을 각도로 표현하기"
+  },
+  {
+    "id": "20261230-A-01-02",
+    "hour": 1,
+    "file": "sequence.py",
+    "title": "과거 28일의 입력 창 만들기"
+  },
+  {
+    "id": "20261230-A-01-03",
+    "hour": 1,
+    "file": "sequence.py",
+    "title": "각 창에 다음 날 정답 붙이기"
+  },
+  {
+    "id": "20261230-A-01-04",
+    "hour": 1,
+    "file": "inspect_step.py",
+    "title": "검증 경계에서 누수 확인하기"
+  },
+  {
+    "id": "20261230-A-01-05",
+    "hour": 1,
+    "file": "inspect_step.py",
+    "title": "정답 정렬 자동 검사하기"
+  },
+  {
+    "id": "20261230-A-02-01",
+    "hour": 2,
+    "file": "inspect_step.py",
+    "title": "마지막 은닉상태 선택하기"
+  },
+  {
+    "id": "20261230-A-02-02",
+    "hour": 2,
+    "file": "inspect_step.py",
+    "title": "첫 시점의 입력 항 구하기"
+  },
+  {
+    "id": "20261230-A-02-03",
+    "hour": 2,
+    "file": "inspect_step.py",
+    "title": "순환 항과 편향 분리하기"
+  },
+  {
+    "id": "20261230-A-02-04",
+    "hour": 2,
+    "file": "inspect_step.py",
+    "title": "RNN 한 시점 재현하기"
+  },
+  {
+    "id": "20261230-A-03-01",
+    "hour": 3,
+    "file": "sequence.py",
+    "title": "같은 단위로 손실 계산하기"
+  },
+  {
+    "id": "20261230-A-03-02",
+    "hour": 3,
+    "file": "inspect_step.py",
+    "title": "LSTM의 네 묶음 분리하기"
+  },
+  {
+    "id": "20261230-A-03-03",
+    "hour": 3,
+    "file": "inspect_step.py",
+    "title": "셀 상태 갱신하기"
+  },
+  {
+    "id": "20261230-A-03-04",
+    "hour": 3,
+    "file": "inspect_step.py",
+    "title": "바깥으로 전달할 상태 확인하기"
+  },
+  {
+    "id": "20261230-A-04-01",
+    "hour": 4,
+    "file": "inspect_step.py",
+    "title": "세 투영을 한 번에 계산하기"
+  },
+  {
+    "id": "20261230-A-04-02",
+    "hour": 4,
+    "file": "inspect_step.py",
+    "title": "헤드별 Q·K·V 만들기"
+  },
+  {
+    "id": "20261230-A-04-03",
+    "hour": 4,
+    "file": "inspect_step.py",
+    "title": "스케일을 적용한 내적 구하기"
+  },
+  {
+    "id": "20261230-A-04-04",
+    "hour": 4,
+    "file": "inspect_step.py",
+    "title": "질의 행별로 정규화하기"
+  },
+  {
+    "id": "20261230-A-04-05",
+    "hour": 4,
+    "file": "inspect_step.py",
+    "title": "가중합과 헤드 결합하기"
+  },
+  {
+    "id": "20261230-A-05-01",
+    "hour": 5,
+    "file": "sequence.py",
+    "title": "검증 자료로 후보 확정하기"
+  },
+  {
+    "id": "20261230-A-05-02",
+    "hour": 5,
+    "file": "sequence.py",
+    "title": "7일 전 같은 요일 기준선 만들기"
+  },
+  {
+    "id": "20261230-A-05-03",
+    "hour": 5,
+    "file": "sequence.py",
+    "title": "평균 절대 오차 계산하기"
+  },
+  {
+    "id": "20261230-A-05-04",
+    "hour": 5,
+    "file": "sequence.py",
+    "title": "큰 오차에 민감한 지표 계산하기"
+  },
+  {
+    "id": "20261230-A-05-05",
+    "hour": 5,
+    "file": "sequence.py",
+    "title": "기준선 대비 감소율 구하기"
+  },
+  {
+    "id": "20261230-A-06-01",
+    "hour": 6,
+    "file": "ai_core.py",
+    "title": "체크포인트 경로 결정하기"
+  },
+  {
+    "id": "20261230-A-06-02",
+    "hour": 6,
+    "file": "ai_core.py",
+    "title": "전이학습 모델의 출력층 복원하기"
+  },
+  {
+    "id": "20261230-A-06-03",
+    "hour": 6,
+    "file": "ai_core.py",
+    "title": "표의 특성 순서 복구하기"
+  },
+  {
+    "id": "20261230-A-06-04",
+    "hour": 6,
+    "file": "ai_core.py",
+    "title": "훈련 때의 특성 재사용하기"
+  },
+  {
+    "id": "20261230-A-06-05",
+    "hour": 6,
+    "file": "ai_core.py",
+    "title": "예측을 GWh로 되돌리기"
+  },
+  {
+    "id": "20261230-A-07-01",
+    "hour": 7,
+    "file": "model_slot.py",
+    "title": "예측 전용 호출부 교체하기"
+  },
+  {
+    "id": "20261230-A-07-02",
+    "hour": 7,
+    "file": "mcp_stdio.py",
+    "title": "도구 입력 스키마를 업무별로 정리하기"
+  },
+  {
+    "id": "20261230-A-07-03",
+    "hour": 7,
+    "file": "mcp_stdio.py",
+    "title": "MCP 요청을 AI Core로 연결하기"
+  },
+  {
+    "id": "20261230-A-07-04",
+    "hour": 7,
+    "file": "mcp_client.py",
+    "title": "초기화 완료 알림 보내기"
+  },
+  {
+    "id": "20261230-A-07-05",
+    "hour": 7,
+    "file": "mcp_client.py",
+    "title": "선택한 MCP 도구 호출하기"
+  },
+  {
+    "id": "20261230-A-08-01",
+    "hour": 8,
+    "file": "check.py",
+    "title": "날짜와 소비량 오류 네 종류 만들기"
+  },
+  {
+    "id": "20261230-A-08-02",
+    "hour": 8,
+    "file": "check.py",
+    "title": "업무 코드 유지한 채 모델 교체하기"
+  },
+  {
+    "id": "20261230-A-08-03",
+    "hour": 8,
+    "file": "check.py",
+    "title": "교체 전후 응답 규칙 검증하기"
+  },
+  {
+    "id": "20261230-A-08-04",
+    "hour": 8,
+    "file": "check.py",
+    "title": "검사가 실패해도 원래 모델 복구하기"
+  },
+  {
+    "id": "20261230-A-08-05",
+    "hour": 8,
+    "file": "check.py",
+    "title": "원복 후 기준 응답 재확인하기"
+  }
+]

@@ -1,0 +1,2 @@
+﻿model,width,seed,n,correct,accuracy,macro_f1
+MyNet_B,16,42,2709,2485,0.917312661498708,0.9292103585401362

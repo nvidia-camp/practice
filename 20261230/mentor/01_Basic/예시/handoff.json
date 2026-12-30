@@ -1,0 +1,24 @@
+{
+  "before": {
+    "task": "power",
+    "model": "lstm",
+    "date": "2015-01-01",
+    "value": 1243.649,
+    "unit": "GWh"
+  },
+  "received": {
+    "task": "power",
+    "model": "transformer",
+    "date": "2015-01-01",
+    "value": 1265.095,
+    "unit": "GWh"
+  },
+  "restored": {
+    "task": "power",
+    "model": "lstm",
+    "date": "2015-01-01",
+    "value": 1243.649,
+    "unit": "GWh"
+  },
+  "sha256": "09fe68aede95c8f58ee07a5bb706006bae71d761d1231ac7786b8b09096a53b7"
+}

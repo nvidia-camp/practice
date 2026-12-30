@@ -1,0 +1,122 @@
+[
+  {
+    "id": "20261230-B-01-01",
+    "hour": 1,
+    "file": "sequence.py",
+    "title": "과거 28일의 입력 창 만들기"
+  },
+  {
+    "id": "20261230-B-01-02",
+    "hour": 1,
+    "file": "sequence.py",
+    "title": "각 창에 다음 날 정답 붙이기"
+  },
+  {
+    "id": "20261230-B-02-01",
+    "hour": 2,
+    "file": "sequence.py",
+    "title": "RNN의 입력 차원 지정하기"
+  },
+  {
+    "id": "20261230-B-02-02",
+    "hour": 2,
+    "file": "inspect_step.py",
+    "title": "마지막 은닉상태 선택하기"
+  },
+  {
+    "id": "20261230-B-03-01",
+    "hour": 3,
+    "file": "sequence.py",
+    "title": "LSTM 생성하기"
+  },
+  {
+    "id": "20261230-B-03-02",
+    "hour": 3,
+    "file": "sequence.py",
+    "title": "같은 단위로 손실 계산하기"
+  },
+  {
+    "id": "20261230-B-04-01",
+    "hour": 4,
+    "file": "sequence.py",
+    "title": "입력 투영층 만들기"
+  },
+  {
+    "id": "20261230-B-04-02",
+    "hour": 4,
+    "file": "sequence.py",
+    "title": "단일 인코더 층 구성하기"
+  },
+  {
+    "id": "20261230-B-05-01",
+    "hour": 5,
+    "file": "sequence.py",
+    "title": "검증 자료로 후보 확정하기"
+  },
+  {
+    "id": "20261230-B-05-02",
+    "hour": 5,
+    "file": "sequence.py",
+    "title": "평균 절대 오차 계산하기"
+  },
+  {
+    "id": "20261230-B-05-03",
+    "hour": 5,
+    "file": "sequence.py",
+    "title": "큰 오차에 민감한 지표 계산하기"
+  },
+  {
+    "id": "20261230-B-06-01",
+    "hour": 6,
+    "file": "ai_core.py",
+    "title": "표의 특성 순서 복구하기"
+  },
+  {
+    "id": "20261230-B-06-02",
+    "hour": 6,
+    "file": "ai_core.py",
+    "title": "사진 분류기에 입력 보내기"
+  },
+  {
+    "id": "20261230-B-06-03",
+    "hour": 6,
+    "file": "ai_core.py",
+    "title": "예측을 GWh로 되돌리기"
+  },
+  {
+    "id": "20261230-B-07-01",
+    "hour": 7,
+    "file": "model_slot.py",
+    "title": "예측 전용 호출부 교체하기"
+  },
+  {
+    "id": "20261230-B-07-02",
+    "hour": 7,
+    "file": "service.py",
+    "title": "프로세스 시작 시 모델 준비하기"
+  },
+  {
+    "id": "20261230-B-07-03",
+    "hour": 7,
+    "file": "service.py",
+    "title": "예측 API에서 추론 위임하기"
+  },
+  {
+    "id": "20261230-B-08-01",
+    "hour": 8,
+    "file": "check.py",
+    "title": "세 업무의 정상 결과 대조하기"
+  },
+  {
+    "id": "20261230-B-08-02",
+    "hour": 8,
+    "file": "check.py",
+    "title": "모델 준비 실패 재현하기"
+  },
+  {
+    "id": "20261230-B-08-03",
+    "hour": 8,
+    "file": "check.py",
+    "title": "교체 전후 응답 규칙 검증하기"
+  }
+]

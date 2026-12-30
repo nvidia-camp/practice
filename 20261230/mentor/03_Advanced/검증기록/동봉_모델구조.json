@@ -1,0 +1,382 @@
+{
+  "table": {
+    "params": 3399,
+    "steps": [
+      {
+        "name": "stem",
+        "layer": "Sequential",
+        "input": [
+          1,
+          16
+        ],
+        "output": [
+          1,
+          32
+        ],
+        "params": 544
+      },
+      {
+        "name": "blocks.0",
+        "layer": "TableBlock",
+        "input": [
+          1,
+          32
+        ],
+        "output": [
+          1,
+          32
+        ],
+        "params": 1104
+      },
+      {
+        "name": "blocks.1",
+        "layer": "TableBlock",
+        "input": [
+          1,
+          32
+        ],
+        "output": [
+          1,
+          32
+        ],
+        "params": 1104
+      },
+      {
+        "name": "head",
+        "layer": "Sequential",
+        "input": [
+          1,
+          32
+        ],
+        "output": [
+          1,
+          7
+        ],
+        "params": 647
+      }
+    ],
+    "prediction": {
+      "task": "table",
+      "model": "project",
+      "label": "CALI",
+      "score": 0.80501
+    },
+    "structure": "MyNet(\n  (stem): Sequential(\n    (0): Linear(in_features=16, out_features=32, bias=True)\n    (1): ReLU()\n  )\n  (blocks): Sequential(\n    (0): TableBlock(\n      (down): Sequential(\n        (0): Linear(in_features=32, out_features=16, bias=True)\n        (1): BatchNorm1d(16, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)\n        (2): ReLU()\n        (3): Dropout(p=0.2, inplace=False)\n      )\n      (up): Linear(in_features=16, out_features=32, bias=True)\n    )\n    (1): TableBlock(\n      (down): Sequential(\n        (0): Linear(in_features=32, out_features=16, bias=True)\n        (1): BatchNorm1d(16, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)\n        (2): ReLU()\n        (3): Dropout(p=0.2, inplace=False)\n      )\n      (up): Linear(in_features=16, out_features=32, bias=True)\n    )\n  )\n  (head): Sequential(\n    (0): Linear(in_features=32, out_features=16, bias=True)\n    (1): ReLU()\n    (2): Linear(in_features=16, out_features=7, bias=True)\n  )\n)"
+  },
+  "image": {
+    "params": 47578,
+    "steps": [
+      {
+        "name": "0",
+        "layer": "Conv2d",
+        "input": [
+          1,
+          3,
+          224,
+          224
+        ],
+        "output": [
+          1,
+          16,
+          112,
+          112
+        ],
+        "params": 432
+      },
+      {
+        "name": "1",
+        "layer": "BatchNorm2d",
+        "input": [
+          1,
+          16,
+          112,
+          112
+        ],
+        "output": [
+          1,
+          16,
+          112,
+          112
+        ],
+        "params": 32
+      },
+      {
+        "name": "2",
+        "layer": "ReLU",
+        "input": [
+          1,
+          16,
+          112,
+          112
+        ],
+        "output": [
+          1,
+          16,
+          112,
+          112
+        ],
+        "params": 0
+      },
+      {
+        "name": "3",
+        "layer": "MaxPool2d",
+        "input": [
+          1,
+          16,
+          112,
+          112
+        ],
+        "output": [
+          1,
+          16,
+          56,
+          56
+        ],
+        "params": 0
+      },
+      {
+        "name": "4",
+        "layer": "Residual",
+        "input": [
+          1,
+          16,
+          56,
+          56
+        ],
+        "output": [
+          1,
+          16,
+          56,
+          56
+        ],
+        "params": 4672
+      },
+      {
+        "name": "5",
+        "layer": "Conv2d",
+        "input": [
+          1,
+          16,
+          56,
+          56
+        ],
+        "output": [
+          1,
+          32,
+          28,
+          28
+        ],
+        "params": 4608
+      },
+      {
+        "name": "6",
+        "layer": "BatchNorm2d",
+        "input": [
+          1,
+          32,
+          28,
+          28
+        ],
+        "output": [
+          1,
+          32,
+          28,
+          28
+        ],
+        "params": 64
+      },
+      {
+        "name": "7",
+        "layer": "ReLU",
+        "input": [
+          1,
+          32,
+          28,
+          28
+        ],
+        "output": [
+          1,
+          32,
+          28,
+          28
+        ],
+        "params": 0
+      },
+      {
+        "name": "8",
+        "layer": "Residual",
+        "input": [
+          1,
+          32,
+          28,
+          28
+        ],
+        "output": [
+          1,
+          32,
+          28,
+          28
+        ],
+        "params": 18560
+      },
+      {
+        "name": "9",
+        "layer": "Conv2d",
+        "input": [
+          1,
+          32,
+          28,
+          28
+        ],
+        "output": [
+          1,
+          64,
+          14,
+          14
+        ],
+        "params": 18432
+      },
+      {
+        "name": "10",
+        "layer": "BatchNorm2d",
+        "input": [
+          1,
+          64,
+          14,
+          14
+        ],
+        "output": [
+          1,
+          64,
+          14,
+          14
+        ],
+        "params": 128
+      },
+      {
+        "name": "11",
+        "layer": "ReLU",
+        "input": [
+          1,
+          64,
+          14,
+          14
+        ],
+        "output": [
+          1,
+          64,
+          14,
+          14
+        ],
+        "params": 0
+      },
+      {
+        "name": "12",
+        "layer": "AdaptiveAvgPool2d",
+        "input": [
+          1,
+          64,
+          14,
+          14
+        ],
+        "output": [
+          1,
+          64,
+          1,
+          1
+        ],
+        "params": 0
+      },
+      {
+        "name": "13",
+        "layer": "Flatten",
+        "input": [
+          1,
+          64,
+          1,
+          1
+        ],
+        "output": [
+          1,
+          64
+        ],
+        "params": 0
+      },
+      {
+        "name": "14",
+        "layer": "Linear",
+        "input": [
+          1,
+          64
+        ],
+        "output": [
+          1,
+          10
+        ],
+        "params": 650
+      }
+    ],
+    "prediction": {
+      "task": "image",
+      "model": "project",
+      "label": "Lion",
+      "score": 0.338362
+    },
+    "structure": "Sequential(\n  (0): Conv2d(3, 16, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)\n  (1): BatchNorm2d(16, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)\n  (2): ReLU()\n  (3): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)\n  (4): Residual(\n    (main): Sequential(\n      (0): Conv2d(16, 16, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)\n      (1): BatchNorm2d(16, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)\n      (2): ReLU()\n      (3): Conv2d(16, 16, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)\n      (4): BatchNorm2d(16, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)\n    )\n  )\n  (5): Conv2d(16, 32, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)\n  (6): BatchNorm2d(32, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)\n  (7): ReLU()\n  (8): Residual(\n    (main): Sequential(\n      (0): Conv2d(32, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)\n      (1): BatchNorm2d(32, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)\n      (2): ReLU()\n      (3): Conv2d(32, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)\n      (4): BatchNorm2d(32, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)\n    )\n  )\n  (9): Conv2d(32, 64, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)\n  (10): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)\n  (11): ReLU()\n  (12): AdaptiveAvgPool2d(output_size=1)\n  (13): Flatten(start_dim=1, end_dim=-1)\n  (14): Linear(in_features=64, out_features=10, bias=True)\n)"
+  },
+  "power": {
+    "params": 4769,
+    "steps": [
+      {
+        "name": "body",
+        "layer": "LSTM",
+        "input": [
+          1,
+          28,
+          3
+        ],
+        "output": [
+          [
+            1,
+            28,
+            32
+          ],
+          [
+            [
+              1,
+              1,
+              32
+            ],
+            [
+              1,
+              1,
+              32
+            ]
+          ]
+        ],
+        "params": 4736
+      },
+      {
+        "name": "head",
+        "layer": "Linear",
+        "input": [
+          1,
+          32
+        ],
+        "output": [
+          1,
+          1
+        ],
+        "params": 33
+      }
+    ],
+    "prediction": {
+      "task": "power",
+      "model": "lstm",
+      "date": "2015-01-01",
+      "value": 1243.649,
+      "unit": "GWh"
+    },
+    "structure": "Forecast(\n  (body): LSTM(3, 32, batch_first=True)\n  (head): Linear(in_features=32, out_features=1, bias=True)\n)"
+  }
+}

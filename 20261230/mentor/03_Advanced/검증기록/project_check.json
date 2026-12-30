@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "prediction": {
+    "task": "table",
+    "model": "project",
+    "label": "CALI",
+    "score": 0.80501
+  },
+  "reversed_keys_match": true,
+  "table": {
+    "columns": [
+      "Area",
+      "Perimeter",
+      "MajorAxisLength",
+      "MinorAxisLength",
+      "AspectRation",
+      "Eccentricity",
+      "ConvexArea",
+      "EquivDiameter",
+      "Extent",
+      "Solidity",
+      "roundness",
+      "Compactness",
+      "ShapeFactor1",
+      "ShapeFactor2",
+      "ShapeFactor3",
+      "ShapeFactor4"
+    ],
+    "classes": [
+      "BARBUNYA",
+      "BOMBAY",
+      "CALI",
+      "DERMASON",
+      "HOROZ",
+      "SEKER",
+      "SIRA"
+    ],
+    "sha256": "99c393bc83aa863519d1587be244a75aee0c8a86de2c9efeee80e20076bd1a26",
+    "architecture": "MyNet_B",
+    "device": "cpu",
+    "width": 16,
+    "blocks": 2,
+    "params": 3399,
+    "model": "project",
+    "level": "basic"
+  }
+}

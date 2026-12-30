@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "prediction": {
+    "task": "image",
+    "model": "project",
+    "label": "Lion",
+    "score": 0.338362
+  },
+  "reference": {
+    "label": "Lion",
+    "score": 0.338362
+  },
+  "image": {
+    "model": "project",
+    "classes": [
+      "Bear",
+      "Bird",
+      "Cat",
+      "Dog",
+      "Elephant",
+      "Frog",
+      "Horse",
+      "Lion",
+      "Monkey",
+      "Tiger"
+    ],
+    "sha256": "2c4dc8f791fbcf9e99f30badc392c7fb2ddf6076af652fa1d886c9a1b783d932",
+    "architecture": "MyCNN_v4",
+    "device": "cpu",
+    "width": 16,
+    "blocks": 2,
+    "params": 47578,
+    "level": "basic",
+    "transform": "RGB / Resize 256 / CenterCrop 224 / ImageNet"
+  }
+}

@@ -1,0 +1,7 @@
+pydantic>=2.7,<3
+fastapi>=0.115,<1
+uvicorn
+httpx
+pillow
+langchain-core>=1,<2
+python-dotenv>=1,<2

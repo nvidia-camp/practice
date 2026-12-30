@@ -1,0 +1,86 @@
+{
+  "direct": [
+    {
+      "task": "table",
+      "model": "dnn",
+      "label": "CALI",
+      "score": 0.872428
+    },
+    {
+      "task": "image",
+      "model": "head",
+      "label": "Cat",
+      "score": 0.999755
+    },
+    {
+      "task": "power",
+      "model": "lstm",
+      "date": "2015-01-01",
+      "value": 1243.649,
+      "unit": "GWh"
+    }
+  ],
+  "tool": [
+    {
+      "task": "table",
+      "model": "dnn",
+      "label": "CALI",
+      "score": 0.872428
+    },
+    {
+      "task": "image",
+      "model": "head",
+      "label": "Cat",
+      "score": 0.999755
+    },
+    {
+      "task": "power",
+      "model": "lstm",
+      "date": "2015-01-01",
+      "value": 1243.649,
+      "unit": "GWh"
+    }
+  ],
+  "mcp": [
+    {
+      "task": "table",
+      "model": "dnn",
+      "label": "CALI",
+      "score": 0.872428
+    },
+    {
+      "task": "image",
+      "model": "head",
+      "label": "Cat",
+      "score": 0.999755
+    },
+    {
+      "task": "power",
+      "model": "lstm",
+      "date": "2015-01-01",
+      "value": 1243.649,
+      "unit": "GWh"
+    }
+  ],
+  "http": [
+    {
+      "task": "table",
+      "model": "dnn",
+      "label": "CALI",
+      "score": 0.872428
+    },
+    {
+      "task": "image",
+      "model": "head",
+      "label": "Cat",
+      "score": 0.999755
+    },
+    {
+      "task": "power",
+      "model": "lstm",
+      "date": "2015-01-01",
+      "value": 1243.649,
+      "unit": "GWh"
+    }
+  ]
+}

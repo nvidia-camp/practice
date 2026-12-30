@@ -1,0 +1,68 @@
+{
+  "table": {
+    "columns": [
+      "Area",
+      "Perimeter",
+      "MajorAxisLength",
+      "MinorAxisLength",
+      "AspectRation",
+      "Eccentricity",
+      "ConvexArea",
+      "EquivDiameter",
+      "Extent",
+      "Solidity",
+      "roundness",
+      "Compactness",
+      "ShapeFactor1",
+      "ShapeFactor2",
+      "ShapeFactor3",
+      "ShapeFactor4"
+    ],
+    "classes": [
+      "BARBUNYA",
+      "BOMBAY",
+      "CALI",
+      "DERMASON",
+      "HOROZ",
+      "SEKER",
+      "SIRA"
+    ],
+    "sha256": "99c393bc83aa863519d1587be244a75aee0c8a86de2c9efeee80e20076bd1a26",
+    "architecture": "MyNet_B",
+    "device": "cpu",
+    "width": 16,
+    "blocks": 2,
+    "params": 3399,
+    "model": "project",
+    "level": "basic"
+  },
+  "image": {
+    "model": "project",
+    "classes": [
+      "Bear",
+      "Bird",
+      "Cat",
+      "Dog",
+      "Elephant",
+      "Frog",
+      "Horse",
+      "Lion",
+      "Monkey",
+      "Tiger"
+    ],
+    "sha256": "2c4dc8f791fbcf9e99f30badc392c7fb2ddf6076af652fa1d886c9a1b783d932",
+    "architecture": "MyCNN_v4",
+    "device": "cpu",
+    "width": 16,
+    "blocks": 2,
+    "params": 47578,
+    "level": "basic",
+    "transform": "RGB / Resize 256 / CenterCrop 224 / ImageNet"
+  },
+  "power": {
+    "model": "lstm",
+    "window": 28,
+    "horizon": 1,
+    "unit": "GWh"
+  }
+}
