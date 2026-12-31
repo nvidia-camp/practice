@@ -1,0 +1,173 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Day 09 · 시작하기 · 수강생용 · v8</title><style>
+:root{--navy:#1c2b40;--ink:#223247;--blue:#305e96;--pale:#edf3f9;--line:#d6e0ea;--muted:#53677c;--bg:#f3f6fa;--teal:#17675c;--mint:#e5f4ef;--amber:#8a501a;--warn:#fff5e6;--mono:'Cascadia Code',Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}html{font:16px/1.65 'Malgun Gothic','Noto Sans CJK KR','Apple SD Gothic Neo',sans-serif;color:var(--ink);background:var(--bg);word-break:keep-all;overflow-wrap:anywhere;scroll-padding-top:20px}body,h1,h2,h3,p,figure,ol,ul,dl,dd,pre{margin:0}body{min-width:0}button,select,input{font:inherit;color:inherit;cursor:pointer}button,a.btn,select{border:1px solid #b9ccdf;padding:8px 14px;border-radius:8px;font-size:.89rem;text-decoration:none;background:#fff;line-height:1.45;font-weight:700}button:disabled{opacity:.46;cursor:default}button:not(:disabled):hover,.btn:hover{border-color:var(--blue);background:var(--pale);color:var(--navy)}a{color:var(--blue);text-underline-offset:.2em}a:hover{text-decoration-thickness:2px}:focus-visible{outline:3px solid #ce831f;outline-offset:3px}code,pre,.mono{font-family:var(--mono);font-size:.92em;word-break:break-word}code{color:#21466d;background:var(--pale);padding:2px 4px;border-radius:4px}pre{white-space:pre-wrap;line-height:1.65;overflow-wrap:anywhere;color:#f0f6ff}h1,h2,h3{letter-spacing:-.035em;line-height:1.42;color:var(--navy)}h1{font-size:clamp(1.6rem,3vw,2.15rem)}h2{font-size:1.32rem}h3{font-size:1.07rem}small,.fine{font-size:.83rem;color:var(--muted)}strong{font-weight:750}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between{justify-content:space-between}.wrap{width:min(1200px,94%);margin:0 auto}.top{background:var(--navy);color:white}.brand{display:flex;gap:15px;align-items:center;flex-wrap:wrap;padding:13px 0}.brand .day{color:#a8e9da;letter-spacing:.08em;font-weight:800}.brand .date{color:#c1d5eb;font-size:.84rem}.brand .role{margin-left:auto;color:#dbe8f7;font-size:.84rem}.top a{color:white;font-size:.87rem}.over{font-size:.76rem;color:var(--teal);letter-spacing:.08em;font-weight:bold}.muted{color:var(--muted)}.main{margin-top:25px}.box{background:white;border:1px solid var(--line);border-radius:15px;padding:clamp(16px,2.2vw,27px);min-width:0}.box+.box,.sp{margin-top:17px}.box h2+p,.box h1+p,.box h3+p,.lead{margin-top:7px}.intro{display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px}.intro h1{margin:5px 0 7px}.intro p{max-width:690px}.mini{width:275px;max-width:100%}.mini svg{display:block;width:100%;height:auto}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.tier{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px;min-width:0}.tier p{flex:1}.tier .btn{display:flex;justify-content:space-between;color:var(--blue);background:var(--pale);border:0;padding:11px 15px;font-weight:700}.tier .btn:hover{background:var(--blue);color:white}.tier .mono{font-size:.82rem;color:var(--muted)}.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.split>*{min-width:0}.bar{background:var(--navy);border-radius:10px;padding:12px 14px;margin:10px 0 0;display:flex;align-items:flex-start;gap:10px;justify-content:space-between}.bar pre{flex:1;min-width:0;align-self:center}.copy{background:#324863;color:#fff;font-size:.78rem;padding:5px 10px;border-color:#6c849c;flex:none}.bar .copy:hover{color:white;background:#385d84;border-color:white}.bar+.fine{margin-top:6px}.copyStatus{color:var(--teal);font-size:.82rem}.copyStatus:empty{display:none}.info{padding:13px 16px;color:#235849;background:var(--mint);border-radius:9px;font-size:.92rem}.warn{color:#774716;background:var(--warn)}.info code{background:#ffffffb3;color:inherit}.info a{color:inherit}.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.plan{padding:10px 12px;background:var(--pale);border-radius:9px}.plan b{display:block;font-size:.92rem}.foot{font-size:.79rem;color:var(--muted);padding:22px 0 30px}.skip{position:fixed;transform:translateY(-200%);background:white;padding:10px;z-index:20}.skip:focus{transform:none}.layout{display:grid;grid-template-columns:232px minmax(0,1fr);align-items:start;gap:19px}.side{position:sticky;top:14px;min-width:0;padding:15px 12px;border:1px solid var(--line);background:white;border-radius:15px}.side .row{margin:0 7px}.side [role=tablist]{display:grid;gap:4px}.side button{background:none;border:1px solid transparent;padding:9px 7px;display:flex;align-items:center;gap:9px;text-align:left;font-size:.91rem}.side button[aria-selected=true]{background:var(--pale);border-color:#c9daec;color:#214e80}.side .n{display:inline-grid;place-items:center;width:29px;height:29px;flex:none;font-size:.78rem;border-radius:50%;background:#edf2f7;font-family:var(--mono);font-weight:bold;color:var(--blue)}.side [aria-selected=true] .n{background:var(--blue);color:white}.side button.finished .n{background:var(--teal);color:white}.side button.finished .n::before{content:"✓"}.side button.finished .n span{display:none}.side .sublink{display:block;margin:10px 7px 0;font-size:.89rem}.side progress{width:calc(100% - 14px);height:9px;display:block;accent-color:var(--teal);margin:12px 7px 17px}.side .fine{margin:12px 7px 0;font-size:.76rem}.badge{font-size:.79rem;line-height:1.45;border-radius:8px;padding:5px 10px;background:var(--pale);color:var(--blue);font-weight:bold}.ready{color:var(--teal);background:var(--mint)}.rule{margin:20px 0;border:0;border-top:1px solid var(--line)}.steps{padding-left:1.4rem;display:grid;gap:7px;margin-top:9px}.steps li{padding-left:4px}.steps li::marker{font-weight:bold;color:var(--blue)}.pane h1{margin:8px 0}.pane h2{font-size:1.11rem}.file{font-size:.9rem}.tasklist{margin-top:11px;border-top:1px solid var(--line)}details{border-bottom:1px solid var(--line)}details:last-child{border-bottom:0}summary{cursor:pointer;padding:12px 2px;font-weight:700;color:#274a74}summary:hover{color:#0c6055}summary .mono{font-size:.82rem;color:var(--teal);font-weight:700;margin-right:12px}details .inside{padding:0 8px 14px}.inside ul{padding-left:1.25em;margin-top:7px}.inside li{margin:6px 0}.checks{display:grid;gap:9px;margin:12px 0}.checks label{display:flex;align-items:flex-start;gap:10px;cursor:pointer}.checks input{width:19px;height:19px;flex:none;margin:3px 0 0;accent-color:var(--teal)}.checks input:checked+span{color:var(--teal)}.navline{display:flex;justify-content:space-between;gap:15px;margin-top:17px}.primary{background:var(--blue);color:white;border-color:var(--blue)}.simgrid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;align-items:center}.flow{background:#f6f9fc;border:1px solid var(--line);padding:7px;border-radius:12px}.flow svg{display:block;width:100%;height:auto}.link{fill:none;stroke:#8ea4bb;stroke-width:1.8;marker-end:url(#end)}.link.past{stroke:#227466;stroke-width:2.6;marker-end:url(#old)}.link.now{stroke:#2d5d98;stroke-width:3;marker-end:url(#new)}.node rect{fill:white;stroke:#9aafc3;stroke-width:1.5}.node text{fill:#334d6a;font-weight:bold;font-size:15px;font-family:var(--mono)}.node.past rect{fill:#e0f2ed;stroke:#217363}.node.now rect{fill:#1f4f8a;stroke:#1f4f8a;stroke-width:3}.node.now text{fill:white}.node.past text{fill:#155147}.simgrid figcaption{margin:6px 0}.sim select{max-width:100%;min-width:0;background:white}.stats{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 12px;margin-top:12px}.stats dt{font-family:var(--mono);color:var(--muted);font-size:.9rem}.stats dd{font-family:var(--mono);font-weight:bold;color:var(--blue)}.trace{display:flex;flex-wrap:wrap;align-items:center;gap:5px;font-family:var(--mono);font-size:.84rem;margin:4px 0 12px}.trace span{color:var(--teal);padding:2px 6px;background:var(--mint);border-radius:5px}.trace span.now{background:var(--blue);color:white}.sim .controls{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.controls button{padding:7px 10px}.note{font-size:.92rem}.sim .state{min-width:0}.sim .state strong{font-size:1.1rem}.faq p{padding:0 2px 14px}.under{min-width:0}.pane[hidden]{display:none}.pane.box{margin-top:0}.roles{font-weight:bold;color:var(--blue)}.sim .simtitle{margin-bottom:12px}.tagline{font-size:.9rem;color:var(--muted);margin-top:8px}.smalllink{font-size:.87rem}.pane .sectionhead{margin-top:20px}
+@media(max-width:1020px){.simgrid{grid-template-columns:1fr}.flow{max-width:600px;margin:auto}.mini{width:200px}.layout{grid-template-columns:215px minmax(0,1fr)}.sim .state{display:grid;grid-template-columns:1fr 1fr;gap:9px 20px}.sim .state>div{min-width:0}.sim .controls{margin:0}.side button{font-size:.85rem}.intro{grid-template-columns:1fr 200px}}
+@media(max-width:850px){.layout{display:block}.side{position:static;margin-bottom:14px;padding:12px}.side [role=tablist]{grid-template-columns:repeat(4,minmax(0,1fr))}.side .sublink{display:inline-block}.side .fine{display:inline}.side button{padding:7px 4px;gap:6px}.side .n{font-size:.72rem;width:24px;height:24px}.side progress{margin:6px 7px 10px}.three{grid-template-columns:1fr}.tier{gap:5px}.intro{grid-template-columns:1fr}.mini{display:none}.plans{grid-template-columns:1fr 1fr}.main{margin-top:15px}.brand{gap:7px 12px}.brand .date{display:none}}
+@media(max-width:640px){html{font-size:15px}.wrap{width:94%}.split,.sim .state{grid-template-columns:1fr;gap:14px}.brand .role{margin-left:0}.brand{line-height:1.4}.side [role=tablist]{grid-template-columns:repeat(2,minmax(0,1fr))}.side .fine{display:block}.side .n{width:22px;height:22px}.side button{padding:5px 6px}.box{padding:15px}.sim .box{padding:9px}.flow{padding:2px}summary .mono{display:block;margin-left:17px}.bar{align-items:center;padding:10px}.bar pre{font-size:.82rem}.sim select{width:100%;font-size:.87rem}.sim .controls{gap:8px}.sim .simtitle{display:block}.sim .simtitle label{display:block;margin:10px 0 5px}.tier{padding:16px}.tagline{font-size:.85rem}h1{font-size:1.45rem}}
+/* Keep separation in older offline WebViews that support grid gaps only. */
+.brand,.side button,.sim .controls,.checks label,.file.row,.trace,.simtitle .row,.bar{gap:0}
+.brand>*:not(:last-child){margin-right:14px}.side button .n,.checks label input,.file.row strong,.simtitle label{margin-right:9px}
+.sim .controls button{margin:0 7px 5px 0}.trace span{margin:3px}.bar .copy{margin-left:9px}
+.row .badge+.badge{margin-left:4px}.side{max-height:calc(100vh - 28px);overflow:auto}
+@media(max-width:850px){.side{max-height:none;overflow:visible}.brand>*:not(:last-child){margin-right:10px}}
+@media(max-width:640px){.brand .role{margin-left:auto}.brand .day,.brand b{font-size:.92rem}.brand .role,.brand a{font-size:.78rem}.side button .n{margin-right:6px}}
+@media print{body,html{color:#111;background:white}.wrap{width:auto}.side,.copy,.controls,.navline,.skip,.top a,.foot a,.tier .btn{display:none}.layout{display:block}.top,.top .brand *{background:white!important;color:black!important}.box,.tier{border:0;padding:4px}.pane[hidden],.pane{display:block;break-before:page}.pane:first-child{break-before:auto}.bar,.bar pre{background:white;color:black;border:0;padding:0}.simgrid{grid-template-columns:1fr 1fr}.sim,.tasklist details,.box .checks,.bar,.steps,.tier{break-inside:avoid}details>.inside,details>p{display:block}body{font-size:10pt}}
+@media(min-width:1100px){.plans{grid-template-columns:repeat(5,minmax(0,1fr))}}.plan small{display:block}</style></head>
+<body id="top"><a class="skip" href="#content">본문으로 이동</a>
+<header class="top"><div class="brand wrap"><span class="day">DAY 09</span><b>LangGraph 실습</b><span class="date">2026.12.31 (목)</span><span class="role">수강생용 · mentee</span><a href="#levels">난이도 선택</a></div></header>
+<main id="content" class="wrap main"><section class="box intro"><div><span class="over">AGENT ENGINEERING 01 · 5교시 · 실습 115분</span><h1>요청 한 건이 답변으로 돌아오기까지</h1>
+<p>전력 예측 서버가 잠시 응답하지 않으면 한 번 더 요청합니다. 반면 보고서 조회는 첫 호출에서 멈춥니다. 두 업무가 어디에서 다른 길을 택하는지 실행 기록을 따라가며 확인합니다.</p></div><div class="mini"><svg viewBox="0 0 290 138" role="img" aria-label="하나의 요청이 두 경로 중 하나를 선택한 뒤 응답으로 합쳐지는 그림">
+<g stroke="#83a1bd" stroke-width="2.5" fill="none"><path d="M37 69H74Q91 69 91 52V44Q91 30 110 30H180Q202 30 202 50V51Q202 69 219 69H248" stroke="#1d7466"/><path d="M54 69H74Q91 69 91 86V94Q91 108 110 108H180Q202 108 202 88V87Q202 69 219 69" stroke-dasharray="5 4"/></g>
+<g fill="#1c2b40"><circle cx="29" cy="69" r="11"/><circle cx="255" cy="69" r="11"/></g>
+<rect x="106" y="10" width="79" height="40" rx="10" fill="#17675c"/><rect x="106" y="88" width="79" height="40" rx="10" fill="#e1eaf3"/><g text-anchor="middle" font-weight="700" font-size="15" font-family="Consolas,monospace"><text x="145" y="35" fill="white">power</text><text x="145" y="113" fill="#274c73">report</text></g></svg></div></section>
+<section class="box"><h2>1. 실행 환경 준비</h2><p>압축을 풀고 VS Code에서 <code>Day09/mentee</code> 폴더를 엽니다. Python 3.13 인터프리터를 선택한 뒤 <code>requirements.txt</code>가 있는 위치에서 Git Bash 또는 PowerShell을 여세요.</p>
+<p class="info sp"><strong>실습 위치</strong>　실습 파일은 모두 <code>Day09/mentee</code>에 있습니다. 교안의 <code>day09_demo</code>는 별도 시연 프로젝트입니다.</p>
+<div class="split sp"><div><h3>현재 Python과 pip 확인</h3><div class="bar"><pre>python --version
+python -c &quot;import sys; print(sys.executable)&quot;
+python -m pip --version</pre><button type="button" class="copy" aria-label="명령어 복사">복사</button></div><div class="copyStatus" role="status"></div><p class="fine">Python 실행 파일과 pip가 같은 가상환경을 가리켜야 합니다.</p></div><div><h3>필요한 패키지 준비</h3><div class="bar"><pre>python -m pip install -r requirements.txt
+python -m pip check</pre><button type="button" class="copy" aria-label="명령어 복사">복사</button></div><div class="copyStatus" role="status"></div><p class="fine">패키지를 내려받을 때는 인터넷 연결이 필요합니다. 기존 프로젝트와 버전이 충돌하면 별도 가상환경에서 설치하세요.</p></div></div>
+<p class="info sp">기본 실습에는 GPU나 유료 API 키가 필요 없습니다. 5교시 실제 서버 연결 방법은 <a href="실제연동.md">실제연동.md</a>에 있습니다.</p></section>
+<section id="levels" class="sp"><div class="row between"><h2>2. 난이도 하나 선택</h2><span class="fine">세 과정 모두 같은 첫 예제에서 시작합니다. 난이도에 따라 구현 범위가 달라집니다.</span></div><div class="three sp"><article class="tier"><span class="over">01 · 기본</span><h2>Basic</h2><p>입력과 응답을 딕셔너리에 담고 노드를 연결합니다. 실행 순서와 반환값을 한 파일에서 확인할 수 있습니다.</p><span class="mono">01_Basic · 10개 과제</span><a class="btn" href="01_Basic/00_실습안내.html">Basic 실습 열기 <span aria-hidden="true">→</span></a></article><article class="tier"><span class="over">02 · 응용</span><h2>Intermediate</h2><p>잘못된 요청을 걸러 내고 업무에 따라 경로를 나눕니다. 일시 오류가 나면 재시도 조건을 검사합니다.</p><span class="mono">02_Intermediate · 20개 과제</span><a class="btn" href="02_Intermediate/00_실습안내.html">Intermediate 실습 열기 <span aria-hidden="true">→</span></a></article><article class="tier"><span class="over">03 · 심화</span><h2>Advanced</h2><p>상태, 분기, 도구 호출 코드를 파일별로 나눕니다. 잘못된 응답을 걸러 내고 요청마다 기록이 독립적인지 검사합니다.</p><span class="mono">03_Advanced · 30개 과제</span><a class="btn" href="03_Advanced/00_실습안내.html">Advanced 실습 열기 <span aria-hidden="true">→</span></a></article></div></section>
+<section class="box"><h2>3. 교시별 진행</h2><p>1교시 첫 예제를 실행한 뒤 두 번째 파일에서 TODO 번호를 찾습니다. <code>BEGIN</code>과 <code>END</code> 주석은 그대로 두고, 사이에 있는 <code>raise NotImplementedError</code>를 주석에서 요구한 코드로 바꾸세요.</p>
+ <p class="info sp"><strong>문항 번호</strong>　<code>20261231-B-01-01</code>은 12월 31일 Basic 1교시의 첫 문항입니다. 난이도는 B(Basic), I(Intermediate), A(Advanced)로 구분합니다.</p>
+ <div class="plans sp"><div class="plan"><small>1교시 · 20분 · 교안 16쪽</small><b>첫 Graph와 State·Node</b></div><div class="plan"><small>2교시 · 20분 · 교안 27쪽</small><b>순차 Edge와 Reducer</b></div><div class="plan"><small>3교시 · 20분 · 교안 37쪽</small><b>조건 분기</b></div><div class="plan"><small>4교시 · 25분 · 교안 47쪽</small><b>반복과 종료 조건</b></div><div class="plan"><small>5교시 · 30분 · 교안 59쪽</small><b>Tool·Agent와 통합 Graph</b></div></div><p class="sp">각 교시는 독립적으로 실행할 수 있습니다. 마지막에는 정상 입력, 입력 오류, 재시도 성공, 재시도 한도 도달의 기록을 비교합니다. 보고서 작성과 실제 서버 연결은 선택입니다.</p><p class="sp"><a href="README.md">README.md · 실행 안내</a>　<a href="01_핵심요약.html">강의 핵심요약 열기</a></p></section>
+ <section class="box"><h2>4. 처음 실행할 때</h2><div class="split sp"><div><h3>터미널에서 출력 읽기</h3><p><code>mentee</code> 폴더에서 Basic을 선택한 경우입니다. 다른 난이도를 골랐다면 해당 폴더의 <code>00_실습안내.html</code>을 엽니다.</p><div class="bar"><pre>cd 01_Basic
+python 01_hello_graph.py
+python check.py --lesson 1 --scan</pre><button type="button" class="copy" aria-label="명령어 복사">복사</button></div><div class="copyStatus" role="status"></div></div><div><h3>한 문장이 이동하는 순서</h3><ol class="steps"><li>처음에는 <code>query</code>에만 원문이 있고 <code>answer</code>는 비어 있습니다.</li><li><code>echo</code> 노드가 <code>query</code>를 읽어 <code>answer</code>에 넣습니다. 화살표(Edge)는 실행 순서입니다.</li><li>출력의 <code>answer</code>와 <code>query</code>가 같으면 첫 예제는 성공입니다. <code>--scan</code>은 남은 문항만 찾습니다. 동작은 <code>python check.py --lesson 1</code>로 검사합니다.</li></ol></div></div><p class="info sp warn"><strong>파일 구분</strong>　<code>day09_demo</code>와 각 난이도 폴더는 실행 경로와 검사 항목이 다릅니다. 코드와 테스트는 각 폴더에서 따로 실행합니다. 첫 검사에서 1교시 문항이 미완성으로 표시되는 것은 정상입니다.</p></section></main><footer class="wrap foot row between"><span>한로 강민준 · AI Agent 엔지니어링 및 서비스 개발 · 실습 v8</span><a href="#top">맨 위로 ↑</a></footer><script>
+(function(){
+  'use strict';
+  const find=(s)=>document.querySelector(s), all=(s)=>Array.from(document.querySelectorAll(s));
+  all('.copy').forEach(b=>{b.onclick=async()=>{
+    const code=b.parentElement.querySelector('pre');
+    const hint=b.parentElement.nextElementSibling;
+    try{
+      if(!navigator.clipboard)throw new Error();
+      await navigator.clipboard.writeText(code.textContent);
+      hint.textContent='명령어를 복사했습니다.';
+    }catch(e){
+      const range=document.createRange(), sel=window.getSelection();
+      sel.removeAllRanges();range.selectNodeContents(code);sel.addRange(range);
+      let ok=false; try{ok=document.execCommand('copy')}catch(e){}
+      hint.textContent=ok?'명령어를 복사했습니다.':'선택된 명령어를 Ctrl+C로 복사하세요.';
+    }
+    setTimeout(()=>{hint.textContent=''},5000);
+  }});
+  const tabs=all('[role=tab]'), panes=all('.pane');
+  if(!tabs.length)return;
+  function activate(index,place){
+    tabs.forEach((t,k)=>{
+      t.setAttribute('aria-selected',String(k===index));
+      t.tabIndex=k===index?0:-1;panes[k].hidden=k!==index;
+    });
+    if(place){
+      panes[index].focus({preventScroll:true});
+      panes[index].scrollIntoView({block:'start'});
+    }
+  }
+  tabs.forEach((t,i)=>{
+    t.onclick=()=>activate(i,window.innerWidth<=850||window.scrollY>100);
+    t.onkeydown=e=>{
+      let n=({ArrowDown:i+1,ArrowRight:i+1,ArrowUp:i-1,ArrowLeft:i-1,Home:0,End:7})[e.key];
+      if(n!==undefined){
+        e.preventDefault();n=(n+8)%8;activate(n,false);tabs[n].focus();
+      }
+    }
+  });
+  all('button[data-to]').forEach(b=>b.onclick=()=>activate(Number(b.dataset.to),true));
+  activate(0,false);
+  const boxes=all('.checks input');
+  function count(){
+    let done=0;
+    panes.forEach((p,i)=>{
+      let checks=Array.from(p.querySelectorAll('input[type=checkbox]'));
+      const c=checks.filter(f=>f.checked).length;
+      p.querySelector('.counter').textContent=c+' / '+checks.length;
+      tabs[i].classList.toggle('finished',c===checks.length);
+      tabs[i].setAttribute('aria-label',(i+1)+'교시 '+tabs[i].querySelector('.topic').textContent+' '+c+'개 확인');
+      done+=Number(c===checks.length);
+    });
+    find('#progress').value=done;
+    find('#numDone').textContent=done+' / 8';
+  }
+  boxes.forEach(f=>f.onchange=count);count();
+  const scenarios=[
+    ['power',['ok'],'연속 28일의 전력 데이터를 전달합니다.'],
+    ['power',['temporary','ok'],'첫 호출은 일시적으로 실패합니다. 다음 호출에서 성공합니다.'],
+    ['power',['temporary','temporary'],'두 차례 모두 일시적인 오류가 발생합니다.'],
+    ['power',[],'27일 입력을 prepare에서 거절합니다.'],
+    ['help',['ok'],'지원 기능을 묻는 요청입니다.'],
+    ['report',['ok'],'보고서 질문을 보내면 모의 응답에 completed가 표시됩니다.'],
+    ['report',['failed'],'보고서 호출에 실패합니다. 추가 호출은 없습니다.'],
+    ['weather',[],'그래프에 weather를 직접 넣은 예입니다. FastAPI에서는 요청 검사 중 422로 거절합니다.'],
+    ['power',['failed'],'응답 단위가 GWh가 아니어서 형식 검증에 실패합니다.']
+  ];
+  let frames=[], pos=0;
+  function make(idx){
+    const [task,results,intro]=scenarios[idx];
+    const flag=['power','retry','limit','invalid','help','report','report-fail','unsupported'][idx];
+    const trial=find('#trial');
+    trial.querySelector('pre').textContent=flag?'python '+trial.dataset.script+' --case '+flag:'python -m pytest -q';
+    trial.querySelector('.copyStatus').textContent='';
+    let current=task, status='—', attempts=0, trace=[];
+    frames=[];pos=0;
+    function push(name,note){
+      if(name!=='START'&&name!=='END')trace.push(name);
+      frames.push({name,note,task:current,status,attempts,trace:trace.slice()});
+    }
+    push('START',intro);
+    if(!results.length)current='unsupported';
+    status='pending';
+    push('prepare',results.length?'입력이 유효합니다. 이제 route가 task를 읽고 경로를 고릅니다.':'유효하지 않은 요청을 unsupported로 보냅니다.');
+    for(const result of results.length?results:['failed']){
+      const work=current==='power'||current==='report';
+      if(work)attempts++;
+      status=result;
+      push(current,current==='help'?'도구 호출 없이 help가 성공 상태를 남깁니다. 안내 문장은 finalize에서 만듭니다.':current==='unsupported'?'외부 호출 없이 실패 상태를 기록합니다.':result==='temporary'?'전력 호출 중 일시적 오류가 발생했습니다.':result==='ok'?'응답 형식을 확인하고 처리 결과를 기록합니다.':current==='report'?'보고서 호출 실패를 기록합니다.':'응답 형식 오류를 기록합니다.');
+      const retry=current==='power'&&status==='temporary'&&attempts<2;
+      push('verify',retry?'일시적인 전력 오류이며 시도가 남았습니다. power로 한 번 돌아갑니다.':status==='temporary'?'총 2회 시도했습니다. 더 반복하지 않습니다.':'조건 함수가 종료 경로를 선택합니다.');
+      if(!retry)break;
+    }
+    if(status!=='ok')status='failed';
+    push('finalize',status==='ok'?'최종 응답을 만듭니다.':'실패 상태를 확정하고 안내 문구를 만듭니다.');
+    push('END','실행을 마칩니다. START와 END는 trace에 기록하지 않습니다.');
+    show();
+  }
+  function show(){
+    const f=frames[pos];
+    const names=frames.slice(0,pos+1).map(x=>x.name);
+    all('[data-node]').forEach(el=>{
+      el.classList.toggle('now',el.dataset.node===f.name);
+      el.classList.toggle('past',el.dataset.node!==f.name&&names.includes(el.dataset.node));
+    });
+    const keys=names.slice(1).map((x,i)=>names[i]+'-'+x);
+    all('[data-edge]').forEach(el=>{
+      const edge=el.dataset.edge;
+      el.classList.toggle('now',edge===keys[keys.length-1]);
+      el.classList.toggle('past',keys.includes(edge)&&edge!==keys[keys.length-1]);
+    });
+    const line=find('path.now');
+    all('path.past').forEach(geometry=>geometry.parentElement.insertBefore(geometry,find('.node')));
+    if(line)line.parentElement.insertBefore(line,find('.node'));
+    find('#phase').textContent=(pos+1)+' / '+frames.length;
+    find('#node').textContent=f.name;
+    for(let key of ['attempts','status','task'])find('#'+key).textContent=key==='attempts'&&pos===0?'—':f[key];
+    find('#explain').textContent=f.note;
+    const tr=find('#trace');
+    tr.textContent=f.trace.length?'':'[ ]';
+    f.trace.forEach((v,i)=>{
+      if(i)tr.appendChild(document.createTextNode('→'));
+      const tag=document.createElement('span');tag.textContent=v;
+      if(i===f.trace.length-1&&v===f.name)tag.className='now';
+      tr.appendChild(tag);
+    });
+    find('#back').disabled=pos===0;find('#next').disabled=pos===frames.length-1;
+    find('#restart').disabled=pos===0;
+  }
+  find('#restart').onclick=()=>{pos=0;show()};
+  find('#back').onclick=()=>{pos=Math.max(0,pos-1);show()};
+  find('#next').onclick=()=>{pos=Math.min(frames.length-1,pos+1);show()};
+  const select=find('#scenario');
+  select.onchange=()=>make(Number(select.value));make(Number(select.value));
+  all('[data-scene]').forEach(el=>el.onclick=()=>{select.value=el.dataset.scene;make(Number(select.value))});
+})();
+</script></body></html>

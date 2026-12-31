@@ -1,0 +1,583 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Day 09 · LangGraph 핵심요약 · 실습 v8</title><style>:root{--navy:#1c2b40;--ink:#222f44;--blue:#426fa3;--pale:#edf3f9;--line:#d7e0eb;--muted:#53677c;--paper:#fff;--bg:#f3f6fa;--teal:#276f65;--ok:#19695a;--warn:#986319;--bad:#b33a40;--orange:#a45329;--shadow:0 12px 32px #1c2b4010;--radius:14px}
+*{box-sizing:border-box}html{height:100%;font-family:'Malgun Gothic','맑은 고딕','Noto Sans CJK KR','Apple SD Gothic Neo',sans-serif;color:var(--ink);background:var(--bg);font-size:17px}body{margin:0;height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}button,input,select{font:inherit}button{cursor:pointer;border:1px solid #c8d5e3;border-radius:8px;background:#fff;color:var(--ink);padding:8px 12px;line-height:1.35;font-weight:650}button:hover:not(:disabled){background:var(--pale);border-color:var(--blue)}button:disabled{cursor:default;opacity:.55}button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #c29332;outline-offset:3px}input[type=text], input[type=search], select{width:100%;padding:9px 12px;border:1px solid #b8c9d9;border-radius:8px;background:#fff;color:var(--ink)}input[type=checkbox]{width:19px;height:19px;accent-color:var(--blue)}a{color:#315f94;text-decoration-thickness:1px;overflow-wrap:anywhere}h1,h2,h3{word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.035em}h1{font-size:35px;line-height:1.35;margin:7px 0 11px}h2{font-size:22px;margin:0 0 14px;line-height:1.45}h3{font-size:18px;line-height:1.4;margin:0 0 9px}p{line-height:1.78;margin:9px 0 14px}li{margin:8px 0;line-height:1.75}ul,ol{padding-left:24px;margin:7px 0 14px}small,.smalltext{font-size:13px;color:var(--muted);line-height:1.55}pre,code{font-family:'Cascadia Code','Consolas','Noto Sans Mono CJK KR',monospace}code{font-size:.9em;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;line-height:1.65;font-size:14px}b,strong{font-weight:750}.topbar{min-height:60px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px}.brand{font-size:17px;font-weight:800;white-space:nowrap}.brand span{font-size:12px;color:#d2dfee;font-weight:500;margin-left:12px}.tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.topbar button{background:#ffffff16;border-color:#ffffff3b;color:#fff;font-size:13px;padding:7px 10px}.topbar button:hover:not(:disabled){background:#ffffff30}.topbar .map-tool{color:var(--navy);background:#fff}.topbar .map-tool:hover{background:#dfebf5}.layout{min-height:0;display:grid;grid-template-columns:215px minmax(0,1fr)}.sidebar{background:#fff;border-right:1px solid var(--line);padding:15px 12px;overflow:auto}.eyebrow{font-weight:850;font-size:12px;letter-spacing:.11em;color:var(--blue)}.sidebar>.eyebrow{margin:15px 7px 8px}.chapter{width:100%;text-align:left;border-color:transparent;display:flex;gap:9px;align-items:center;padding:9px 8px;margin:2px 0;background:transparent;font-size:14px}.chapter .num{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:var(--pale);font-size:12px;flex:none}.chapter.active{background:var(--pale);border-color:#d4e1ee;color:#315e91}.chapter.active .num{background:var(--blue);color:white}.chapter small{display:block;font-size:10px;margin-top:3px;font-weight:500}.scene-picker-label{display:block;font-size:11px;margin:14px 6px 6px;color:var(--muted)}.scene-picker{font-size:11px;padding:7px 5px;max-width:100%}.stage-scroll{min-height:0;overflow:auto;overscroll-behavior:contain}.position-mount{position:sticky;top:0;z-index:5;background:#eef3f9f7;border-bottom:1px solid #d3dfea}.position-strip{max-width:1600px;margin:auto;padding:9px 26px;display:flex;align-items:center;gap:11px;min-height:44px;flex-wrap:wrap;font-size:12px}.position-label{padding:4px 8px;border-radius:5px;background:var(--orange);color:#fff;font-size:11px;font-weight:800;white-space:nowrap}.position-strip b{color:var(--navy)}.position-strip .sep{color:#8ca0b6}.position-strip .pos-next{margin-left:auto;font-size:11px;padding:4px 8px}.stage{max-width:1580px;margin:0 auto;padding:20px 28px 36px;min-width:0}.scene-head{margin-bottom:19px}.scene-head .lead{color:var(--muted);font-size:18px;line-height:1.65;margin:0}.scene-head .eyebrow{font-size:11px}.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);min-width:0;margin:0 0 15px}.card.soft{background:#edf3f9;box-shadow:none}.card p:last-child,.card ul:last-child,.card ol:last-child{margin-bottom:0}.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;align-items:stretch}.grid3>.card{height:auto}.flow{display:flex;gap:0;align-items:stretch;margin:10px 0 16px;min-width:0}.node{flex:1;min-width:0;border:1px solid #aebfd3;background:white;color:var(--navy);padding:15px 12px;border-radius:11px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere;transition:background .15s,border .15s;display:block;text-align:left}.node strong{font-size:17px;display:block}.node small{display:block;font-size:12px;margin-top:6px;color:var(--muted)}.node.active,.node.current{background:#e7f0fc;border:2px solid #3265a1;box-shadow:0 0 0 3px #426fa319}.node.done{background:#eaf5ee;border-color:#8db4a1}.node.warn{background:#fff3e4;border-color:#bf8851}.arrow{color:#6683a1;align-self:center;padding:0 7px;font-size:24px}.vflow{display:grid;max-width:560px;margin:10px auto 15px;gap:3px}.down{text-align:center;color:#63819f;font-size:23px;line-height:1.2;font-weight:700}.vflow .node{text-align:center}.callout{border-left:4px solid var(--blue);background:#eaf1f8;padding:13px 16px;border-radius:9px;line-height:1.75;font-size:15px;margin:12px 0 16px;overflow-wrap:anywhere}.callout.warn{background:#fff4e4;border-color:var(--warn);color:#714817}.callout.ok{background:#eaf5ee;border-color:var(--ok)}.table-wrap{overflow-x:auto;border:1px solid var(--line);background:#fff;border-radius:10px;margin:8px 0 15px}table{border-collapse:collapse;width:100%;text-align:left;font-size:15px}th{background:#eaf0f7;color:#293f5a;font-size:13px;padding:11px 14px;vertical-align:top}td{border-top:1px solid var(--line);padding:11px 14px;line-height:1.65;overflow-wrap:anywhere;vertical-align:top}td:first-child{font-weight:650;color:#304b68}tr:nth-child(even) td{background:#fafbfd}.code-block{border-radius:10px;overflow:hidden;border:1px solid #152239;margin:9px 0 16px;background:#172337;color:#e3edf7;min-width:0}.code-toolbar{background:#243b55;padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px}.code-toolbar button{padding:5px 8px;font-size:11px;background:#ffffff10;color:#fff;border-color:#8294ab}.code-toolbar button:hover{background:#ffffff30}.code-block pre{padding:10px 10px 10px 0;max-height:430px;overflow:auto;tab-size:4;line-height:1.65;font-size:14px}.code-line{display:grid;grid-template-columns:33px minmax(0,1fr);border-left:3px solid transparent;min-height:1.65em;padding:0 8px 0 5px}.code-line:hover{background:#ffffff16;border-left-color:#e7bc5e}.code-line .ln{color:#9aadc2;font-size:11px;user-select:none;line-height:2}.code-line .src{white-space:pre-wrap;overflow-wrap:anywhere;color:#e6eff9}.code-note{padding:10px 13px;color:#e5edf7;background:#243851;font-size:12px;line-height:1.65}.expected{background:#e9f3ee;color:#1c4e42;border:1px solid #abd2bf;border-radius:9px;padding:13px;margin:12px 0 15px}.expected b{font-size:13px;display:block;margin-bottom:8px}.expected pre{font-size:14px}.quiz{border:1px solid var(--line);border-radius:12px;padding:15px;background:#fff;margin:12px 0 15px}.quiz>b{display:block;margin-bottom:10px}.quiz-choices{display:flex;flex-wrap:wrap;gap:8px}.quiz-choices button{font-size:14px;text-align:left}.quiz-result{margin:10px 0 0;padding:11px;background:#e8f2ed;border-radius:8px;line-height:1.7;font-size:15px}.quiz-result.bad{background:#fff0eb}.footer{min-height:53px;display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);background:#fff;padding:8px 20px}.credit{font-size:11px;color:var(--muted);white-space:nowrap}.progress{flex:1;min-width:30px;background:#e7edf4;border-radius:8px;height:5px;overflow:hidden}.progress span{height:100%;background:var(--blue);display:block;transition:width .2s}.footer button{font-size:13px;padding:6px 12px}.footer .smalltext{white-space:nowrap}.watermark{margin:20px auto 0;text-align:right;font-size:11px;color:#748599}.mini-map-button{width:100%;text-align:left;font-size:12px;background:#f7f9fc;border:1px solid #bdcce0}.mini-map{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:7px 0}.mini-map span{font-size:10px;padding:5px 2px;text-align:center;background:#e0e9f5;border-radius:4px}.mini-map span.current{color:#fff;background:#a45329}.cover{display:grid;grid-template-columns:1.2fr .8fr;gap:26px;background:linear-gradient(125deg,#1c2b40,#284b72);padding:40px 36px;color:#fff;border-radius:18px;box-shadow:var(--shadow);align-items:center}.cover h1{font-size:53px;line-height:1.3;letter-spacing:-.06em;margin:15px 0}.cover p{color:#e0eaf6;font-size:21px}.cover .eyebrow{color:#c0d5ec}.cover-meta{font-size:15px;color:#c8d7e9;margin-top:38px;line-height:1.8}.cover-visual{min-width:0;background:#ffffff14;border-radius:14px;padding:18px}.cover .down{color:#b4cde5}.cover .node{background:#f2f6fb;padding:18px}.toc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.toc-item{padding:18px;text-align:left;border:1px solid var(--line);box-shadow:var(--shadow);background:#fff}.toc-item span,.toc-item small{display:block;font-size:12px}.toc-item span{color:var(--blue);font-weight:750}.toc-item b{font-size:20px;display:block;margin:7px 0}.timeline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.timeline-item{text-align:left;display:flex;flex-direction:column;align-items:flex-start;padding:15px;gap:6px;min-height:130px;border:1px solid var(--line)}.timeline-item:disabled{opacity:1;color:var(--ink);background:#f8fafc}.timeline-item b{color:var(--blue);font-size:17px}.timeline-item span{font-size:15px;font-weight:750}.timeline-item.today{border:2px solid #a45329;background:#fff4e8}.time-pill{background:#e6eef7;border-radius:10px;padding:12px 18px;font-size:18px;font-weight:750;color:#254e78;white-space:nowrap;text-align:center}.time-pill small{display:block;font-size:11px}.lab-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;border:1px solid #a6bfd9;background:#f7faff;border-radius:14px;margin-bottom:15px}.lab-head h2{font-size:22px;margin:8px 0}.lab-head p{margin:0;font-size:15px;color:var(--muted)}.chip{display:inline-flex;align-items:center;font-size:11px;font-weight:800;background:#e0e9f4;color:#2c5e90;padding:4px 9px;border-radius:5px}.chip.fixture{background:#fff0dc;color:#7a4c18}.check-item{display:flex;gap:9px;align-items:flex-start;line-height:1.65;margin:9px 0;font-size:15px}.check-item input{flex:none;margin-top:3px}.branch-tree{text-align:center;margin:12px 0}.branch-tree>.node{max-width:360px;margin:auto;text-align:center}.branch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.branch-grid .node{text-align:center;padding:12px}
+.widget{background:#fff;border:1px solid #c2d2e3;border-radius:14px;padding:16px 18px;margin:0 0 15px;box-shadow:var(--shadow);min-width:0}.widget h2{margin:0 0 11px}.widget-label{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;margin:0 0 12px}.widget-label .desc{font-size:14px;color:var(--muted)}.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}.controls button{font-size:13px}.step-count{font-size:13px;color:var(--muted);font-weight:700;padding:3px 8px}.step-note{background:#eaf1f8;border-left:4px solid var(--blue);padding:9px 13px;border-radius:8px;line-height:1.7;margin:8px 0;font-size:15px}.widget-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}.widget-panels.three{grid-template-columns:repeat(3,minmax(0,1fr))}.panel{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#f8fafc;min-width:0;overflow-wrap:anywhere}.panel h3{color:#294b70;font-size:15px}.panel pre{font-size:14px;color:#273f57}.panel .muted{color:var(--muted)}.panel.changed{border-color:#3973b2;background:#edf5ff}.graphmap{display:grid;grid-template-columns:minmax(0,1fr) 235px;gap:13px;margin:8px 0 12px}.graph-main{border:1px solid #a7b8ce;padding:12px;border-radius:12px;background:#f7f9fc;min-width:0}.graph-title{font-weight:800;font-size:13px;color:#345675;margin:0 0 9px}.graph-main .mapline{display:flex;justify-content:center;gap:7px;align-items:center;margin:3px 0}.graph-main .mapline .node{flex:0 1 360px;text-align:center;font-size:13px;padding:8px 10px}.graph-main .node strong{font-size:15px}.graph-main .node small{font-size:11px;margin-top:3px}.graph-main .down{font-size:19px}.graph-branches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:6px 0}.graph-branches>div{text-align:center;min-width:0}.graph-branches .node{text-align:center;width:100%;padding:9px 5px;min-height:65px}.graph-branches .external{margin:4px 0;font-size:10px;line-height:1.45;color:#465c75;overflow-wrap:anywhere}.merge-line{text-align:center;color:#466c95;font-size:11px;margin:7px 0;border-top:1px solid #b4c4d6;padding-top:4px}.loop-link{display:flex;align-items:center;justify-content:center;font-size:12px;color:#875526;margin:5px 0;padding:5px;border:1px dashed #bd8f57;border-radius:7px;background:#fff4e1;gap:8px}.loop-link.active{background:#f4d6a9;border:2px solid #ac5e20;font-weight:800}.graph-side{display:flex;flex-direction:column;gap:10px}.graph-side .panel{background:#edf3f9}.graph-side .panel b{color:var(--navy)}.graph-launch{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0}.graph-launch button{font-size:12px;padding:5px 9px}.tracebar{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:8px 0}.tracebar span{border:1px solid #a6c7b5;border-radius:5px;background:#e9f4ed;padding:5px 8px;color:#305d47;font-size:12px;font-weight:700}.route-input{display:flex;gap:8px;margin:8px 0}.route-input input{min-width:0;flex:1}.route-map{display:grid;gap:5px}.route-map>.node{max-width:320px;text-align:center;margin:auto}.route-map .graph-branches .node{min-height:52px}.toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:11px 18px;border-radius:9px;z-index:30;max-width:90vw;box-shadow:0 10px 32px #1c2b4040;font-size:14px}.dialog{border:0;border-radius:15px;padding:0;width:min(1180px,95vw);max-height:92vh;color:var(--ink);box-shadow:0 30px 120px #0005}.dialog::backdrop{background:#0e1b2bc0}.dialog header{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--navy);color:#fff;padding:14px 21px}.dialog header button{background:#ffffff13;border-color:#ffffff44;color:white;font-size:13px}.dialog-body{padding:20px;overflow:auto;max-height:calc(92vh - 63px)}.dialog-body pre{max-height:70vh;overflow:auto}.summary-frame{width:100%;height:76vh;border:0;background:#fff}.glossary-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:15px 0}.glossary-list .panel h3{font-size:17px}.glossary-list .panel p{font-size:14px}.dialog-title{font-size:17px}.dialog .tools{margin:0}.full-code{background:#172337;color:#e3edf7;padding:18px;border-radius:9px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere} [hidden]{display:none!important}.muted{color:var(--muted)}
+@media(min-width:1650px){html{font-size:19px}.stage{padding:26px 38px}.scene-head h1{font-size:42px}.scene-head .lead{font-size:21px}.card{padding:25px}.node strong{font-size:20px}.code-block pre{font-size:16px;max-height:500px}.code-line{grid-template-columns:38px minmax(0,1fr)}.graph-main .node strong{font-size:18px}table{font-size:17px}}
+@media(max-width:1120px){.layout{grid-template-columns:173px minmax(0,1fr)}.sidebar{padding:12px 7px}.chapter{font-size:13px}.brand span{display:none}.stage{padding:18px 20px}.card{padding:16px}.scene-head h1{font-size:30px}.graphmap{grid-template-columns:minmax(0,1fr) 180px}.code-block pre{font-size:13px}.node strong{font-size:15px}.arrow{padding:0 4px}}
+@media(max-width:760px){html{font-size:16px}.topbar{flex-wrap:wrap;padding:8px 12px;gap:6px}.brand{font-size:15px}.topbar .tools{gap:4px}.topbar button{font-size:11px;padding:5px 7px}.layout{display:block;height:100%}.sidebar{display:none}.stage-scroll{height:100%}.stage{padding:14px 12px 24px}.position-strip{padding:7px 12px;gap:5px;font-size:11px}.position-strip .pos-next{margin-left:0}.scene-head h1{font-size:27px}.scene-head .lead{font-size:15px}.card{padding:15px}.cols,.grid3,.cover,.widget-panels,.widget-panels.three,.graphmap,.glossary-list{grid-template-columns:1fr}.flow{flex-direction:column;gap:6px}.flow .arrow{transform:rotate(90deg)}.node{padding:13px 10px}.node strong{font-size:16px}.toc-grid{grid-template-columns:1fr}.timeline{grid-template-columns:repeat(2,minmax(0,1fr))}.cover{padding:24px 17px;gap:14px}.cover h1{font-size:38px}.cover p{font-size:17px}.cover-meta{margin:16px 0}.cover-visual{padding:12px}.footer{padding:7px 11px;gap:7px}.footer .credit{display:none}.footer button{font-size:12px;padding:6px 8px}.footer .smalltext{font-size:11px}.graph-branches{grid-template-columns:repeat(2,minmax(0,1fr))}.lab-head{display:block;padding:15px}.time-pill{display:inline-block;margin:8px 0 0;padding:8px 10px;font-size:15px}.widget{padding:13px}.route-input{flex-wrap:wrap}.route-input input{flex-basis:100%}.code-block pre{max-height:320px;font-size:13px}.code-line{grid-template-columns:25px minmax(0,1fr);padding:0 5px 0 2px}table{font-size:13px}td,th{padding:10px}.dialog{max-width:96vw}.dialog-body{padding:13px}.credit{display:none}.summary-frame{height:70vh}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{body{height:auto;display:block;overflow:visible}.topbar,.sidebar,.footer,.position-mount,.controls,.toast,button,.watermark{display:none!important}.layout,.stage-scroll{display:block;overflow:visible;height:auto}.stage{padding:0}.card,.widget{box-shadow:none}.code-block pre{max-height:none;overflow:visible}.code-toolbar{display:block}.dialog{display:none}.cols{gap:12px}}
+/* Compact teaching map: keep the complete workflow visible on a projector. */
+@media(min-width:761px){
+ .graph-main{padding:10px 12px}.graph-title{margin-bottom:5px}
+ .graph-main .mapline{margin:2px 0}
+ .graph-main .mapline .node{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;padding:5px 9px;min-height:31px;flex-basis:420px}
+ .graph-main .mapline .node strong{font-size:14px}
+ .graph-main .mapline .node small{margin:0 0 0 5px;font-size:11px}
+ .graph-main .down{font-size:14px;line-height:1}
+ .graph-branches{margin:4px 0;gap:6px}
+ .graph-branches .node{min-height:45px;padding:6px 4px}
+ .graph-branches .node strong{font-size:14px}
+ .graph-branches .node small{font-size:10px;margin-top:1px}
+ .graph-branches .external{margin:3px 0 0}
+ .merge-line{font-size:11px;margin:4px 0;padding-top:3px}
+ .loop-link{margin:4px 0;padding:4px;font-size:11px}
+ .loop-link button{font-size:11px;padding:2px 6px}
+ .graph-side{gap:6px}
+ .graph-side .panel{padding:9px 11px}
+ .graph-side .panel h3{margin:0 0 5px;font-size:14px}
+ .graph-side .panel p{margin:4px 0 0;line-height:1.5;font-size:12px}
+ .graph-side .panel pre{font-size:12px;line-height:1.51}
+}
+.step-controls-top{position:sticky;top:45px;z-index:3;background:#f4f8fc;border:1px solid #c6d6e6;border-radius:8px;padding:6px 9px}
+.graph-side .tracebar{gap:4px}
+.graph-side .tracebar span{font-size:11px;padding:3px 5px}
+
+body{height:auto;display:block;overflow:visible;background:#f4f7fb}.summary-head{background:var(--navy);color:#fff;padding:30px 24px}.summary-head>div{max-width:1160px;margin:auto}.summary-head .eyebrow{color:#bcd4e9}.summary-head h1{font-size:38px}.summary-head p{color:#d4e3f2}.summary-page{max-width:1160px;margin:0 auto;padding:20px 22px 55px}.summary-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:15px 0 25px}.summary-nav a{display:block;padding:10px 12px;background:#fff;border:1px solid var(--line);border-radius:7px;text-decoration:none;color:#294d72;font-size:14px}.summary-section{margin:25px 0 35px;scroll-margin-top:14px}.summary-section>h2{font-size:27px;border-bottom:2px solid var(--blue);padding:0 0 9px}.summary-section>.lead{font-size:17px;color:var(--muted)}.summary-section .code-block pre{max-height:none}.summary-top{display:flex;gap:10px;flex-wrap:wrap}.summary-top button{color:var(--navy)}.summary-top a{color:white}.summary-page .card{box-shadow:none}.summary-page .card .card{padding:16px}.summary-page .node strong{font-size:15px}.summary-footer{color:var(--muted);font-size:13px;text-align:center;margin:30px}.summary-section>.table-wrap{margin-top:15px}@media(max-width:760px){.summary-head{padding:20px 13px}.summary-page{padding:15px 12px}.summary-head h1{font-size:28px}.summary-nav{grid-template-columns:1fr}.summary-section>h2{font-size:23px}}@media print{.summary-head{color:#111;background:white;padding:0}.summary-head p,.summary-head .eyebrow{color:#222}.summary-nav{display:none}.summary-page{max-width:none;padding:0}.summary-section{break-before:auto}.summary-section>.card{break-inside:auto}.summary-top{display:none}.summary-section h2{break-after:avoid}.code-block pre{max-height:none;overflow:visible}}
+</style><style id="day09-shared-atlas">
+.d9map{min-width:0;max-width:100%;color:#203752;text-align:left;isolation:isolate;background:white}
+.d9map *{box-sizing:border-box}
+.d9map [hidden]{display:none!important}
+.d9head{padding:2px 0 5px;position:sticky;top:0;z-index:5;background:white}
+.d9actions,.d9controls,.d9note,.d9foot,.d9key{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.d9actions label{font-size:14px;color:#465e7b;font-weight:700}
+.d9actions select,.d9map button,.d9note a{font-family:inherit;font-size:13px;line-height:1.4;border-radius:7px;border:1px solid #c5d5ea;background:#fff;color:#1c3655;font-weight:700;padding:5px 9px;cursor:pointer}
+.d9actions select{flex:1 1 196px;min-width:0;color:#17263b;padding:6px 10px;font-size:14px;text-overflow:ellipsis}
+.d9map button:disabled{opacity:.46;cursor:default}
+.d9map button:enabled:hover,.d9map button:focus-visible,.d9map select:focus{background:#edf4fc;outline-color:#23558e}
+.d9controls button[data-ctl="next"]:enabled{background:#356ca7;border-color:#356ca7;color:white}
+.d9note{border-left:4px solid #b75119;background:#f4f7fc;min-height:33px;margin-top:5px;padding:4px 10px;gap:10px;font-size:13.5px;color:#1b324d;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+.d9note strong{color:#a24610}
+.d9note span{flex:1 1 300px}
+.d9note button,.d9note a{font-size:12px;padding:3px 7px}
+.d9port{border:1px solid #cbd9ec;border-radius:12px;width:100%;overflow:auto;max-height:calc(100dvh - 295px);scrollbar-width:thin;overscroll-behavior-inline:contain;background:white}
+.d9surface{margin:auto;min-width:0}
+.d9svg{font-family:'Malgun Gothic','맑은 고딕','Noto Sans CJK KR','Apple SD Gothic Neo',sans-serif;display:block;width:100%;height:auto;max-width:none}
+.d9surface .d9svg{padding:5px 6px}
+.d9svg text{fill:#203755;dominant-baseline:central;pointer-events:none;letter-spacing:-.25px}
+.d9svg .heading,.d9svg .lg,.d9svg .name{font-weight:750}
+.d9svg .side,.d9svg .desc,.d9svg .cap,.d9svg .edgeText{fill:#455f80;font-weight:500}
+.d9svg .cap,.d9svg .edgeText,.d9svg .side{font-weight:650}
+.d9svg .edgeText,.d9svg .retryText{paint-order:stroke;stroke:#fff;stroke-width:5;stroke-linejoin:round}
+.d9svg .lg,.d9svg .lgside,.d9svg .graph .name,.d9svg .state .name{fill:#075e59}
+.d9svg .lgside{font-weight:650}
+.d9svg .liveLabel{fill:#3d6691;font-weight:700}
+.d9svg .backend{fill:#fbfcfe;stroke:#9dafc9;stroke-width:1.6}
+.d9svg .external{fill:#f8fafe;stroke:#8099bc;stroke-width:1.7;stroke-dasharray:6 4}
+.d9svg .serviceArea{fill:#eaf1fc;stroke:#5180b6;stroke-width:1.75}
+.d9svg .graphArea{fill:#f1fbf8;stroke:#218175;stroke-width:2}
+.d9svg .part rect{stroke:#6987ae;stroke-width:1.9;fill:white}
+.d9svg .part.graph rect,.d9svg .state rect,.d9svg .statefoot rect{fill:#d8f2ec;stroke:#218077}
+.d9svg .state rect{fill:#fff;stroke-dasharray:5 3}
+.d9svg .statefoot rect{fill:#cae9e3}
+.d9svg .part.condition rect{fill:#fff;stroke:#267c74;stroke-dasharray:6 3}
+.d9svg .part.condition .name{fill:#0c6b62}
+.d9svg .part.system rect,.d9svg .service rect,.d9svg .part.tool rect,.d9svg .part.output rect{fill:#ecf3fc;stroke:#3a72b6}
+.d9svg .part.service rect{stroke:none;fill:transparent}
+.d9svg .config rect{fill:#f5f0fa;stroke:#8c75a4}
+.d9svg .config .name{fill:#594176}
+.d9svg .rule rect{fill:#fff7ef;stroke:#bf6935;stroke-dasharray:4 3}
+.d9svg .rule text,.d9svg .retryText{fill:#a14211;font-weight:700}
+.d9svg .path path{stroke-linejoin:round;fill:none;stroke-width:2.25}
+.d9svg .path .clearance{stroke:#f6fcfb;stroke-width:9}
+.d9svg .path.wire path,.d9svg .path.live path,.d9svg .path.liveBoth path,.d9svg .path.retry path{stroke-dasharray:6 4}
+.d9map .part{cursor:pointer;outline:0}
+.d9svg .part.muted{opacity:.36}
+.d9svg .part.marked rect,.d9svg .part.passed rect{stroke:#05756a;fill:#daf4ed;stroke-width:3}
+.d9svg .part.marked rect{stroke:#bc5219;fill:#fff4e4}
+.d9svg .part.on rect{fill:#1b5388;stroke:#153f74;stroke-width:3}
+.d9svg .part.on text{fill:white}
+.d9map .part:focus-visible rect,.d9map .part:hover rect{stroke:#b74b16;stroke-width:3.8}
+.d9svg .part.muted:hover,.d9svg .part.muted:focus-visible{opacity:1}
+.d9svg .path.off .line{opacity:.16}
+.d9svg .path.lit .line{stroke-width:3.5;stroke-dasharray:none}
+.d9svg .path.hot .line{stroke-width:4.4}
+.d9foot{justify-content:space-between;padding:5px 2px;font-size:12px;color:#445c79}
+.d9key i{width:13px;height:10px;border-radius:3px;background:#ecf3fc;border:1.4px solid #3973b6}
+.d9key i:not(:first-child){margin-left:9px}
+.d9key i:nth-child(2){background:#d8f2ec;border-color:#218077}
+.d9key i:nth-child(3){background:#fff;border:1.5px dashed #267c74;border-radius:6px}
+.d9key i:nth-child(4){background:#fff;border-color:#8199b9}
+.d9stroke{width:19px;border-top:2px dashed #ba531f;margin-left:8px}
+.d9tail{background:#f1f6fc;color:#2e4d70;font-size:14px;line-height:1.5;padding:6px 12px;border-radius:6px;overflow-wrap:anywhere;word-break:keep-all}
+#mapDialog{width:min(96vw,1760px);max-height:96dvh}
+#mapDialog header{padding:10px 18px}
+#mapDialog .dialog-body{padding:0 16px 10px;max-height:calc(96dvh - 57px);overscroll-behavior:contain}
+#mapDialog .d9head{padding-top:8px}
+#mapDialog .d9port{max-height:calc(96dvh - 147px)}
+#mapDialog .mapMount,#summaryAtlas{min-width:0}
+#summaryAtlas .d9head{position:static}
+#summaryAtlas .d9port{max-height:70dvh}
+#miniMapMount .mini-map-button svg.d9svg{height:auto;width:100%;margin:2px auto 5px}
+#miniMapMount .d9svg .part rect{stroke-width:5}
+#miniMapMount .d9svg .graph rect{fill:#78c5b7}
+#miniMapMount .d9svg .part.on rect{fill:#215489}
+#miniMapMount .d9svg .graphArea{stroke-width:5}
+#stage [data-widget="atlas"]{box-shadow:none;border:0;padding:0;margin:0 0 12px}
+#stage:has([data-widget="atlas"]){padding-top:8px}
+#stage:has([data-widget="atlas"]) .scene-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 18px;margin:0 0 6px}
+#stage:has([data-widget="atlas"]) .scene-head h1{font-size:clamp(22px,1.92vw,32px);margin:0}
+#stage:has([data-widget="atlas"]) .scene-head .lead{font-size:clamp(14px,1.15vw,18px);line-height:1.45;color:#2e4764}
+#stage:has([data-widget="atlas"]) .scene-head .eyebrow{display:none}
+#stage .d9head{top:48px}
+@media(min-width:761px){
+.d9surface.fit .d9svg{max-height:calc(100dvh - 280px)}
+.d9port{max-height:calc(100dvh - 272px)}
+#mapDialog .d9surface.fit .d9svg{max-height:calc(96dvh - 154px)}
+#summaryAtlas .d9surface.fit .d9svg{max-height:68dvh}
+}
+@media(max-width:1080px){.d9actions label,.d9tip{display:none}.d9controls{gap:4px}.d9map button,.d9actions select{font-size:12px;padding:5px 7px}.d9note{font-size:13px}.d9foot{font-size:11px}.d9key{gap:4px}}
+@media(max-width:760px){
+ #stage .d9head,.d9head{position:static}
+ #mapDialog .dialog-body{padding:0 8px 6px}
+ .d9actions select{flex-basis:100%;font-size:14px}
+ .d9note{gap:5px;font-size:13px;padding:6px 8px}
+ .d9note span{flex-basis:100%}
+ .d9controls{gap:3px}
+ .d9controls button{font-size:11px;padding:5px}
+ .d9port,#mapDialog .d9port{max-height:65dvh}
+ .d9surface{min-width:0}
+ .d9foot{font-size:11px}
+ .d9tail{font-size:12px}
+}
+@media print{
+ .d9head,.d9port,#stage .d9head{position:static}
+ .d9actions,.d9tip,.d9note button,.d9note a{display:none}
+ .d9port,.d9surface,.d9surface .d9svg,#summaryAtlas .d9port{overflow:visible!important;height:auto!important;max-height:none!important;min-width:0!important;width:100%!important}
+ .d9map{break-inside:avoid}
+}
+
+
+.d9svg .rule.passed rect{stroke:#bd561f;fill:#fff4e7}
+.d9svg .rule.on rect{fill:#1b5388;stroke:#153f74}
+.d9svg .rule.on text{fill:#fff}
+.d9svg .path.wire .line{stroke-width:1.7;stroke-dasharray:5 4}
+.d9map [data-unit="rule"] .cap{font-size:14.75px!important}
+@media(max-width:760px){.d9port .d9surface:not(.fit){min-width:860px}.d9port .d9surface.fit .d9svg{padding:1px}}
+#stage .d9foot{padding-right:84px}
+.d9map.d9running{display:flex;flex-direction:column}
+.d9map.d9running .d9tail{order:2;margin-top:3px}
+.d9map.d9running .d9foot{order:3}
+@media(min-width:1100px) and (max-height:800px){#stage .d9tail{padding:5px 85px 5px 10px;font-size:13px}}
+@media(max-width:760px){#stage .d9foot{padding-right:0}}
+</style><style id="day09-overlap">
+.v7-lesson{--lc:#225991;--both:#584298;--lg:#09695f;min-width:0;max-width:100%;background:#fff;word-break:keep-all;overflow-wrap:anywhere;isolation:isolate}
+.v7-lesson *{box-sizing:border-box}
+.v7-lesson [hidden]{display:none!important}
+.v7-lesson .v7-bar,.v7-lesson .v7-methods{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:0 0 6px;border-bottom:1px solid #d5dfed;line-height:1.35}
+.v7-lesson [data-v7tab],.v7-lesson [data-v7method]{font:inherit;font-size:14px;font-weight:700;line-height:1.35;color:#2a4a70;cursor:pointer;padding:6px 13px;background:#fff;border:1px solid #c4d6e9;border-radius:7px;box-shadow:none}
+.v7-lesson [data-v7tab]:hover,.v7-lesson [data-v7method]:hover{background:#eff5fc}
+.v7-lesson [data-v7tab][aria-pressed=true],.v7-lesson [data-v7method][aria-pressed=true]{background:#265e98;color:#fff;border-color:#265e98}
+.v7-hint,.v7-foot{color:#455e78;font-size:13px;line-height:1.45}
+.v7-lesson .v7-hint{margin-left:auto}
+.v7-lesson .v7-foot{padding:4px 3px 0}
+.v7-lesson .v7-venn{position:relative;container-type:inline-size;aspect-ratio:1180/326;width:100%;max-width:1520px;margin:4px auto 5px}
+.v7-art{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.v7-lesson .v7-group{position:absolute;top:0;height:100%;width:29%;text-align:center;transform:translateX(-50%);font-size:1.43cqw}
+.v7-lesson .v7-chain{left:20.7%;--tone:var(--lc);--edge:#a6c3df;--focus:#245c98}
+.v7-lesson .v7-shared{left:50%;--tone:var(--both);--edge:#b2a4db;--focus:#57469a}
+.v7-lesson .v7-graph{left:79.3%;--tone:var(--lg);--edge:#8fc7ba;--focus:#116c60}
+.v7-head{position:absolute;top:12%;width:100%;display:flex;flex-direction:column;align-items:center;gap:.22cqw}
+.v7-head b{font-size:2.04cqw;line-height:1.17;color:var(--tone);letter-spacing:-.035em}
+.v7-head span{font-size:1.28cqw;line-height:1.25;font-weight:600;color:#40556d}
+.v7-lesson .v7-items{display:flex;flex-direction:column;align-items:center;justify-content:space-between;position:absolute;top:29.4%;width:100%;bottom:20.4%}
+.v7-lesson .v7-items [data-v7item]{display:block;border:1.2px solid var(--edge);color:var(--tone);background:#ffffffef;border-radius:.63cqw;padding:.28cqw 1.1cqw;line-height:1.24;font-size:1.43cqw;min-width:15.6cqw;font-weight:650;font-family:Consolas,'Liberation Mono','Courier New',monospace;letter-spacing:-.045em;margin:0;white-space:nowrap;cursor:pointer;box-shadow:none;transition:background .12s,box-shadow .12s}
+.v7-lesson .v7-items [data-v7item]:hover,.v7-lesson .v7-items [data-v7item]:focus-visible{border-color:var(--tone);box-shadow:0 0 0 2px var(--edge);background:#fff}
+.v7-lesson .v7-items [data-v7item][aria-pressed=true]{background:var(--focus);color:#fff;border-color:var(--focus)}
+.v7-lesson .v7-pkg .v7-head{top:16%}
+.v7-lesson .v7-pkg .v7-items{top:34%;bottom:19%;justify-content:center;gap:.87cqw}
+.v7-lesson .v7-pkg [data-v7item]{font-size:1.52cqw;padding:.52cqw 1cqw}
+.v7-lesson .v7-pkg .v7-graph .v7-items{gap:.58cqw}
+.v7-lesson .v7-fact{border-left:4px solid #5d52a0;border-radius:3px 8px 8px 3px;background:#f2f2fc;display:flex;gap:14px;padding:9px 14px;color:#243353;align-items:center;line-height:1.48;font-size:clamp(14px,1.07vw,17px);min-height:3.55em}
+.v7-fact b{flex:0 0 auto;max-width:36%;color:#473882;font-size:1em;overflow-wrap:anywhere}
+.v7-fact code,.v7-flow code{font-family:Consolas,'Liberation Mono',monospace;font-size:.99em;color:#2c4173;white-space:normal;word-break:normal;background:transparent}
+.v7-flow{padding-top:7px;font-size:clamp(14px,1.08vw,17px);color:#1a3454;line-height:1.4}
+.v7-query{display:flex;align-items:center;gap:12px;background:#f2f6fc;padding:8px 13px;border-radius:7px;font-weight:600}
+.v7-query b{color:#225991}
+.v7-lesson .v7-query small{margin-left:auto;color:#445d77;font-size:.92em;font-weight:500}
+.v7-routes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:7px}
+.v7-routes section{display:grid;gap:3px;background:#edf4ff;color:var(--lc);padding:9px 13px;border:1px solid #91b3d8;border-radius:9px;min-width:0}
+.v7-routes section+section{background:#eaf8f3;color:var(--lg);border-color:#82bdb0}
+.v7-routes b{font-size:1.15em}
+.v7-routes span{color:#233d59}
+.v7-routes code{color:inherit;font-weight:600;letter-spacing:-.035em}
+.v7-merge{width:100%;height:23px;display:block}
+.v7-runtime{background:#f0ecfb;display:flex;align-items:center;justify-content:center;gap:13px;color:#433578;border:1px solid #b7acd8;border-radius:8px;padding:8px 10px}
+.v7-runtime code{font-size:1.1em;font-weight:bold;color:var(--both)}
+.v7-runtime span{color:#2e4264;font-size:.97em}
+.v7-lesson .v7-methods{border:0;padding:9px 0 7px}
+.v7-methods b{margin-right:5px}
+.v7-lesson .v7-methods button{padding:4px 14px;font-family:Consolas,'Liberation Mono',monospace}
+.v7-code{display:flex;align-items:center;gap:14px;background:#1e3048;color:#fff;padding:7px 12px;border-radius:7px}
+.v7-code strong{font-weight:600;color:#c8f1e9}
+.v7-code code{color:#fff;overflow-wrap:anywhere}
+.v7-events{display:flex;gap:8px;align-items:center;padding:8px 0 3px}
+.v7-events div{flex:1;text-align:center;background:#f7f9fd;border:1px solid #c1d3e6;border-radius:8px;padding:7px 3px;display:grid;gap:2px}
+.v7-events b{font-family:Consolas,'Liberation Mono',monospace;color:#234c7d}
+.v7-events i{height:2px;width:22px;position:relative;background:#6182a4}
+.v7-events i::after{content:'';position:absolute;right:-1px;top:-4px;border-left:8px solid #6182a4;border-block:5px solid transparent}
+.v7-lesson [data-v7view=table] .table-wrap{margin-top:5px}
+.v7-lesson [data-v7view=table] .why summary{max-width:100%}
+@media(min-width:761px) and (max-height:790px){
+.stage:has(.v7-lesson){padding-bottom:8px}
+.v7-lesson .v7-bar{padding-bottom:3px}
+.v7-lesson [data-v7tab]{padding:4px 11px}
+.v7-lesson .v7-venn{max-width:min(100%,max(813px,calc((100dvh - 428px)*3.61)));margin-block:2px}
+.v7-lesson .v7-fact{padding:6px 12px}
+.v7-lesson .v7-foot{font-size:12px;padding:3px 86px 0 3px}
+.v7-lesson .v7-routes section{padding:6px 12px}
+}
+@media(max-width:1120px){
+.v7-lesson .v7-hint{display:none}
+.v7-lesson [data-v7tab],.v7-lesson [data-v7method]{font-size:13px;padding:6px 8px}
+.v7-lesson .v7-code{flex-wrap:wrap;gap:3px 10px}
+.v7-lesson .v7-head span{font-size:1.36cqw}
+}
+@media(max-width:760px){
+ .v7-lesson .v7-bar,.v7-lesson .v7-methods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ .v7-lesson .v7-venn{display:grid;position:relative;aspect-ratio:auto;width:100%;grid-template-columns:1fr 1fr;gap:7px 5px}
+ .v7-lesson .v7-art{position:absolute;top:0;left:0;width:100%;height:auto}
+ .v7-lesson .v7-group{position:static;transform:none;width:auto;height:auto;display:contents}
+ .v7-lesson .v7-pkg .v7-head,.v7-lesson .v7-head{position:absolute;top:0;width:30%;height:26cqw;display:flex;justify-content:center;gap:2px;transform:translateX(-50%)}
+ .v7-lesson .v7-chain .v7-head{left:20.5%}.v7-lesson .v7-shared .v7-head{left:50%}.v7-lesson .v7-graph .v7-head{left:79.5%}
+ .v7-lesson .v7-head b{font-size:3.55cqw}.v7-lesson .v7-head span{display:none}
+ .v7-lesson .v7-items,.v7-lesson .v7-pkg .v7-items{position:static;gap:4px;align-items:stretch;justify-content:flex-start;min-width:0}
+ .v7-lesson .v7-shared .v7-items{grid-area:1/1/2/3;margin-top:28cqw;display:grid;grid-template-columns:1fr 1fr}
+ .v7-lesson .v7-shared .v7-items button:last-child:nth-child(odd){grid-column:1/-1}
+ .v7-lesson .v7-items::before{content:"LangChain";font-weight:700;font-size:13px;color:var(--tone);text-align:center}
+ .v7-lesson .v7-graph .v7-items::before{content:"LangGraph"}
+ .v7-lesson .v7-shared .v7-items::before{content:"공통 사용";grid-column:1/-1}
+ .v7-lesson .v7-pkg .v7-shared .v7-items::before{content:"공통 의존 패키지"}
+ .v7-lesson .v7-items [data-v7item]{white-space:normal;font-size:12px;min-width:0;overflow-wrap:anywhere;line-height:1.35;padding:6px 2px;border-radius:6px;align-self:stretch}
+ .v7-lesson .v7-fact,.v7-lesson .v7-runtime,.v7-query,.v7-code{align-items:flex-start;flex-direction:column;gap:4px;padding:8px 10px;font-size:13px}
+ .v7-lesson .v7-fact b{max-width:100%}.v7-lesson .v7-foot{font-size:12px}
+ .v7-routes{grid-template-columns:1fr;gap:6px}.v7-merge{display:none}.v7-runtime{margin-top:6px}
+ .v7-lesson .v7-query small{margin-left:0}.v7-methods b{grid-column:1/-1}
+ .v7-events{flex-direction:column;align-items:stretch;gap:4px}.v7-events i{transform:rotate(90deg);margin:4px auto;width:10px}
+ .v7-events div{text-align:left;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;padding:7px}
+}
+@media print{
+.v7-lesson .v7-bar,.v7-lesson .v7-methods{display:none!important}
+.v7-lesson [data-v7view][hidden],.v7-lesson .v7-items button{display:block!important}
+.v7-lesson .v7-venn{break-inside:avoid;max-width:none}
+.v7-panel{break-inside:avoid}
+}
+
+</style></head><body id="top"><header class="summary-head"><div><div class="eyebrow">2026.12.31 (목) · DAY 09 · Agent Engineering ① · 5교시 · 실습 v8</div><h1>LangGraph 핵심요약</h1><p>Graph, State, Node, Edge, Reducer, Routing, Loop 및 기존 Agent·Tool 연결</p><div class="summary-top"><button onclick="window.print()">인쇄 / PDF 저장</button><span>한로 강민준</span></div></div></header><main class="summary-page"><nav class="summary-nav"><a href="#s0">전체 지도</a><a href="#s1">1교시 · 첫 Graph와 부분 갱신</a><a href="#s2">2교시 · 간선과 실행 기록</a><a href="#s3">3교시 · 조건별 경로 선택</a><a href="#s4">4교시 · 재시도와 종료</a><a href="#s5">5교시 · Tool 연결과 검증</a><a href="#s6">다음 수업 준비</a></nav><section class="summary-section" id="s0"><h2>전체 지도</h2><p class="lead">AgentService 안에서 LangGraph가 업무를 선택하고, 필요할 때 도구를 호출한 뒤 결과를 응답으로 돌려줍니다.</p><div id="summaryAtlas"></div><section class="card "><h2>오늘의 통합 Workflow</h2><div class="vflow"><div class="node"><strong>START · prepare</strong><small>요청 형식과 업무별 입력 검사</small></div><div class="down">↓</div><div class="node"><strong>Conditional Edge</strong><small>task로 report / power / help / unsupported 경로 선택</small></div><div class="down">↓</div><div class="node"><strong>report · power · help · unsupported</strong><small>선택한 업무 실행 및 결과 확인</small></div><div class="down">↓</div><div class="node"><strong>verify</strong><small>방문 기록 추가 → after_verify에서 반복 여부 판단</small></div><div class="down">↓</div><div class="node"><strong>finalize · END</strong><small>응답 작성 후 종료</small></div></div><div class="callout ">전력 예측이 처음에 일시 오류로 끝나면 verify에서 power로 돌아갑니다. 보고서는 한 번만 요청합니다.</div></section><div class="table-wrap"><table><thead><tr><th scope="col">이전·이후 강의</th><th scope="col">연결 내용</th></tr></thead><tbody><tr><td>11/27</td><td>LangChain 보고서 Agent와 조회 Tool</td></tr><tr><td>12/24</td><td>Docker 개발 및 배포환경</td></tr><tr><td>12/28~30</td><td>ML·DNN·CNN·시퀀스 모델과 추론 서비스</td></tr><tr><td>12/31</td><td>직접 StateGraph 구현</td></tr><tr><td>01/05</td><td>State·Memory·Checkpointer·Thread</td></tr><tr><td>이후</td><td>RAG, MCP, Multi-Agent, 보안, 평가</td></tr></tbody></table></div><div class="callout "><b>실습 위치</b>　<code>Day09/mentee</code>에서 패키지를 설치하고 <a href="00_시작하기.html">난이도를 선택</a>합니다. 각 폴더의 <code>00_실습안내.html</code>에 실행 순서와 문항별 파일이 있습니다. 교안의 <code>day09_demo</code>는 별도 시연 프로젝트입니다. 과제와 검사는 선택한 난이도 폴더에서 실행하세요.</div><div class="table-wrap"><table><thead><tr><th scope="col">교시</th><th scope="col">핵심 과제</th><th scope="col">교안 쪽</th><th scope="col">실습 시간</th><th scope="col">검사 명령</th></tr></thead><tbody><tr><td>1</td><td>입력과 변경된 값 구분</td><td>16</td><td>20분</td><td>python check.py --lesson 1</td></tr><tr><td>2</td><td>함수 연결과 기록 누적</td><td>27</td><td>20분</td><td>python check.py --lesson 2</td></tr><tr><td>3</td><td>한 요청에 한 경로 선택</td><td>37</td><td>20분</td><td>python check.py --lesson 3</td></tr><tr><td>4</td><td>재시도할 시점과 한도</td><td>47</td><td>25분</td><td>python check.py --lesson 4</td></tr><tr><td>5</td><td>도구 호출과 결과 검증</td><td>59</td><td>30분</td><td>python check.py --lesson 5</td></tr></tbody></table></div><p class="smalltext"><a href="#top" onclick="window.scrollTo(0,0);return false">목차로 ↑</a></p></section><section class="summary-section" id="s1"><h2>1교시 · 첫 Graph와 부분 갱신</h2><section class="card soft"><h2>6~8쪽 · 모델이 고를 일과 업무 규칙으로 정할 일</h2>
+<p><b>왜 LangGraph를 쓸까요?</b>　같은 전력 요청도 27일치라면 호출 0회, 정상이라면 1회, 첫 일시 오류 후 성공하면 2회입니다. 입력 검사와 호출을 나누고 조건부 간선으로 재시도 여부를 정하면 모델을 바꾸지 않고 실행 규칙을 시험할 수 있습니다.</p>
+<p><b>LangChain의 create_agent</b>는 모델이 허용된 도구를 선택하고 결과를 보며 답하는 기본 구조를 제공합니다. 고객센터에서 상품별 반품 규정을 찾거나 주문 정보를 추가로 확인할 때 유용합니다.</p>
+<p><b>LangGraph의 StateGraph</b>는 업무별 상태와 경로를 직접 연결합니다. 검수와 담당자 승인이 끝난 건만 환불하도록 설계할 수 있습니다. 결제 서비스에는 별도의 중복 처리 방지가 필요합니다.</p>
+<p><b>두 도구의 관계</b>　create_agent는 LangGraph 위에서 동작합니다. 이번 실서버 연결 예시에서는 바깥 그래프가 보고서 업무를 고르고, 기존 Agent가 질문에 맞는 조회 도구를 고릅니다.</p></section><section class="card "><h2>7쪽 · 두 방식이 공유하는 클래스와 함수</h2><div class="v7-lesson" data-widget="overlap"><div class="v7-bar" role="group" aria-label="비교 방법"><button type="button" data-v7tab="api" aria-controls="v7-api-panel" aria-pressed="true">핵심 클래스와 함수</button><button type="button" data-v7tab="pkg" aria-controls="v7-pkg-panel" aria-pressed="false">설치 패키지</button><button type="button" data-v7tab="run" aria-controls="v7-run-panel" aria-pressed="false">보고서 조회 실행</button><span class="v7-hint">이름을 누르면 역할이 보입니다.</span></div><div class="v7-panel" id="v7-api-panel" data-v7view="api" aria-label="핵심 클래스와 함수"><div class="v7-venn v7-api" role="group" aria-label="두 방식에서 재사용하는 대표 API와 각 방식의 주요 설계 도구"><svg viewBox="0 0 1180 326" xmlns="http://www.w3.org/2000/svg" class="v7-art" aria-hidden="true">
+ <defs><clipPath id="overlapapi"><ellipse cx="397" cy="163" rx="390" ry="158"/></clipPath></defs>
+ <ellipse cx="397" cy="163" rx="390" ry="158" fill="#eaf2ff"/>
+ <ellipse cx="783" cy="163" rx="390" ry="158" fill="#e6f7f1"/>
+ <ellipse cx="783" cy="163" rx="390" ry="158" fill="#e9e6fc" clip-path="url(#overlapapi)"/>
+ <ellipse cx="397" cy="163" rx="390" ry="158" fill="none" stroke="#497db5" stroke-width="2"/>
+ <ellipse cx="783" cy="163" rx="390" ry="158" fill="none" stroke="#268174" stroke-width="2"/>
+ </svg><div class="v7-group v7-chain"><div class="v7-head"><b>LangChain</b><span>기본 Agent 구성</span></div><div class="v7-items"><button type="button" aria-pressed="false" data-v7item="create_agent()" data-v7origin="langchain.agents" data-v7desc="모델과 도구를 받아 기본 에이전트 그래프를 만들고 컴파일합니다. 반환된 객체에 곧바로 invoke()를 호출할 수 있습니다.">create_agent()</button><button type="button" aria-pressed="false" data-v7item="AgentState" data-v7origin="langchain.agents" data-v7desc="에이전트의 기본 상태 형식입니다. messages에 사용자의 질문, 모델의 응답, 도구 실행 결과를 순서대로 담습니다.">AgentState</button><button type="button" aria-pressed="false" data-v7item="HumanInTheLoopMiddleware" data-v7origin="langchain.agents.middleware" data-v7desc="환불처럼 확인이 필요한 도구의 실행을 잠시 멈추고 담당자의 결정을 받습니다. 이어서 실행하려면 체크포인터를 설정합니다.">HumanInTheLoopMiddleware</button><button type="button" aria-pressed="false" data-v7item="ToolCallLimitMiddleware" data-v7origin="langchain.agents.middleware" data-v7desc="특정 도구 또는 전체 도구의 호출 횟수를 제한합니다. 예를 들어 보고서 검색을 한 요청에서 몇 번까지 허용할지 정할 수 있습니다.">ToolCallLimitMiddleware</button><button type="button" aria-pressed="false" data-v7item="AgentMiddleware" data-v7origin="langchain.agents.middleware" data-v7desc="모델이나 도구를 호출하기 전후에 추가 작업을 넣는 기반 클래스입니다. 예를 들어 호출 직전에 입력을 검사할 수 있습니다.">AgentMiddleware</button></div></div><div class="v7-group v7-shared"><div class="v7-head"><b>공통 사용</b><span>메시지 · 도구 · 실행</span></div><div class="v7-items"><button type="button" aria-pressed="false" data-v7item="@tool · BaseTool" data-v7origin="langchain.tools → langchain_core.tools" data-v7desc="@tool로 함수를 도구로 만듭니다. 이 예제에서는 같은 lookup_status 도구를 create_agent의 tools와 직접 만든 그래프의 ToolNode에 전달합니다.">@tool · BaseTool</button><button type="button" aria-pressed="false" data-v7item="HumanMessage · AIMessage" data-v7origin="langchain.messages → langchain_core.messages" data-v7desc="HumanMessage는 사용자 질문을, AIMessage는 모델의 답변이나 도구 호출 요청을 담습니다. 두 예제에서 같은 메시지 클래스를 사용합니다.">HumanMessage · AIMessage</button><button type="button" aria-pressed="false" data-v7item="ToolMessage" data-v7origin="langchain.messages → langchain_core.messages" data-v7desc="도구 실행 결과를 모델에 돌려줍니다. tool_call_id로 어떤 도구 호출의 결과인지 연결합니다. 보고서 조회 예제에서는 “63번 완료”가 들어갑니다.">ToolMessage</button><button type="button" aria-pressed="false" data-v7item="CompiledStateGraph" data-v7origin="langgraph.graph.state" data-v7desc="create_agent(...)가 반환하는 객체와 직접 설계한 그래프를 compile()한 결과의 타입입니다. 노드와 입력 형식은 서로 달라도 실행 메서드는 공유합니다.">CompiledStateGraph</button><button type="button" aria-pressed="false" data-v7item="invoke() · stream()" data-v7origin="CompiledStateGraph의 실행 메서드" data-v7desc="invoke()는 실행 결과를 한 번에 반환하고, stream()은 실행 중 변경 사항 등을 차례로 전달합니다. 비동기 버전은 ainvoke()와 astream()입니다.">invoke() · stream()</button></div></div><div class="v7-group v7-graph"><div class="v7-head"><b>LangGraph</b><span>그래프 직접 설계</span></div><div class="v7-items"><button type="button" aria-pressed="false" data-v7item="StateGraph" data-v7origin="langgraph.graph" data-v7desc="공유할 상태의 형식을 받아 그래프 설계를 시작합니다. 12월 31일 실습의 State에는 task, status, attempts, trace 등이 있습니다.">StateGraph</button><button type="button" aria-pressed="false" data-v7item="add_node()" data-v7origin="StateGraph.add_node" data-v7desc="입력 검사 함수 prepare와 전력 예측 함수 power처럼, 실행할 작업을 이름과 함께 등록합니다.">add_node()</button><button type="button" aria-pressed="false" data-v7item="add_conditional_edges()" data-v7origin="StateGraph.add_conditional_edges" data-v7desc="조건 함수의 반환값으로 다음 노드를 고릅니다. 실습에서는 after_verify가 retry를 반환하면 power로, finish를 반환하면 finalize로 이동합니다.">add_conditional_edges()</button><button type="button" aria-pressed="false" data-v7item="add_edge()" data-v7origin="StateGraph.add_edge" data-v7desc="다음 작업을 고정합니다. 예를 들어 START에서 prepare로 가거나, finalize에서 END로 가는 연결을 만듭니다.">add_edge()</button><button type="button" aria-pressed="false" data-v7item="compile()" data-v7origin="StateGraph.compile" data-v7desc="설계한 노드와 간선을 검사해 실행 가능한 CompiledStateGraph 객체를 만듭니다. 이 객체에 invoke()나 stream()을 호출합니다.">compile()</button></div></div></div>
+ <div class="v7-fact" aria-live="polite"><b>두 방식의 공통 실행 메서드</b><span>두 방식 모두 <code>CompiledStateGraph</code>를 반환합니다. 두 객체에서 <code>invoke()</code>, <code>stream()</code>, <code>ainvoke()</code>, <code>astream()</code>을 같은 방식으로 호출할 수 있습니다.</span></div>
+ <div class="v7-foot">가운데는 두 방식에서 재사용하는 대표 API입니다. 겹친 면적은 전체 API의 중복 비율을 뜻하지 않습니다.</div></div><div class="v7-panel" id="v7-pkg-panel" data-v7view="pkg" aria-label="설치 패키지" hidden><div class="v7-venn v7-pkg" role="group" aria-label="설치 메타데이터에 직접 명시한 의존 패키지의 교집합"><svg viewBox="0 0 1180 326" xmlns="http://www.w3.org/2000/svg" class="v7-art" aria-hidden="true">
+ <defs><clipPath id="overlappkg"><ellipse cx="397" cy="163" rx="390" ry="158"/></clipPath></defs>
+ <ellipse cx="397" cy="163" rx="390" ry="158" fill="#eaf2ff"/>
+ <ellipse cx="783" cy="163" rx="390" ry="158" fill="#e6f7f1"/>
+ <ellipse cx="783" cy="163" rx="390" ry="158" fill="#e9e6fc" clip-path="url(#overlappkg)"/>
+ <ellipse cx="397" cy="163" rx="390" ry="158" fill="none" stroke="#497db5" stroke-width="2"/>
+ <ellipse cx="783" cy="163" rx="390" ry="158" fill="none" stroke="#268174" stroke-width="2"/>
+ </svg><div class="v7-group v7-chain"><div class="v7-head"><b>LangChain</b><span>직접 의존 3개 중 단독 1개</span></div><div class="v7-items"><button type="button" aria-pressed="false" data-v7item="langgraph" data-v7origin="LangChain의 직접 의존성" data-v7desc="LangChain 자체가 langgraph를 설치 대상으로 선언합니다. LangGraph는 자기 자신을 의존 목록에 넣지 않으므로 이 항목은 왼쪽에 표시됩니다.">langgraph</button></div></div><div class="v7-group v7-shared"><div class="v7-head"><b>공통 2개</b><span>양쪽에 명시된 패키지</span></div><div class="v7-items"><button type="button" aria-pressed="false" data-v7item="langchain-core" data-v7origin="두 패키지의 공통 기반" data-v7desc="메시지, 도구, Runnable 등 공통 인터페이스를 제공합니다. langchain-core는 설치할 때 쓰는 이름이고 Python 코드에서는 langchain_core로 가져옵니다.">langchain-core</button><button type="button" aria-pressed="false" data-v7item="pydantic" data-v7origin="두 패키지의 공통 의존성" data-v7desc="데이터 형식을 선언하고 검증하는 데 쓰입니다. 예를 들어 도구 인자의 형식과 필수 항목을 검사할 수 있습니다.">pydantic</button></div></div><div class="v7-group v7-graph"><div class="v7-head"><b>LangGraph</b><span>직접 의존 6개 중 단독 4개</span></div><div class="v7-items"><button type="button" aria-pressed="false" data-v7item="langgraph-checkpoint" data-v7origin="LangGraph의 직접 의존성" data-v7desc="그래프 상태를 저장하거나 다시 읽는 기능의 기반입니다. 실행 기록을 보존하려면 저장 방식을 설정해야 합니다.">langgraph-checkpoint</button><button type="button" aria-pressed="false" data-v7item="langgraph-prebuilt" data-v7origin="LangGraph의 직접 의존성" data-v7desc="도구를 실행하는 ToolNode와 도구 실행 여부를 판단하는 tools_condition 같은 구성 요소를 제공합니다.">langgraph-prebuilt</button><button type="button" aria-pressed="false" data-v7item="langgraph-sdk" data-v7origin="LangGraph의 직접 의존성" data-v7desc="원격 LangGraph 서버와 통신하기 위한 클라이언트를 제공합니다. 로컬 그래프를 실행할 때 서버에 자동 연결되지는 않습니다.">langgraph-sdk</button><button type="button" aria-pressed="false" data-v7item="xxhash" data-v7origin="LangGraph의 직접 의존성" data-v7desc="내부 데이터의 해시값을 빠르게 계산하는 데 쓰이는 패키지입니다. 이번 실습 코드에서는 직접 호출하지 않습니다.">xxhash</button></div></div></div>
+ <div class="v7-fact" aria-live="polite"><b>직접 의존 패키지 7개 중 2개 공통</b><span>LangChain의 3개와 LangGraph의 6개를 합치고 중복 2개를 빼면 7개입니다. LangChain도 LangGraph를 통해 오른쪽 패키지를 간접 설치합니다.</span></div>
+ <div class="v7-foot">LangChain 1.7.1 · LangGraph 1.3.6 · Python 3.12 기준입니다. 선택 설치 항목과 간접 의존성은 집계에서 제외했습니다.</div></div><div class="v7-panel" id="v7-run-panel" data-v7view="run" aria-label="보고서 조회 실행" hidden><div class="v7-flow">
+ <div class="v7-query"><b>같은 질문</b> “63번 보고서 상태는?” <small>양쪽에 같은 모의 모델과 조회 도구 사용</small></div>
+ <div class="v7-routes">
+ <section><b>LangChain</b><code>create_agent(model, tools=[lookup_status])</code><span>기본 Agent가 모델과 도구를 연결합니다.</span></section>
+ <section><b>LangGraph</b><code>StateGraph(MessagesState) → compile()</code><span>개발자가 모델, ToolNode와 조건부 간선을 연결합니다.</span></section>
+ </div>
+ <svg class="v7-merge" aria-hidden="true" viewBox="0 0 1000 29" preserveAspectRatio="none"><path d="M250 0V8Q250 14 256 14H500V23M750 0V8Q750 14 744 14H500" fill="none" stroke="#6d73a2" stroke-width="2"/><path fill="#6d73a2" d="M493 20L500 29L507 20Z"/></svg>
+ <div class="v7-runtime"><b>같은 실행 클래스</b> <code>CompiledStateGraph</code><span>두 객체의 노드 구성은 서로 다를 수 있습니다.</span></div>
+ <div class="v7-methods" role="group" aria-label="공통 실행 메서드 선택"><b>실행 방법</b><button type="button" data-v7method="0" aria-pressed="true">invoke()</button><button type="button" data-v7method="1" aria-pressed="false">stream()</button><button type="button" data-v7method="2" aria-pressed="false">ainvoke()</button><button type="button" data-v7method="3" aria-pressed="false">astream()</button></div>
+ <div class="v7-sequence" aria-live="polite"></div>
+ <div class="v7-foot">이 예시는 메시지 기반 그래프 두 개를 비교합니다. 5교시 전력 예측은 요청별 State와 일반 함수를 사용합니다.</div></div></div></div></section><section class="card "><h2>한 함수로 시작하기</h2><div class="code-block"><div class="code-toolbar"><b>시연 · scripts/hello_graph.py</b><div><button data-copy>코드 복사</button><button data-enlarge>확대·전체 보기</button></div></div><pre tabindex="0"><code><span class="code-line" data-line="1"><span class="ln">01</span><span class="src">from typing import TypedDict</span></span><span class="code-line" data-line="2"><span class="ln">02</span><span class="src">from langgraph.graph import StateGraph, START, END</span></span><span class="code-line" data-line="3"><span class="ln">03</span><span class="src"></span></span><span class="code-line" data-line="4"><span class="ln">04</span><span class="src">class State(TypedDict):</span></span><span class="code-line" data-line="5"><span class="ln">05</span><span class="src">    query: str</span></span><span class="code-line" data-line="6"><span class="ln">06</span><span class="src">    answer: str</span></span><span class="code-line" data-line="7"><span class="ln">07</span><span class="src"></span></span><span class="code-line" data-line="8"><span class="ln">08</span><span class="src">def echo(state: State) -&gt; dict:</span></span><span class="code-line" data-line="9"><span class="ln">09</span><span class="src">    return {&quot;answer&quot;: state[&quot;query&quot;]}</span></span><span class="code-line" data-line="10"><span class="ln">10</span><span class="src"></span></span><span class="code-line" data-line="11"><span class="ln">11</span><span class="src">builder = StateGraph(State)</span></span><span class="code-line" data-line="12"><span class="ln">12</span><span class="src">builder.add_node(&quot;echo&quot;, echo)</span></span><span class="code-line" data-line="13"><span class="ln">13</span><span class="src">builder.add_edge(START, &quot;echo&quot;)</span></span><span class="code-line" data-line="14"><span class="ln">14</span><span class="src">builder.add_edge(&quot;echo&quot;, END)</span></span><span class="code-line" data-line="15"><span class="ln">15</span><span class="src">graph = builder.compile()</span></span><span class="code-line" data-line="16"><span class="ln">16</span><span class="src"></span></span><span class="code-line" data-line="17"><span class="ln">17</span><span class="src">print(graph.invoke({&quot;query&quot;: &quot;안녕하세요&quot;, &quot;answer&quot;: &quot;&quot;}))</span></span></code></pre></div><p>echo는 answer만 반환합니다. 입력한 query가 최종 결과에 남는지 확인합니다.</p></section><p class="lead">노드는 State에서 필요한 값을 읽고 바뀐 키만 반환합니다.</p><div class="cols"><section class="card "><h2>State Schema</h2><div class="code-block"><div class="code-toolbar"><b>Python</b><div><button data-copy>코드 복사</button><button data-enlarge>확대·전체 보기</button></div></div><pre tabindex="0"><code><span class="code-line" data-line="1"><span class="ln">01</span><span class="src">from typing import TypedDict</span></span><span class="code-line" data-line="2"><span class="ln">02</span><span class="src">class State(TypedDict):</span></span><span class="code-line" data-line="3"><span class="ln">03</span><span class="src">    query: str</span></span><span class="code-line" data-line="4"><span class="ln">04</span><span class="src">    clean: str</span></span><span class="code-line" data-line="5"><span class="ln">05</span><span class="src">    answer: str</span></span></code></pre></div><p>TypedDict로 키와 자료형을 선언합니다. 실행 중 잘못된 값을 걸러 내는 일은 입력 검사 함수가 맡습니다.</p></section><section class="card "><h2>Node 함수</h2><div class="code-block"><div class="code-toolbar"><b>Python</b><div><button data-copy>코드 복사</button><button data-enlarge>확대·전체 보기</button></div></div><pre tabindex="0"><code><span class="code-line" data-line="1"><span class="ln">01</span><span class="src">def normalize(state: State) -&gt; dict:</span></span><span class="code-line" data-line="2"><span class="ln">02</span><span class="src">    return {&quot;clean&quot;: state[&quot;query&quot;].strip()}</span></span><span class="code-line" data-line="3"><span class="ln">03</span><span class="src"></span></span><span class="code-line" data-line="4"><span class="ln">04</span><span class="src">def answer(state: State) -&gt; dict:</span></span><span class="code-line" data-line="5"><span class="ln">05</span><span class="src">    return {&quot;answer&quot;: &quot;접수: &quot; + state[&quot;clean&quot;]}</span></span></code></pre></div></section></div><div class="table-wrap"><table><thead><tr><th scope="col">단계</th><th scope="col">query</th><th scope="col">clean</th><th scope="col">answer</th></tr></thead><tbody><tr><td>초기</td><td>"  보고서 조회  "</td><td>""</td><td>""</td></tr><tr><td>normalize</td><td>원문 유지</td><td>"보고서 조회"</td><td>""</td></tr><tr><td>answer 함수</td><td>원문 유지</td><td>그대로</td><td>"접수: 보고서 조회"</td></tr></tbody></table></div><div class="callout ">노드에서 계산한 값을 다음 단계에 넘기려면 변경된 키를 반환합니다. 나머지 키는 이전 값을 유지합니다.</div><div class="callout ">공백 정리와 접수 문구 작성은 2교시 순차 Graph에도 쓰입니다. Basic 1교시는 입력을 공백까지 보존합니다.</div><p class="smalltext"><a href="#top" onclick="window.scrollTo(0,0);return false">목차로 ↑</a></p></section><section class="summary-section" id="s2"><h2>2교시 · 간선과 실행 기록</h2><p class="lead">노드와 간선을 등록한 뒤 compile()로 그래프를 준비하고 invoke()로 요청을 처리합니다.</p><section class="card "><h2>실행 순서</h2><div class="flow"><div class="node"><strong>StateGraph</strong><small>State Schema</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><strong>add_node</strong><small>Node 등록</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><strong>add_edge</strong><small>연결 등록</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><strong>compile</strong><small>실행 Graph</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><strong>invoke</strong><small>최종 State</small></div></div></section><div class="code-block"><div class="code-toolbar"><b>순차 실행 예제 · scripts/sequence_graph.py</b><div><button data-copy>코드 복사</button><button data-enlarge>확대·전체 보기</button></div></div><pre tabindex="0"><code><span class="code-line" data-line="1"><span class="ln">01</span><span class="src">from typing import TypedDict</span></span><span class="code-line" data-line="2"><span class="ln">02</span><span class="src">from langgraph.graph import StateGraph, START, END</span></span><span class="code-line" data-line="3"><span class="ln">03</span><span class="src"></span></span><span class="code-line" data-line="4"><span class="ln">04</span><span class="src">class State(TypedDict):</span></span><span class="code-line" data-line="5"><span class="ln">05</span><span class="src">    query: str</span></span><span class="code-line" data-line="6"><span class="ln">06</span><span class="src">    clean: str</span></span><span class="code-line" data-line="7"><span class="ln">07</span><span class="src">    answer: str</span></span><span class="code-line" data-line="8"><span class="ln">08</span><span class="src"></span></span><span class="code-line" data-line="9"><span class="ln">09</span><span class="src">def normalize(state: State) -&gt; dict:</span></span><span class="code-line" data-line="10"><span class="ln">10</span><span class="src">    return {&quot;clean&quot;: state[&quot;query&quot;].strip()}</span></span><span class="code-line" data-line="11"><span class="ln">11</span><span class="src"></span></span><span class="code-line" data-line="12"><span class="ln">12</span><span class="src">def answer(state: State) -&gt; dict:</span></span><span class="code-line" data-line="13"><span class="ln">13</span><span class="src">    return {&quot;answer&quot;: &quot;접수: &quot; + state[&quot;clean&quot;]}</span></span><span class="code-line" data-line="14"><span class="ln">14</span><span class="src"></span></span><span class="code-line" data-line="15"><span class="ln">15</span><span class="src">builder = StateGraph(State)</span></span><span class="code-line" data-line="16"><span class="ln">16</span><span class="src">builder.add_node(&quot;normalize&quot;, normalize)</span></span><span class="code-line" data-line="17"><span class="ln">17</span><span class="src">builder.add_node(&quot;respond&quot;, answer)</span></span><span class="code-line" data-line="18"><span class="ln">18</span><span class="src">builder.add_edge(START, &quot;normalize&quot;)</span></span><span class="code-line" data-line="19"><span class="ln">19</span><span class="src">builder.add_edge(&quot;normalize&quot;, &quot;respond&quot;)</span></span><span class="code-line" data-line="20"><span class="ln">20</span><span class="src">builder.add_edge(&quot;respond&quot;, END)</span></span><span class="code-line" data-line="21"><span class="ln">21</span><span class="src">graph = builder.compile()</span></span><span class="code-line" data-line="22"><span class="ln">22</span><span class="src"></span></span><span class="code-line" data-line="23"><span class="ln">23</span><span class="src">initial = {&quot;query&quot;: &quot;  보고서 조회  &quot;, &quot;clean&quot;: &quot;&quot;, &quot;answer&quot;: &quot;&quot;}</span></span><span class="code-line" data-line="24"><span class="ln">24</span><span class="src">if __name__ == &quot;__main__&quot;:</span></span><span class="code-line" data-line="25"><span class="ln">25</span><span class="src">    print(graph.invoke(initial))</span></span></code></pre></div><div class="table-wrap"><table><thead><tr><th scope="col">함수·상수</th><th scope="col">역할</th></tr></thead><tbody><tr><td>StateGraph(State)</td><td>빌더 생성</td></tr><tr><td>add_node(name, fn)</td><td>등록 이름과 함수 객체 연결</td></tr><tr><td>add_edge(START, name)</td><td>처음 실행할 Node</td></tr><tr><td>add_edge(a,b)</td><td>항상 다음 Node 실행</td></tr><tr><td>add_edge(name, END)</td><td>종료 경로</td></tr><tr><td>compile()</td><td>실행 Graph 생성</td></tr><tr><td>invoke(initial)</td><td>요청의 최종 State 반환</td></tr><tr><td>graph.get_graph().draw_mermaid()</td><td>구조를 Mermaid 텍스트로 확인</td></tr></tbody></table></div><div class="callout ">한 번 컴파일한 그래프에 요청마다 새 State를 넣습니다. compile()은 노드와 간선을 실행할 수 있게 준비합니다.</div><section class="card "><h2>trace를 남기는 규칙</h2><div class="code-block"><div class="code-toolbar"><b>교체할 값과 누적할 값</b><div><button data-copy>코드 복사</button><button data-enlarge>확대·전체 보기</button></div></div><pre tabindex="0"><code><span class="code-line" data-line="1"><span class="ln">01</span><span class="src">from typing import Annotated, TypedDict</span></span><span class="code-line" data-line="2"><span class="ln">02</span><span class="src">from operator import add</span></span><span class="code-line" data-line="3"><span class="ln">03</span><span class="src"></span></span><span class="code-line" data-line="4"><span class="ln">04</span><span class="src">class State(TypedDict):</span></span><span class="code-line" data-line="5"><span class="ln">05</span><span class="src">    count: int</span></span><span class="code-line" data-line="6"><span class="ln">06</span><span class="src">    trace: Annotated[list[str], add]</span></span></code></pre></div><p>count에는 새 값이 들어갑니다. trace에는 기존 기록 뒤에 이번 변경분이 붙습니다. A 다음에 B가 실행되면 B는 ["B"]만 반환합니다. ["A", "B"]를 보내면 A가 중복됩니다.</p></section><p class="smalltext"><a href="#top" onclick="window.scrollTo(0,0);return false">목차로 ↑</a></p></section><section class="summary-section" id="s3"><h2>3교시 · 조건별 경로 선택</h2><p class="lead">classify는 task를 기록합니다. choose는 그 값을 읽고 경로를 선택합니다.</p><section class="card "><h2>분기 경로</h2><div class="flow"><div class="node"><strong>classify</strong><small>task 저장</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><strong>choose</strong><small>task 읽기</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><strong>매핑</strong><small>허용된 경로 실행</small></div></div><div class="table-wrap"><table><thead><tr><th scope="col">입력</th><th scope="col">분류</th><th scope="col">실행 경로</th></tr></thead><tbody><tr><td>보고서 조회</td><td>report</td><td>report Node</td></tr><tr><td>전력 예측</td><td>power</td><td>power Node</td></tr><tr><td>기능 안내</td><td>help</td><td>help Node</td></tr><tr><td>보고서와 전력을 함께 요청하거나 그 밖의 요청</td><td>unsupported</td><td>한 업무만 요청하도록 안내</td></tr></tbody></table></div></section><div class="code-block"><div class="code-toolbar"><b>Graph 발췌</b><div><button data-copy>코드 복사</button><button data-enlarge>확대·전체 보기</button></div></div><pre tabindex="0"><code><span class="code-line" data-line="1"><span class="ln">01</span><span class="src">def choose(state):</span></span><span class="code-line" data-line="2"><span class="ln">02</span><span class="src">    return state[&quot;task&quot;]</span></span><span class="code-line" data-line="3"><span class="ln">03</span><span class="src"></span></span><span class="code-line" data-line="4"><span class="ln">04</span><span class="src">builder.add_conditional_edges(&quot;classify&quot;, choose, {</span></span><span class="code-line" data-line="5"><span class="ln">05</span><span class="src">    &quot;report&quot;: &quot;report&quot;,</span></span><span class="code-line" data-line="6"><span class="ln">06</span><span class="src">    &quot;power&quot;: &quot;power&quot;,</span></span><span class="code-line" data-line="7"><span class="ln">07</span><span class="src">    &quot;help&quot;: &quot;help&quot;,</span></span><span class="code-line" data-line="8"><span class="ln">08</span><span class="src">    &quot;unsupported&quot;: &quot;unsupported&quot;,</span></span><span class="code-line" data-line="9"><span class="ln">09</span><span class="src">})</span></span></code></pre></div><div class="callout ">이 예제에서 같은 출발점에 고정 간선을 추가하면 의도하지 않은 업무도 실행될 수 있습니다. 조건 함수가 반환한 이름은 허용된 경로에만 연결합니다. 5교시 API에서는 요청에 포함된 task를 검사합니다.</div><div class="callout ">네 경로 예제와 달리 Basic에서는 help와 unsupported가 classify 직후 END로 갑니다. 이 두 경우의 trace는 ["classify"]입니다. Advanced는 모의 제안의 추가 필드와 질문 불일치를 거부합니다.</div><p class="smalltext"><a href="#top" onclick="window.scrollTo(0,0);return false">목차로 ↑</a></p></section><section class="summary-section" id="s4"><h2>4교시 · 재시도와 종료</h2><p class="lead">같은 오류가 발생해도 전력 예측과 보고서 조회의 재시도 규칙은 다릅니다.</p><section class="card "><h2>최대 시도 횟수의 뜻</h2><div class="flow"><div class="node"><strong>attempts=0</strong><small>첫 호출 전</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><strong>attempts=1</strong><small>전력의 temporary만 재실행 가능</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><strong>attempts=2</strong><small>상한 → 무조건 종료</small></div></div><div class="table-wrap"><table><thead><tr><th scope="col">상태</th><th scope="col">예상 동작</th></tr></thead><tbody><tr><td>ok</td><td>정상 종료</td></tr><tr><td>temporary &amp; attempts &lt; 2</td><td>power만 재시도</td></tr><tr><td>temporary &amp; attempts ≥ 2</td><td>실패 종료</td></tr><tr><td>failed/permanent</td><td>실패 종료</td></tr><tr><td>report 실패</td><td>첫 호출 후 종료</td></tr></tbody></table></div></section><div class="code-block"><div class="code-toolbar"><b>Graph 발췌</b><div><button data-copy>코드 복사</button><button data-enlarge>확대·전체 보기</button></div></div><pre tabindex="0"><code><span class="code-line" data-line="1"><span class="ln">01</span><span class="src">MAX_ATTEMPTS = 2</span></span><span class="code-line" data-line="2"><span class="ln">02</span><span class="src">def after_verify(state):</span></span><span class="code-line" data-line="3"><span class="ln">03</span><span class="src">    if (state[&quot;task&quot;] == &quot;power&quot; and state[&quot;status&quot;] == &quot;temporary&quot;</span></span><span class="code-line" data-line="4"><span class="ln">04</span><span class="src">            and state[&quot;attempts&quot;] &lt; MAX_ATTEMPTS):</span></span><span class="code-line" data-line="5"><span class="ln">05</span><span class="src">        return &quot;retry&quot;</span></span><span class="code-line" data-line="6"><span class="ln">06</span><span class="src">    return &quot;finish&quot;</span></span></code></pre></div><div class="callout "><code>config={"recursion_limit": 20}</code>은 그래프의 실행 단계 수를 제한합니다. 한도를 넘으면 GraphRecursionError가 발생합니다. 도구를 몇 번 호출했는지는 attempts에 따로 기록합니다.</div><div class="callout ">초기 상태는 pending입니다. 보고서는 첫 시도 뒤 종료합니다. 4교시는 마지막 상태와 answer를 따로 읽고 5교시는 finalize가 failed를 확정합니다.</div><p class="smalltext"><a href="#top" onclick="window.scrollTo(0,0);return false">목차로 ↑</a></p></section><section class="summary-section" id="s5"><h2>5교시 · Tool 연결과 검증</h2><div class="cols"><section class="card "><h2>전력 Tool</h2><div class="code-block"><div class="code-toolbar"><b>Basic · 함수 발췌</b><div><button data-copy>코드 복사</button><button data-enlarge>확대·전체 보기</button></div></div><pre tabindex="0"><code><span class="code-line" data-line="1"><span class="ln">01</span><span class="src">def power(state: State) -&gt; dict:</span></span><span class="code-line" data-line="2"><span class="ln">02</span><span class="src">    prediction = power_tool.invoke({&quot;days&quot;: state[&quot;days&quot;]})</span></span><span class="code-line" data-line="3"><span class="ln">03</span><span class="src">    return {&quot;result&quot;: prediction, &quot;trace&quot;: [&quot;power&quot;]}</span></span></code></pre></div></section><section class="card "><h2>보고서 Agent</h2><div class="code-block"><div class="code-toolbar"><b>Intermediate · 함수 발췌</b><div><button data-copy>코드 복사</button><button data-enlarge>확대·전체 보기</button></div></div><pre tabindex="0"><code><span class="code-line" data-line="1"><span class="ln">01</span><span class="src">def report(state: State) -&gt; dict:</span></span><span class="code-line" data-line="2"><span class="ln">02</span><span class="src">    result = report_call(state[&quot;query&quot;].strip())</span></span><span class="code-line" data-line="3"><span class="ln">03</span><span class="src">    return {&quot;result&quot;: result, &quot;trace&quot;: [&quot;report&quot;]}</span></span></code></pre></div></section></div><div class="callout ">통합 Graph는 prepare에서 task와 입력을 확인합니다. route가 업무 하나를 선택한 뒤 verify에서 방문을 기록합니다. after_verify가 power로 되돌릴지 finalize로 마칠지 정합니다.</div><div class="table-wrap"><table><thead><tr><th scope="col">모의 사례</th><th scope="col">입력 또는 응답</th><th scope="col">시도</th><th scope="col">최종 상태</th><th scope="col">이유</th></tr></thead><tbody><tr><td>power</td><td>정상 28일</td><td>1회</td><td>ok</td><td>다음 날 예측값과 단위 확인</td></tr><tr><td>invalid</td><td>27일 입력</td><td>0회</td><td>failed</td><td>prepare에서 차단 후 unsupported로 이동</td></tr><tr><td>retry</td><td>일시 오류 → 성공</td><td>2회</td><td>ok</td><td>검증 후 한 번 더 호출</td></tr><tr><td>limit</td><td>일시 오류 → 일시 오류</td><td>2회</td><td>failed</td><td>시도 한도에 도달해 종료</td></tr></tbody></table></div><div class="callout ">선택한 난이도 폴더에서 <code>python check.py --lesson 5</code>를 실행하면 5교시 실습과 통합 검사 37건을 확인할 수 있습니다. 전체 검사는 <code>python check.py --all</code>입니다. 모델 서버를 사용할 때는 <a href="실제연동.md">실제연동.md</a>를 참고하세요.</div><p class="smalltext"><a href="#top" onclick="window.scrollTo(0,0);return false">목차로 ↑</a></p></section><section class="summary-section" id="s6"><h2>다음 수업 준비</h2><p class="lead">입력과 실행 결과를 비교할 때 자주 혼동하는 개념입니다.</p><div class="table-wrap"><table><thead><tr><th scope="col">잘못 이해하기 쉬운 내용</th><th scope="col">정확한 설명</th></tr></thead><tbody><tr><td>LangGraph는 AI 모델이다</td><td>업무 흐름과 State를 정의·실행하는 프레임워크</td></tr><tr><td>모든 Graph는 Agent다</td><td>정해진 Workflow도 Graph로 실행 가능</td></tr><tr><td>Node 반환값은 State 전체다</td><td>부분 갱신을 반환하고 런타임이 반영</td></tr><tr><td>Reducer는 언제나 누적한다</td><td>키마다 규칙, 순차 실행에서 기본은 교체</td></tr><tr><td>조건 Edge는 모든 경로를 실행</td><td>이 예제는 매핑으로 선택한 단일 경로만</td></tr><tr><td>recursion_limit이 곧 Tool 시도 횟수</td><td>Graph super-step 제한, 업무 횟수는 별도</td></tr><tr><td>stream은 저장된 Memory를 보여준다</td><td>실행 중 관찰 방식이며 영속 상태 저장은 별개</td></tr><tr><td>모의 응답이 곧 실제 API 성공</td><td>모의로 경로를 확인하고 실제 호출은 별도로 검증</td></tr></tbody></table></div><section class="card "><h2>공식 문서와 수업 원본</h2><ul><li><a href="https://docs.langchain.com/oss/python/langgraph/graph-api">LangGraph Graph API</a></li><li><a href="https://docs.langchain.com/oss/python/langgraph/streaming">LangGraph Streaming</a></li><li><a href="https://docs.langchain.com/oss/python/langchain/agents">LangChain Agents</a></li><li><a href="https://docs.langchain.com/oss/python/langchain/tools">LangChain Tools</a></li><li>12월 30일 Day08 v4와 12월 24일 오전 Day05 mentor/project의 Agent API</li></ul></section><div class="callout ">1월 5일에는 사용자 로그인과 대화 소유권을 확인한 뒤, thread_id별 실행 상태와 메시지 이력을 저장하고 복원합니다.</div><p class="smalltext"><a href="#top" onclick="window.scrollTo(0,0);return false">목차로 ↑</a></p></section><footer class="summary-footer">한로 강민준 · AI Agent 엔지니어링 및 서비스 개발 · 실습 v8</footer></main><script>document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{let text=[...b.closest('.code-block').querySelectorAll('.src')].map(x=>x.textContent).join('\n');try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(text);else{let t=document.createElement('textarea');t.value=text;document.body.append(t);t.select();let ok=document.execCommand('copy');t.remove();if(!ok)throw Error()}b.textContent='복사됨';setTimeout(()=>b.textContent='코드 복사',1200)}catch(e){b.textContent='선택 복사 필요'}});</script><dialog id="sumCode" class="dialog"><header><b>코드 전체 보기</b><button onclick="this.closest('dialog').close()">닫기</button></header><div class="dialog-body"><pre style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:70vh;overflow:auto;font-size:16px;line-height:1.6;padding:16px;background:#15263b;color:#f3f7ff"></pre></div></dialog><script>document.querySelectorAll('[data-enlarge]').forEach(b=>b.onclick=()=>{const d=document.getElementById('sumCode');d.querySelector('pre').textContent=[...b.closest('.code-block').querySelectorAll('.src')].map(e=>e.textContent).join('\n');d.showModal()});</script><script>const AgentAtlas=(()=>{
+// 지도는 실행 코드를 바꾸지 않습니다. block은 화면상의 위치, edge는 흐름, cases는 검증한 요청입니다.
+const block={
+ browser:[6,137,128,101,'사용자','Browser','UI · API Client','outside',5,'브라우저의 /docs 또는 API 클라이언트에서 요청을 보내고, 마지막에 answer와 trace를 읽습니다.'],
+ api:[178,136,174,103,'Router · Schema','FastAPI','POST /graph/ask','system',5,'app/api/agent.py에서 AskRequest의 형식을 확인합니다. 허용되지 않은 task는 이 단계에서 HTTP 422로 거절합니다.'],
+ service:[395,49,505,43,'','AgentService.ask()   →   graph.invoke()','','service',5,'app/agent.py의 AgentService가 새 trace와 함께 그래프를 호출합니다. 실행이 끝나면 네 필드를 AskResponse로 돌려줍니다.'],
+ runtime:[178,48,174,65,'','Runtime','호출 함수 연결','config',5,'서버가 그래프를 만들 때 mock은 모의 함수, live는 HTTP 함수를 연결합니다. Runtime은 trace에 기록되는 노드가 아닙니다.'],
+ fields:[178,306,174,92,'반환 데이터','status · answer','attempts · trace','output',5,'status는 업무 성공 여부이고, answer는 사용자에게 보여 줄 답변입니다. attempts는 도구 호출 횟수, trace는 방문한 노드 순서입니다.'],
+ response:[178,448,174,94,'응답 스키마','AskResponse','반환할 필드 선택','system',5,'AgentService가 status, answer, attempts, trace를 골라 반환합니다. HTTP 200이어도 업무 status는 failed일 수 있습니다.'],
+ prepare:[413,148,156,77,'','prepare','입력 검사 · 초기화','graph',1,'질문과 28일 입력을 검사합니다. 잘못된 업무 입력은 task를 unsupported로 바꾸고 attempts를 0으로 시작합니다.'],
+ route:[411,253,160,60,'','route','task로 경로 선택','condition',3,'prepare가 남긴 task로 네 경로 중 하나를 고릅니다. route는 조건부 간선의 함수라서 별도의 trace가 없습니다.'],
+ state:[402,343,180,88,'요청별 공유 값','State','task · status · result','state',1,'각 노드는 변경할 키만 반환합니다. task, query, days, attempts, status, result, error, answer와 trace가 요청별로 공유됩니다.'],
+ reducer:[402,431,180,33,'','trace 누적 · add','','statefoot',2,'trace에는 Annotated[list[str], add]를 사용합니다. 예를 들어 power가 두 번 실행되면 두 기록이 모두 남습니다.'],
+ report:[647,126,181,68,'','report','보고서 조회','graph',5,'report_call(query) 결과를 valid_report로 검사합니다. 기존 Agent 내부에서 도구를 여러 번 쓰더라도 바깥 그래프의 호출은 한 번입니다.'],
+ help:[647,210,181,62,'','help','지원 기능 안내','graph',3,'도구를 부르지 않고 status를 ok로 둡니다. finalize가 안내 문장을 만듭니다.'],
+ invalid:[647,288,181,62,'','unsupported','입력 오류 처리','graph',3,'27일 입력은 FastAPI를 통과하지만 prepare에서 걸러집니다. 도구를 호출하지 않아 attempts는 0입니다.'],
+ power:[647,366,181,68,'','power','전력 예측','graph',5,'power_call(days)로 예측을 받고 날짜·값·단위를 valid_power로 검사합니다. 호출할 때마다 attempts가 1씩 증가합니다.'],
+ verify:[699,482,166,64,'','verify','네 경로 합류','graph',4,'네 경로가 이 지점에 모입니다. verify는 방문만 기록합니다. 도구 응답의 형식은 report와 power에서 이미 검사했습니다.'],
+ after:[544,485,137,58,'','after_verify','재시도 또는 종료','condition',4,'전력 예측의 status가 temporary이고 attempts가 2 미만일 때만 power로 돌아갑니다. 나머지는 모두 finalize로 갑니다.'],
+ final:[401,484,125,61,'','finalize','답변 구성','graph',4,'성공한 결과를 답변으로 만들거나 실패 사유를 담습니다. END로 가면 graph.invoke()가 마지막 State를 반환합니다.'],
+ rtool:[939,115,199,91,'app/tools','report_tool.py','query → answer','tool',5,'mock은 fake_report를 사용합니다. live에서 허용 설정과 주소를 확인한 뒤 report_http가 기존 Agent로 질문을 보냅니다.'],
+ ptool:[939,356,199,91,'app/tools','power_tool.py','days → 예측값','tool',5,'mock은 fake_power를 사용합니다. live의 power_http는 28일치를 전송합니다. 503·연결 오류·시간 초과는 일시 실패로 전달합니다.'],
+ mode:[939,237,199,87,'Runtime 설정','mock / live','기본값은 mock','config',5,'기본 mock에서는 외부 서비스 호출이 없습니다. live는 설정한 서버를 사용하고 보고서 호출은 별도의 허용 설정이 필요합니다.'],
+ rule:[939,478,199,71,'after_verify · 전력','temporary','시도 횟수 < 2','rule',4,'전력 예측을 처음 호출한 뒤 일시 오류가 발생했을 때만 한 번 더 호출합니다. 두 번째 실패, 형식 오류, 보고서 실패는 종료합니다.'],
+ agent:[1203,112,145,88,'LangChain','Agent Loop','create_agent','outside',5,'기존 보고서 Agent는 질문을 받아 모델과 도구를 이용해 답을 만듭니다. 이 내부 반복과 바깥 LangGraph의 재시도는 구분합니다.'],
+ llm:[1376,112,108,88,'LLM','Model','도구 선택','outside',5,'보고서 Agent 내부에서 모델이 필요한 도구를 고르고 결과로 답변을 만듭니다. 전체 업무를 고르는 route와 역할이 다릅니다.'],
+ tools:[1203,232,145,71,'','Tool Layer','조회 · 검색','outside',5,'보고서 Agent의 내부 도구입니다. 질문에 따라 제목·상세 조회나 rag_search 등 필요한 도구를 선택합니다.'],
+ rag:[1376,232,108,71,'','DB · RAG','근거 조회','outside',5,'필요한 경우에만 데이터베이스나 검색 계층에서 근거를 얻습니다. Day 09의 Graph가 직접 접근하지 않습니다.'],
+ predict:[1203,375,281,64,'','전력 예측 API','POST /ai-core/predict','outside',5,'12월 30일에 만든 서버가 연속 28일 입력을 받습니다. 응답은 다음 날의 날짜와 모델명, 값, 단위를 포함합니다.'],
+ lstm:[1203,471,281,64,'','LSTM','28일 입력 → 다음 날 GWh','outside',5,'전력 서버에서 시계열 모델이 값을 예측합니다. 기본 mock은 이 모델을 실행하지 않고 고정 결과를 반환합니다.']
+};
+const chInfo=['전체 구조','입력과 State','실행 기록 누적','업무 선택','재시도와 종료','도구 연결'];
+const chMarks=[[],['prepare','state'],['reducer'],['route','report','help','invalid','power'],['verify','after','rule','final'],['rtool','ptool','agent','predict']];
+const edge=[
+ ['request','M134 171H178','io'],['reply','M178 210H134','io'],
+ ['ask','M352 187H413','io'],['back','M401 516H352','io'],['fields','M263 448V398','io'],['json','M263 306V239','io'],
+ ['init','M352 71H395','wire'],['bindReport','M1038 237V206','wire'],['bindPower','M1038 324V356','wire'],
+ ['choice','M491 225V253','flow'],
+ ['report','M571 283H611V160H647','flow'],['help','M571 283H611V241H647','flow'],
+ ['invalid','M571 283H611V319H647','flow'],['power','M571 283H611V400H647','flow'],
+ ['reportV','M828 178H885V462H816V482','flow'],['helpV','M828 241H885V462H816V482','flow'],
+ ['invalidV','M828 319H885V462H816V482','flow'],['powerV','M828 418H885V462H816V482','flow'],
+ ['check','M699 514H681','flow'],['finish','M544 514H526','flow'],
+ ['retry','M612 485V450H690V434','retry'],
+ ['rtool','M828 145H939','service'],['rret','M939 161H828','service'],
+ ['ptool','M828 384H939','service'],['pret','M939 400H828','service'],
+ ['rhttp','M1138 149H1203','live'],['rback','M1203 171H1138','live'],
+ ['phttp','M1138 393H1203','live'],['pback','M1203 419H1138','live'],
+ ['chat','M1348 156H1376','liveBoth'],['find','M1275 200V232','liveBoth'],
+ ['source','M1348 268H1376','liveBoth'],['infer','M1344 439V471','liveBoth']
+];
+const cases={
+ all:['전체 구조 · 요청부터 응답까지','FastAPI가 받은 요청을 AgentService 안의 LangGraph가 처리합니다. 네 경로 중 하나를 거쳐 답변이 돌아옵니다.'],
+ power:['전력 예측 · 정상 28일','연속 28일 입력입니다. power를 한 번 호출한 뒤 다음 날 예측을 반환합니다.','power','ok',1],
+ retry:['전력 예측 · 일시 오류 후 재시도','첫 호출만 일시 오류가 나도록 설정한 예입니다. verify를 거쳐 power를 한 번 더 실행합니다.','power','ok',2],
+ invalid:['전력 예측 · 27일 입력','날짜가 하루 부족합니다. prepare에서 task가 unsupported로 바뀌므로 예측 도구를 호출하지 않습니다.','invalid','failed',0],
+ report:['보고서 조회 · 모의 응답','report 노드가 질문을 도구에 전달합니다. 기존 보고서 Agent 안의 도구 선택과 바깥의 업무 선택을 구분해 보세요.','report','ok',1],
+ help:['기능 안내 · 도구 호출 없음','route가 help를 선택합니다. 외부 호출 없이 finalize에서 지원 기능을 문장으로 작성합니다.','help','ok',0],
+ liveReport:['실서버 연결 예시 · 보고서 조회','live에서 호출이 허용된 경우의 예시입니다. 기존 보고서 Agent가 필요한 도구를 선택하고 답변을 돌려줍니다.','report','ok',1,true],
+ livePower:['실서버 연결 예시 · 전력 예측','live의 예시입니다. 전력 서버의 모델이 다음 날 값을 만들고, power 노드가 응답을 검사합니다.','power','ok',1,true]
+};
+const step=(key,line,msg,node='')=>({key,line,msg,node});
+function sequence(mode){
+ const [, ,task,,n,live]=cases[mode];if(!task)return [];
+ const p=task==='power',r=task==='report',bad=task==='invalid',retry=n===2;
+ const list=[step('browser','','요청을 보냅니다. '+({power:'task는 power, days는 28일입니다.',report:'task는 report, query는 보고서 질문입니다.',help:'task는 help입니다.',invalid:'task는 power, days는 27일입니다.'}[task])),
+ step('api','request','POST /graph/ask에서 AskRequest를 확인하고 AgentService.ask(body)를 호출합니다.'),
+ step('service','ask','graph.invoke()에 요청 값과 빈 trace를 전달합니다. START에서 실행을 시작합니다.'),
+ step('prepare','ask',bad?'입력이 27일이므로 task를 unsupported로 바꿉니다. attempts는 0입니다.':'입력을 확인하고 attempts를 0, status를 pending으로 초기화합니다.','prepare'),
+ step('route','choice','조건부 간선이 task를 읽고 '+block[task][5]+' 경로 하나를 선택합니다. route는 trace에 남지 않습니다.')];
+ for(let k=1;k<=Math.max(n,1);k++){
+  const fail=retry&&k===1;
+  list.push(step(task,k===1?task:'retry',p?'전력 예측 함수를 호출합니다. attempts = '+k+'.':r?'질문을 보고서 조회 함수로 보냅니다. attempts = 1.':bad?'입력 오류를 기록합니다. attempts = 0, status = failed.':'안내 경로입니다. attempts = 0, status = ok.',block[task][5]));
+  if(p||r){
+   const t=p?'ptool':'rtool';
+   list.push(step(t,t,live?(p?'power_http가 28일치를 전력 서버에 보냅니다.':'report_http가 허용 설정을 확인하고 기존 Agent에 질문을 보냅니다.'):fail?'테스트용 함수가 첫 시도에서 일시 오류를 냅니다.':(p?'모의 함수가 2020-01-29 예측값으로 1234.0 GWh를 반환합니다.':'모의 함수가 고정된 보고서 응답을 반환합니다. 외부 Agent는 실행되지 않습니다.')));
+   if(live){
+    if(p)list.push(step('predict','phttp','전력 서버가 POST /ai-core/predict 요청을 받습니다.'),step('lstm','infer','모델이 연속 28일을 읽어 다음 날 사용량을 예측합니다.'),step('ptool','pback','응답으로 날짜, 예측값, 단위, 모델명을 받습니다.'));
+    else list.push(step('agent','rhttp','기존 서버의 /api/v1/agent/ask가 질문을 받습니다.'),step('llm','chat','모델이 질문에 필요한 도구를 고릅니다.'),step('tools','find','예시에서는 보고서 검색 도구를 호출합니다.'),step('rag','source','조회한 근거가 도구와 모델로 돌아갑니다.'),step('agent','chat','모델이 근거를 바탕으로 최종 답변을 작성합니다.'),step('rtool','rback','기존 Agent가 처리 상태와 답변, 출처, 내부 도구 기록을 돌려줍니다.'));
+   }
+   list.push(step(task,p?'pret':'rret',fail?'power가 일시 오류를 받아 status를 temporary로 기록합니다.':(p?'valid_power로 날짜·값·단위를 검사합니다.':'valid_report로 응답 형식과 처리 상태를 확인합니다.')+' 결과를 State에 기록합니다.'));
+  }
+  list.push(step('verify',task+'V','경로가 합쳐집니다. verify는 trace에 방문을 추가하고 다음 조건 판단으로 넘깁니다.','verify'));
+  list.push(step('after','check',fail?'전력 예측이 temporary이고 시도 횟수가 1입니다. retry 간선으로 power에 돌아갑니다.':'재시도 조건에 해당하지 않으므로 finish 간선으로 finalize에 갑니다.'));
+ }
+ list.push(step('final','finish',bad?'실패 사유를 담은 답변을 작성한 뒤 END에서 실행을 마칩니다.':'결과를 답변 문장으로 바꾼 뒤 END에서 실행을 마칩니다.','finalize'),step('response','back','AgentService가 status, answer, attempts, trace를 AskResponse로 묶습니다.'),step('fields','fields','status와 answer에 호출 횟수와 방문 순서를 함께 담습니다.'),step('api','json','FastAPI가 AskResponse를 JSON으로 반환합니다.'),step('browser','reply','사용자가 응답을 받습니다. status = '+cases[mode][3]+', attempts = '+n+'.'));
+ return list;
+}
+
+let serial=0;
+const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const colors={io:'#41689a',wire:'#876398',flow:'#207c73',live:'#587199',liveBoth:'#587199',service:'#406797',retry:'#bb5219',active:'#00645d',hot:'#be4b0c'};
+function layout(id,mini=false,ch=0){
+ const txt=(x,y,t,f='tag',align='middle',size=16)=>mini?'':`<text x="${x}" y="${y}" text-anchor="${align}" class="${f}" style="font-size:${size}px">${safe(t)}</text>`;
+ const box=(x,y,w,h,cl,r=14)=>`<rect class="${cl}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>`;
+ const defs=Object.entries(colors).map(([k,c])=>`<marker id="${id}${k}" markerWidth="8" markerHeight="9" refX="7.4" refY="4.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4.5 L0 9 Z" fill="${c}"/></marker>`).join('');
+ const node=(key)=>{
+  const [x,y,w,h,top,name,desc,cl]=block[key],mx=x+w/2,my=y+h/2;
+  const small=['rule','fields','llm','rag','after','reducer','mode'].includes(key);
+  const labelSize={service:20,invalid:21,after:17,fields:18,reducer:16,rule:18,llm:19,rag:18,mode:19,tools:19}[key]||21;
+  const height=top&&desc?Math.min(24,(h-27)/2):12;
+  const text=txt(mx,my-(desc&&!top?11:0)+1,name,'name','middle',labelSize)
+      +(top?txt(mx,my-height+1,top,'cap','middle',15):'')
+      +(desc?txt(mx,my+height+1,desc,'desc','middle',small&&key!=='fields'?15:16):'');
+  const attrs=mini?'':`role="button" tabindex="0" aria-label="${safe(name+' '+desc+' 설명 보기')}"`;
+  const style=mini&&chMarks[ch]?.includes(key)?' on':'';
+  return `<g class="part ${cl}${style}" data-unit="${key}" ${attrs}>${mini?'':'<title>'+safe(name+' · '+block[key][9])+'</title>'}${box(x,y,w,h,'base',cl==='condition'?22:9)}${text}</g>`;
+ };
+ function wire([k,d,kind]){
+  const two=kind==='liveBoth',duo=(k==='ptool'||k==='pret');
+  return `<g class="path ${kind}" data-edge="${k}" data-kind="${kind}">${duo?'<path d="'+d+'" class="clearance"/>':''}<path class="line" d="${d}" stroke="${colors[kind]}" marker-end="url(#${id}${kind})" ${two?'marker-start="url(#'+id+kind+')"':''}/></g>`;
+ }
+ return `<svg class="d9svg" viewBox="0 0 1506 576" xmlns="http://www.w3.org/2000/svg" ${mini?'aria-hidden="true"':'role="group" aria-label="사용자가 FastAPI에 요청하면 AgentService 안의 LangGraph가 업무를 선택하고, 필요할 때 도구를 호출한 뒤 응답을 돌려주는 구조"'}><defs>${defs}</defs>
+ ${box(153,7,1006,561,'backend',17)}
+ ${txt(177,29,'Backend  ·  day09_demo','heading','start',21)}
+ ${txt(1136,29,'FastAPI  /  AgentService  /  Tools','side','end',16)}
+ ${box(381,41,534,518,'serviceArea',13)}
+ ${box(389,98,518,455,'graphArea',11)}
+ ${txt(406,116,'LangGraph  ·  StateGraph','lg','start',21)}
+ ${txt(887,112,'app/agent.py','lgside','end',16)}
+ ${txt(1038,72,'Tool Layer','heading','middle',21)}
+ ${txt(1038,95,'모의 함수 · HTTP 호출','side','middle',16)}
+ ${box(1185,7,316,317,'external',15)}
+ ${txt(1343,33,'기존 보고서 Agent','heading','middle',22)}
+ ${txt(1343,61,'POST /api/v1/agent/ask','side','middle',17)}
+ ${txt(1343,86,'live  ·  호출 허용 시','liveLabel','middle',16)}
+ ${box(1185,338,316,230,'external',15)}
+ ${txt(1343,359,'전력 예측 서비스  ·  live','heading','middle',20)}
+ ${edge.map(wire).join('')}
+ ${txt(382,170,'START','edgeText','middle',14)}
+ ${txt(376,497,'END','edgeText','middle',14)}
+ ${txt(263,276,'JSON 응답','edgeText','middle',15)}
+ ${txt(642,465,'retry','retryText','middle',15)}
+ ${txt(535,475,'finish','edgeText','middle',14)}
+ ${txt(155,153,'요청','edgeText','middle',14)}
+ ${txt(155,231,'응답','edgeText','middle',14)}
+ ${txt(1038,463,'','side')}
+ ${Object.keys(block).map(node).join('')}
+ </svg>`;
+}
+function mount(root,ch=0,lecture=true){
+ const id='lgMap'+(++serial)+'_',q=s=>root.querySelector(s);
+ let mode='all',pos=-1,track=[],focus='',scale=1,timer,auto=false;
+ root.classList.add('d9map');
+ const options=Object.entries(cases).map(([k,c])=>'<option value="'+k+'">'+safe(c[0])+'</option>').join('');
+ const ctrl=(key,name)=>'<button type="button" data-ctl="'+key+'">'+name+'</button>';
+ root.innerHTML=`<div class="d9head"><div class="d9actions"><label for="${id}case">업무 시나리오</label><select id="${id}case" aria-label="업무 시나리오">${options}</select><div class="d9controls">${ctrl('reset','처음')}${ctrl('prev','이전 단계')}${ctrl('next','한 단계씩')}${ctrl('play','자동 따라가기')}${ctrl('plus','확대')}${ctrl('fit','한눈에')}</div></div><div class="d9note" aria-live="polite"></div></div>
+ <div class="d9port" tabindex="0" aria-label="Agent 구성도"><div class="d9surface">${layout(id)}</div></div>
+ <div class="d9foot"><div class="d9key"><i></i>API · 도구<i></i>LangGraph 노드<i></i>조건부 간선<i></i>기존 서비스<span class="d9stroke"></span>재시도</div><div class="d9tip">블록을 눌러 역할 보기</div></div><div class="d9tail"></div>`;
+ const port=q('.d9port'),select=q('select'),surface=q('.d9surface');
+ const btn=k=>q('[data-ctl="'+k+'"]');
+ function stop(){clearInterval(timer);auto=false;btn('play').textContent='자동 따라가기'}
+ function restore(){focus='';pos=-1;stop()}
+ function zoom(s){scale=s;surface.classList.toggle('fit',s===1);surface.style.width=scale*100+'%';btn('plus').disabled=scale>=(port.clientWidth<740?4:2.5);btn('fit').hidden=scale===1;
+  if(scale===1){port.scrollLeft=0;port.scrollTop=0}
+ }
+ function reveal(key){
+  const a=q('[data-unit="'+key+'"]');if(!a)return;
+  const r=a.getBoundingClientRect(),b=port.getBoundingClientRect();
+  if(r.x<b.x+1||r.right>b.right-1)port.scrollLeft+=(r.x+r.right-b.x-b.right)/2;
+  if(r.y<b.y+1||r.bottom>b.bottom-1)port.scrollTop+=(r.y+r.bottom-b.y-b.bottom)/2;
+ }
+ function paint(){
+  const c=cases[mode],now=track[pos],point=focus||now?.key,all=mode==='all',done=pos===track.length-1;
+  root.classList.toggle('d9running',!all);
+  const flown=new Set(track.map(x=>x.line)),seen=new Set(track.map(x=>x.key));
+  const active=track.slice(0,pos+1),visited=new Set(active.map(x=>x.key)),edges=new Set(active.map(x=>x.line));
+  const section=chMarks[ch]||[];
+  if(!all){seen.add('state');seen.add('reducer');if(c[4]){seen.add('mode');flown.add(c[2]==='power'?'bindPower':'bindReport')}if(mode==='retry')seen.add('rule')}
+  for(const part of root.querySelectorAll('.part')){
+   const k=part.dataset.unit;
+   part.classList.toggle('on',k===point);
+   part.classList.toggle('marked',all&&!focus&&section.includes(k));
+   part.classList.toggle('muted',!all&&!seen.has(k)&&k!==focus);
+   part.classList.toggle('passed',!all&&(pos<0?seen:visited).has(k));
+   part.setAttribute('aria-pressed',String(k===focus));
+   if(k==='mode'){
+    part.querySelector('.name').textContent=all?'mock / live':c[5]?'live':'mock';
+    part.querySelector('.desc').textContent=all?'기본값은 mock':c[5]?'외부 서버 사용':'외부 호출 없음';
+   }
+  }
+  const paths=[...root.querySelectorAll('.path')];
+  for(const path of paths){
+   const k=path.dataset.edge,kind=path.dataset.kind;
+   const hot=!focus&&k===now?.line,lit=!all&&(pos<0?flown:edges).has(k);
+   path.classList.toggle('off',!all&&!flown.has(k));
+   path.classList.toggle('hot',hot);
+   path.classList.toggle('lit',lit);
+   const line=path.querySelector('.line'),style=hot?'hot':lit&&kind!=='retry'?'active':kind;
+   line.setAttribute('stroke',colors[style]);
+   line.setAttribute('marker-end','url(#'+id+style+')');
+   if(kind==='liveBoth')line.setAttribute('marker-start','url(#'+id+style+')');
+  }
+  // 공유된 배선 위에는 선택한 경로를 맨 나중에 그립니다.
+  const first=q('.edgeText');
+  if(first){const bridges=paths.filter(p=>p.querySelector(".clearance"));paths.sort((a,b)=>Number(a.classList.contains('lit'))-Number(b.classList.contains('lit'))||Number(a.classList.contains('hot'))-Number(b.classList.contains('hot'))).forEach(p=>first.before(p));bridges.forEach(p=>first.before(p))}
+  let title=all?'전체 구조':(c[5]?'live 예시':'mock'),msg=c[1],jump='';
+  if(all&&ch){title=ch+'교시 · '+chInfo[ch];msg=['','prepare가 검사한 입력과 노드의 변경 값은 요청별 State에 담깁니다.','일반 간선은 다음 노드를 연결하고, Reducer는 방문한 노드 이름을 trace에 이어 붙입니다.','prepare 다음의 route가 task를 읽어 네 경로 중 하나를 선택합니다.','verify 다음의 after_verify가 power 재시도와 finalize 중 하나를 선택합니다.','report와 power는 각 도구를 통해 결과를 받습니다. 기본 mock에서는 외부 서버를 호출하지 않습니다.'][ch]}
+  if(now){title=(pos+1)+' / '+track.length+'　'+block[now.key][5];msg=now.msg}
+  if(focus){
+   const a=block[focus];title=a[5];msg=a[9];
+   jump=lecture?'<button data-ch="'+a[8]+'">'+a[8]+'교시로 이동</button>':'<a href="#s'+a[8]+'">'+a[8]+'교시로 이동</a>';
+   jump+='<button data-ctl="unfocus">설명 닫기</button>';
+  }
+  q('.d9note').innerHTML='<strong>'+safe(title)+'</strong><span>'+safe(msg)+'</span>'+jump;
+  const log=(pos<0?track:active).map(s=>s.node).filter(Boolean);
+  q('.d9tail').innerHTML=all?'<b>실행 환경</b>　기본 mock은 모의 함수를 사용합니다. live로 연결하면 오른쪽 서비스에 요청을 보냅니다.':
+     '<b>'+(pos<0||done?'status = '+c[3]+'　·　attempts = '+c[4]:'실행 중')+'</b>　 trace　'+safe(log.join(' → ')||'[]');
+  btn('prev').disabled=pos<0;btn('next').disabled=!all&&done;
+  btn('play').textContent=auto?'일시 정지':'자동 따라가기';
+  if(point)reveal(point);
+ }
+ function next(){
+  if(!track.length){mode='power';select.value=mode;track=sequence(mode)}
+  focus='';
+  if(pos<track.length-1)pos++;
+  if(pos===track.length-1)stop();
+  paint();
+ }
+ select.onchange=()=>{restore();mode=select.value;track=sequence(mode);port.scrollLeft=0;paint()};
+ root.onkeydown=e=>{
+  if(e.target.closest('select')){if(e.key!=='Escape')e.stopPropagation();return}
+  if(e.target.closest('[data-unit]')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();e.target.closest('[data-unit]').dispatchEvent(new MouseEvent('click',{bubbles:true}))}
+ };
+ root.onclick=e=>{
+  const k=e.target.closest('[data-unit]')?.dataset.unit,act=e.target.closest('[data-ctl]')?.dataset.ctl;
+  if(k){stop();focus=focus===k?'':k;paint();return}
+  if(!act)return;
+  if(act==='play'&&auto){stop();return}
+  stop();
+  if(act==='play'){if(pos>=0&&pos===track.length-1)pos=-1;focus='';auto=true;next();timer=setInterval(()=>{if(!root.isConnected||root.closest('dialog:not([open])')){stop();return}next()},1950);return}
+  if(act==='next'){next();return}
+  if(act==='prev'){pos=Math.max(-1,pos-1);focus=''}
+  if(act==='reset'){restore();zoom(1)}
+  if(act==='plus')zoom(Math.min(scale+(port.clientWidth<740?1:.5),port.clientWidth<740?4:2.5));
+  if(act==='fit')zoom(1);
+  if(act==='unfocus')focus='';
+  paint();
+ };
+ root.stopAtlas=stop;
+ zoom(1);paint();
+}
+return {mount,mini:(ch)=>layout('lgMini'+(++serial)+'_',true,ch)}
+})();
+
+;AgentAtlas.mount(document.getElementById("summaryAtlas"),0,false);</script><script>function overlap(el){
+ const q=s=>el.querySelector(s), all=s=>Array.from(el.querySelectorAll(s));
+ const selected=(buttons,item)=>buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===item)));
+ const defaults=new Map(all('.v7-fact').map(f=>[f,f.innerHTML]));
+ const hint=q('.v7-hint');
+ function view(name){
+  const target=q('[data-v7tab="'+name+'"]');
+  if(!target)return;
+  selected(all('[data-v7tab]'),target);
+  all('[data-v7view]').forEach(p=>p.hidden=p.dataset.v7view!==name);
+  hint.textContent=({api:'이름을 누르면 소속과 역할이 보입니다.',pkg:'이름을 누르면 패키지의 역할이 보입니다.',run:'실행 메서드를 선택해 비교하세요.',table:'표 아래에서 두 프로젝트의 코드를 펼쳐 보세요.'})[name];
+ }
+ const seq=q('.v7-sequence');
+ function method(button){
+  selected(all('[data-v7method]'),button);
+  const n=Number(button.dataset.v7method),asyncMode=n>1,stream=n%2===1;
+  const call=stream?(asyncMode?'async for part in app.astream(inputs, stream_mode="updates")':'for part in app.stream(inputs, stream_mode="updates")'):(asyncMode?'result = await app.ainvoke(inputs)':'result = app.invoke(inputs)');
+  const steps=stream?[['model','조회 도구 선택'],['tools','63번 완료'],['model','최종 답변 작성']]:[['HumanMessage','63번 보고서 상태는?'],['AIMessage','조회 도구 호출 요청'],['ToolMessage','63번 완료'],['AIMessage','63번 완료']];
+  const head=(asyncMode?'비동기 · ':'동기 · ')+(stream?'노드 갱신을 순서대로 수신':'최종 상태에서 메시지 확인');
+  const code=document.createElement('code');code.textContent=call+(stream?': print(part)':'');
+  seq.innerHTML='<div class="v7-code"><strong>'+head+'</strong></div><div class="v7-events">'+steps.map(([role,content],i)=>(i?'<i aria-hidden="true"></i>':'')+'<div><b>'+role+'</b><span>'+content+'</span></div>').join('')+'</div>';
+  seq.querySelector('.v7-code').appendChild(code);
+ }
+ function showTerm(button){
+  const pane=button.closest('[data-v7view]'),box=pane.querySelector('.v7-fact');
+  const clear=button.getAttribute('aria-pressed')==='true';
+  selected([...pane.querySelectorAll('[data-v7item]')],clear?null:button);
+  if(clear){box.innerHTML=defaults.get(box);return}
+  const b=document.createElement('b'),desc=document.createElement('span');
+  b.textContent=button.dataset.v7origin;desc.textContent=button.dataset.v7desc;
+  box.replaceChildren(b,desc);
+  if(matchMedia('(max-width:760px)').matches&&box.getBoundingClientRect().bottom>window.innerHeight-60)box.scrollIntoView({block:'center'});
+ }
+ el.addEventListener('click',e=>{
+  const button=e.target.closest('button');if(!button)return;
+  if(button.hasAttribute('data-v7tab'))view(button.dataset.v7tab);
+  else if(button.hasAttribute('data-v7item'))showTerm(button);
+  else if(button.hasAttribute('data-v7method'))method(button);
+ });
+ method(q('[data-v7method="0"]'));view('api');
+}
+;overlap(document.querySelector(".v7-lesson"));</script></body></html>

@@ -1,0 +1,326 @@
+[
+  {
+    "id": "20261231-A-01-01",
+    "lesson": 1,
+    "title": "검증 가능한 State 설계",
+    "file": "labs/01_node_state.py",
+    "instructions": [
+      "task, query, clean, error, answer 다섯 필드를 str로 선언하세요.",
+      "task는 업무, query는 원문, clean은 정리한 문장, answer는 최종 응답입니다.",
+      "error에는 검증 오류 코드를 담습니다. 오류가 없을 때는 빈 문자열입니다."
+    ]
+  },
+  {
+    "id": "20261231-A-01-02",
+    "lesson": 1,
+    "title": "업무 허용 목록 검사",
+    "file": "labs/01_node_state.py",
+    "instructions": [
+      "task가 문자열이고 정확히 \"report\" 또는 \"power\"인지 검사하세요.",
+      "조건에 맞지 않으면 즉시 \"unsupported_task\"를 반환합니다. 목록이 들어와도 예외가 나면 안 됩니다.",
+      "허용된 업무면 아래 문장 검사로 넘어갑니다."
+    ]
+  },
+  {
+    "id": "20261231-A-01-03",
+    "lesson": 1,
+    "title": "문자열 자료형과 빈 요청 검사",
+    "file": "labs/01_node_state.py",
+    "instructions": [
+      "query가 문자열이 아니면 \"invalid_type\", 양끝 공백을 제거한 뒤 비어 있으면 \"empty_query\"를 반환하세요.",
+      "유효한 요청은 빈 문자열을 반환합니다. None처럼 strip()을 호출할 수 없는 값도 처리해야 합니다."
+    ]
+  },
+  {
+    "id": "20261231-A-01-04",
+    "lesson": 1,
+    "title": "검증 결과에 따라 정제 값 갱신",
+    "file": "labs/01_node_state.py",
+    "instructions": [
+      "state의 task와 query를 순서대로 validate에 넘겨 오류 코드를 받으세요.",
+      "오류가 있으면 clean을 비우고, 없으면 원문 양끝 공백을 지운 값을 담습니다.",
+      "원본을 유지하고 error와 clean만 새 딕셔너리로 반환합니다."
+    ]
+  },
+  {
+    "id": "20261231-A-01-05",
+    "lesson": 1,
+    "title": "결과에 맞는 응답 구성",
+    "file": "labs/01_node_state.py",
+    "instructions": [
+      "오류가 있으면 \"입력 오류: \" 뒤에 error를 붙이세요. 정상이면 task와 clean으로 \"[업무] 접수: 정제문\"을 만듭니다.",
+      "answer 키만 담은 딕셔너리를 반환합니다. 보고서 응답 예시는 \"[report] 접수: 보고서 조회\"입니다."
+    ]
+  },
+  {
+    "id": "20261231-A-01-06",
+    "lesson": 1,
+    "title": "부분 갱신 적용과 원문 보존",
+    "file": "labs/01_node_state.py",
+    "instructions": [
+      "normalize(original)의 결과를 update에, original에 update를 반영한 결과를 prepared에 담으세요.",
+      "answer(prepared)의 결과를 reply에, prepared에 reply를 반영한 결과를 final에 저장합니다.",
+      "두 번 모두 {**원본, **변경값} 순서로 새 딕셔너리를 만듭니다. original과 prepared는 보존합니다."
+    ]
+  },
+  {
+    "id": "20261231-A-02-01",
+    "lesson": 2,
+    "title": "업무와 요청 검증을 독립 Node로 분리",
+    "file": "labs/02_sequence_graph.py",
+    "instructions": [
+      "task가 \"report\"와 \"power\" 중 어느 쪽도 아니면 error에 \"unsupported_task\"를 넣으세요.",
+      "허용된 업무에서 query가 공백뿐이거나 비었으면 \"empty_query\", 정상이면 빈 문자열입니다.",
+      "두 입력은 문자열입니다. error 키 하나만 담은 딕셔너리를 반환합니다."
+    ]
+  },
+  {
+    "id": "20261231-A-02-02",
+    "lesson": 2,
+    "title": "검증을 통과한 문장만 정리",
+    "file": "labs/02_sequence_graph.py",
+    "instructions": [
+      "error가 비어 있을 때만 query 양끝 공백을 제거한 값을 clean에 넣으세요.",
+      "오류가 있으면 원문에 내용이 있어도 clean은 빈 문자열입니다. clean만 새 딕셔너리로 반환합니다."
+    ]
+  },
+  {
+    "id": "20261231-A-02-03",
+    "lesson": 2,
+    "title": "업무별 응답 구성",
+    "file": "labs/02_sequence_graph.py",
+    "instructions": [
+      "error가 있으면 \"입력 오류: \" 뒤에 코드를, 없으면 \"[업무] 접수: 정제문\"에 task와 clean을 넣으세요.",
+      "answer 키만 담은 딕셔너리를 반환합니다. 전력 요청의 접수 문구는 \"[power] 접수: 전력 예측\"입니다.",
+      "이 단계에서는 접수 문구만 만듭니다. 외부 호출은 없습니다."
+    ]
+  },
+  {
+    "id": "20261231-A-02-04",
+    "lesson": 2,
+    "title": "독립 함수 세 개를 Graph에 등록",
+    "file": "labs/02_sequence_graph.py",
+    "instructions": [
+      "builder.add_node(등록명, 함수)로 세 노드를 등록하세요.",
+      "validate, normalize, answer 함수를 차례로 \"validate\", \"normalize\", \"respond\"에 연결합니다.",
+      "두 번째 인수에는 함수 자체를 넘깁니다."
+    ]
+  },
+  {
+    "id": "20261231-A-02-05",
+    "lesson": 2,
+    "title": "고정 경로를 구성한 후 컴파일",
+    "file": "labs/02_sequence_graph.py",
+    "instructions": [
+      "builder.add_edge로 START → \"validate\" → \"normalize\" → \"respond\" → END를 연결하세요.",
+      "START와 END에는 가져온 상수를 씁니다. 네 간선을 만든 뒤 builder.compile()의 결과를 반환합니다.",
+      "이 함수에서는 invoke를 호출하지 않습니다."
+    ]
+  },
+  {
+    "id": "20261231-A-02-06",
+    "lesson": 2,
+    "title": "그림과 실제 Edge 대조",
+    "file": "labs/02_sequence_graph.py",
+    "instructions": [
+      "diagram.edges에서 각 간선의 source와 target을 읽어 (출발점, 도착점) 튜플의 집합을 actual에 담으세요.",
+      "actual과 expected가 같은지, 원래 간선 수도 네 개인지 assert로 확인합니다."
+    ]
+  },
+  {
+    "id": "20261231-A-03-01",
+    "lesson": 3,
+    "title": "문장으로 허용할 업무 결정하기",
+    "file": "labs/03_route_graph.py",
+    "instructions": [
+      "정리된 text에 '보고서'와 '전력'이 모두 있으면 'unsupported', 하나만 있으면 각각 'report', 'power'를 반환하세요.",
+      "둘 다 없을 때는 '기능'이나 '안내'가 있으면 'help', 나머지는 'unsupported'입니다."
+    ]
+  },
+  {
+    "id": "20261231-A-03-02",
+    "lesson": 3,
+    "title": "스키마로 분류 결과 검증하기",
+    "file": "labs/03_route_graph.py",
+    "instructions": [
+      "RouteDecision.model_validate(raw)로 원본 제안을 검사하고 결과의 task를 candidate에 담으세요.",
+      "ValidationError가 나면 ('unsupported', 'schema_error')를 바로 반환합니다.",
+      "task가 'weather'인 제안과 허용하지 않은 필드를 포함한 제안을 모두 거절해야 합니다."
+    ]
+  },
+  {
+    "id": "20261231-A-03-03",
+    "lesson": 3,
+    "title": "허용된 이름과 사용자 요청의 일치 여부 검사",
+    "file": "labs/03_route_graph.py",
+    "instructions": [
+      "candidate가 local_policy로 구한 allowed와 다르면 ('unsupported', 'mismatch')를 반환하세요.",
+      "둘 다 'unsupported'라면 ('unsupported', 'unclear'), 나머지는 (candidate, 'accepted')입니다.",
+      "'전력 예측'에 'report'가 제안되면 형식을 통과했어도 실행을 막습니다."
+    ]
+  },
+  {
+    "id": "20261231-A-03-04",
+    "lesson": 3,
+    "title": "제안자와 검증 함수를 분류 노드에 연결하기",
+    "file": "labs/03_route_graph.py",
+    "instructions": [
+      "state[\"query\"]의 양끝 공백을 지우고 같은 문장을 propose와 local_policy에 전달하세요.",
+      "두 결과를 그 순서대로 validate_proposal에 넘겨 task와 reason을 받습니다.",
+      "task, reason, trace 목록 ['classify']만 담은 딕셔너리를 반환합니다. 원래 제안은 저장하지 않습니다."
+    ]
+  },
+  {
+    "id": "20261231-A-03-05",
+    "lesson": 3,
+    "title": "네 업무 노드 생성 및 종료 연결",
+    "file": "labs/03_route_graph.py",
+    "instructions": [
+      "messages.items()의 각 name과 message로 make_handler를 호출해 업무별 함수를 만드세요.",
+      "builder에 name을 등록명으로 사용해 각 함수를 등록하고 END로 연결합니다.",
+      "거절 안내를 담당하는 unsupported까지 모두 네 노드입니다."
+    ]
+  },
+  {
+    "id": "20261231-A-03-06",
+    "lesson": 3,
+    "title": "허용 목록으로 조건부 간선 구성",
+    "file": "labs/03_route_graph.py",
+    "instructions": [
+      "classify 뒤에 choose 함수를 사용하는 조건부 간선을 추가하세요.",
+      "messages의 각 키를 같은 이름의 노드로 연결합니다. classify에서 출발하는 고정 간선은 두지 않습니다."
+    ]
+  },
+  {
+    "id": "20261231-A-04-01",
+    "lesson": 4,
+    "title": "모의 응답을 업무 상태로 변환하기",
+    "file": "labs/04_loop_graph.py",
+    "instructions": [
+      "response를 상태 코드 code와 응답 형식 통과 여부 valid로 나누세요.",
+      "200이고 valid가 참이면 'ok', 503이면 'temporary'를 반환합니다.",
+      "422, (200, False)를 비롯한 나머지는 모두 'permanent'입니다."
+    ]
+  },
+  {
+    "id": "20261231-A-04-02",
+    "lesson": 4,
+    "title": "시도별 모의 응답 읽기",
+    "file": "labs/04_loop_graph.py",
+    "instructions": [
+      "시도 전 state[\"attempts\"]를 i에 저장한 뒤 state[\"outcomes\"]에서 i번째 쌍을 읽으세요.",
+      "해당 쌍이 있으면 classify_response 결과를, 없으면 'permanent'를 outcome에 담습니다. 원본은 유지합니다."
+    ]
+  },
+  {
+    "id": "20261231-A-04-03",
+    "lesson": 4,
+    "title": "마지막 결과와 누적 이력을 분리해 반환",
+    "file": "labs/04_loop_graph.py",
+    "instructions": [
+      "attempts에 i+1, status에 outcome을 담고 history에는 [outcome], trace에는 ['execute']를 담아 반환하세요.",
+      "한 딕셔너리에 네 키를 넣습니다. 두 번째 실행 뒤에는 history 길이가 2이고 마지막 원소가 status와 같아야 합니다."
+    ]
+  },
+  {
+    "id": "20261231-A-04-04",
+    "lesson": 4,
+    "title": "업무별 반복 상한 적용하기",
+    "file": "labs/04_loop_graph.py",
+    "instructions": [
+      "task가 'power', status가 'temporary', attempts가 MAX_ATTEMPTS 미만일 때만 'retry'를 반환하세요.",
+      "성공, 영구 오류, 기회 소진, 보고서 요청은 모두 'finish'입니다.",
+      "최초 호출도 한 번으로 셉니다. 그래프 단계 제한 STEP_LIMIT은 여기서 쓰지 않습니다."
+    ]
+  },
+  {
+    "id": "20261231-A-04-05",
+    "lesson": 4,
+    "title": "종료 원인을 식별할 수 있는 응답 만들기",
+    "file": "labs/04_loop_graph.py",
+    "instructions": [
+      "status가 'ok'면 answer에 '성공', 'permanent'면 '영구 오류'를 담으세요.",
+      "일시 오류 중 보고서 업무는 '보고서 재시도 금지', 전력 업무는 '시도 상한 도달'입니다.",
+      "answer와 trace 목록 ['finish']만 새 딕셔너리로 반환합니다. status와 attempts는 유지합니다."
+    ]
+  },
+  {
+    "id": "20261231-A-04-06",
+    "lesson": 4,
+    "title": "재실행 경로와 종료 경로 조립",
+    "file": "labs/04_loop_graph.py",
+    "instructions": [
+      "START를 execute에 연결하고 execute 뒤에서 after_verify로 다음 경로를 정하세요.",
+      "'retry'는 execute로 돌아가고 'finish'는 finish 노드로 갑니다.",
+      "finish에서 END로 연결한 뒤 컴파일한 그래프를 반환합니다. 곧바로 성공해도 finish는 한 번 실행합니다."
+    ]
+  },
+  {
+    "id": "20261231-A-05-01",
+    "lesson": 5,
+    "title": "전력 Tool을 한 번 실행하고 응답 규격 검사",
+    "file": "labs/05_tool_graph.py",
+    "instructions": [
+      "days를 \"days\" 키로 담은 딕셔너리를 power_tool.invoke에 한 번 넘겨 결과를 result에 저장하세요.",
+      "valid_prediction(result, days)가 거짓이면 CallFailure(\"power_contract\")를 발생시킵니다.",
+      "제공된 입력은 2014-12-04부터 시작합니다. 예측 대상일은 2015-01-01입니다."
+    ]
+  },
+  {
+    "id": "20261231-A-05-02",
+    "lesson": 5,
+    "title": "기존 Agent에 한 번 위임하고 불완전한 응답을 구분",
+    "file": "labs/05_tool_graph.py",
+    "instructions": [
+      "state의 query에서 양끝 공백을 지우고 report_call에 한 번만 넘겨 응답을 result에 담으세요.",
+      "valid_report 검사에 실패하면 CallFailure(\"report_contract\")를 발생시킵니다.",
+      "형식은 맞지만 status가 \"completed\"와 다르면 failure(\"report\", 응답의 status)를 반환합니다.",
+      "필드 누락과 근거 부족일 때 error에 어떤 차이가 있는지 비교하세요."
+    ]
+  },
+  {
+    "id": "20261231-A-05-03",
+    "lesson": 5,
+    "title": "전력 모델 응답 검증하기",
+    "file": "graph09/validators.py",
+    "instructions": [
+      "days의 마지막 date에 하루를 더해 예측 대상일을 ISO 형식으로 구하세요.",
+      "result가 딕셔너리이며 task는 power, date는 예측 대상일, unit은 GWh인지 확인합니다.",
+      "model은 공백뿐인 값을 제외한 문자열이고 value는 finite_number 검사를 통과해야 합니다.",
+      "모두 맞을 때만 True입니다. 필드 누락, 잘못된 날짜나 단위, NaN은 False로 처리합니다."
+    ]
+  },
+  {
+    "id": "20261231-A-05-04",
+    "lesson": 5,
+    "title": "반복 종료 정책 구현하기",
+    "file": "graph09/router.py",
+    "instructions": [
+      "전력 업무에서 status가 temporary이고 attempts가 MAX_ATTEMPTS 미만이면 'retry'를 반환하세요.",
+      "두 번째 실패, 응답 형식 오류, 보고서 오류를 포함한 나머지는 'finish'입니다.",
+      "상태를 변경하거나 이 함수를 재귀 호출하지 않습니다."
+    ]
+  },
+  {
+    "id": "20261231-A-05-05",
+    "lesson": 5,
+    "title": "요청당 한 개의 업무만 실행하도록 연결하기",
+    "file": "graph09/graph.py",
+    "instructions": [
+      "START를 prepare에 연결하고 g.add_conditional_edges로 prepare 뒤에 route를 등록하세요.",
+      "TASKS의 네 이름만 같은 이름의 노드에 대응시킵니다. route는 함수 자체를 넘깁니다.",
+      "27일 입력이면 unsupported로 가고 power 호출은 0회여야 합니다."
+    ]
+  },
+  {
+    "id": "20261231-A-05-06",
+    "lesson": 5,
+    "title": "각 경로를 검증과 종료 지점까지 연결하기",
+    "file": "graph09/graph.py",
+    "instructions": [
+      "TASKS의 모든 노드에서 verify로 고정 간선을 하나씩 연결하세요.",
+      "verify 뒤에는 after_verify 조건만 둡니다. 'retry'는 power로, 'finish'는 finalize로 보내고 finalize를 END와 잇습니다.",
+      "일시 오류가 두 번 나면 power와 verify가 각각 두 번, finalize는 한 번 실행되는지 확인하세요."
+    ]
+  }
+]

@@ -1,0 +1,7 @@
+# 5교시 기본 실습의 검증 환경 · Windows CPython 3.13.16
+langgraph==1.2.24
+langchain==1.5.2
+langchain-core==1.8.5
+pydantic==2.14.4
+httpx==0.28.1
+pytest==9.2.0

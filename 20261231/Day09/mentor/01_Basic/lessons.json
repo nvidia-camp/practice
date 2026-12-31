@@ -1,0 +1,40 @@
+[
+  {
+    "lesson": 1,
+    "file": "01_node_state.py",
+    "files": [
+      "01_hello_graph.py",
+      "01_node_state.py"
+    ]
+  },
+  {
+    "lesson": 2,
+    "file": "02_sequence_graph.py",
+    "files": [
+      "02_sequence_graph.py",
+      "02_reducer_graph.py"
+    ]
+  },
+  {
+    "lesson": 3,
+    "file": "03_route_graph.py",
+    "files": [
+      "03_route_graph.py"
+    ]
+  },
+  {
+    "lesson": 4,
+    "file": "04_loop_graph.py",
+    "files": [
+      "04_loop_graph.py"
+    ]
+  },
+  {
+    "lesson": 5,
+    "file": "05_graph09.py",
+    "files": [
+      "05_tool_graph.py",
+      "05_graph09.py"
+    ]
+  }
+]

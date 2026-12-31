@@ -1,0 +1,9 @@
+# 12/31 시연. 기본 모드에는 모델 가중치, GPU, 외부 API 키가 필요 없습니다.
+langgraph>=1.2,<2
+langchain-core>=1.2,<2
+fastapi>=0.115,<1
+pydantic>=2.10,<3
+uvicorn>=0.30,<1
+httpx>=0.28,<0.29
+python-dotenv>=1,<2
+pytest>=8,<10
